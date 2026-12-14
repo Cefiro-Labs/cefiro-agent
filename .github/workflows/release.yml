@@ -21,7 +21,7 @@ concurrency:
 jobs:
   release:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - name: Resolve release tag
         id: resolve
@@ -81,7 +81,7 @@ jobs:
         run: |
           set -euo pipefail
           digest=""
-          for attempt in $(seq 1 50); do
+          for attempt in $(seq 1 150); do
             token="$(curl -fsSL "https://ghcr.io/token?scope=repository:cefiro-labs/cefiro-agent:pull" | python3 -c 'import json,sys; print(json.load(sys.stdin)["token"])')"
             headers="$(curl -fsSI \
               -H "Authorization: Bearer ${token}" \
@@ -93,7 +93,7 @@ jobs:
               printf 'digest=%s\n' "$digest" >> "$GITHUB_OUTPUT"
               exit 0
             fi
-            echo "Attempt ${attempt}/50: ghcr.io/cefiro-labs/cefiro-agent:${RELEASE_TAG} not published yet; waiting 30s..."
+            echo "Attempt ${attempt}/150: ghcr.io/cefiro-labs/cefiro-agent:${RELEASE_TAG} not published yet; waiting 30s..."
             sleep 30
           done
           echo "::error::Timed out waiting for ghcr.io/cefiro-labs/cefiro-agent:${RELEASE_TAG}. Re-run this workflow once upstream publication completes."
@@ -139,7 +139,7 @@ jobs:
           set -euo pipefail
           notes="$RUNNER_TEMP/release-notes.md"
           if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
-            gh release edit "$RELEASE_TAG" --title "Cefiro Agent ${RELEASE_TAG}" --notes-file "$notes"
+            gh release edit "$RELEASE_TAG" --title "Cefiro Agent ${RELEASE_TAG}" --notes-file "$notes" --latest
           else
-            gh release create "$RELEASE_TAG" --title "Cefiro Agent ${RELEASE_TAG}" --notes-file "$notes" --verify-tag
+            gh release create "$RELEASE_TAG" --title "Cefiro Agent ${RELEASE_TAG}" --notes-file "$notes" --latest --verify-tag
           fi
