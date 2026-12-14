@@ -1,0 +1,145 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to publish or update (e.g. v1.0.0)
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Resolve release tag
+        id: resolve
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          tag="$REF_NAME"
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            tag="$INPUT_TAG"
+          fi
+          if ! printf '%s\n' "$tag" | grep -Eq '^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'; then
+            echo "::error::Release tag must match vMAJOR.MINOR.PATCH, got '${tag}'"
+            exit 1
+          fi
+          printf 'tag=%s\nversion=%s\n' "$tag" "${tag#v}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ steps.resolve.outputs.tag }}
+
+      - name: Extract and validate CHANGELOG entry
+        env:
+          RELEASE_VERSION: ${{ steps.resolve.outputs.version }}
+        run: |
+          python3 - <<'PY'
+          import os, re, sys
+          from pathlib import Path
+
+          ver = os.environ["RELEASE_VERSION"]
+          repo_ver = Path("VERSION").read_text(encoding="utf-8").strip()
+          if repo_ver != ver:
+              sys.exit(f"VERSION ({repo_ver}) does not match release tag version ({ver})")
+
+          text = Path("CHANGELOG.md").read_text(encoding="utf-8")
+          m = re.search(rf"^## \[{re.escape(ver)}\]\s*-\s*\d{{4}}-\d{{2}}-\d{{2}}\s*$", text, re.M)
+          if not m:
+              sys.exit(f"CHANGELOG.md has no section for [{ver}] - YYYY-MM-DD")
+          start = m.end()
+          nxt = re.search(r"^## \[", text[start:], re.M)
+          raw = text[start:start + nxt.start()] if nxt else text[start:]
+          body_lines = [l for l in raw.splitlines() if not re.match(r"^\[[^\]]+\]:\s+\S+", l)]
+          body = "\n".join(body_lines).strip()
+          if not body:
+              sys.exit(f"CHANGELOG.md section for [{ver}] is empty")
+
+          out = Path(os.environ["RUNNER_TEMP"]) / "changelog-body.md"
+          out.write_text(body + "\n", encoding="utf-8")
+          PY
+
+      - name: Wait for signed OCI image digest on GHCR
+        id: oci
+        env:
+          RELEASE_TAG: ${{ steps.resolve.outputs.tag }}
+        run: |
+          set -euo pipefail
+          digest=""
+          for attempt in $(seq 1 50); do
+            token="$(curl -fsSL "https://ghcr.io/token?scope=repository:cefiro-labs/cefiro-agent:pull" | python3 -c 'import json,sys; print(json.load(sys.stdin)["token"])')"
+            headers="$(curl -fsSI \
+              -H "Authorization: Bearer ${token}" \
+              -H "Accept: application/vnd.oci.image.index.v1+json, application/vnd.docker.distribution.manifest.list.v2+json, application/vnd.oci.image.manifest.v1+json" \
+              "https://ghcr.io/v2/cefiro-labs/cefiro-agent/manifests/${RELEASE_TAG}" 2>/dev/null || true)"
+            digest="$(printf '%s\n' "$headers" | awk 'tolower($1) == "docker-content-digest:" {print $2}' | tr -d '\r\n')"
+            if printf '%s\n' "$digest" | grep -Eq '^sha256:[0-9a-f]{64}$'; then
+              echo "Found ghcr.io/cefiro-labs/cefiro-agent:${RELEASE_TAG} -> ${digest}"
+              printf 'digest=%s\n' "$digest" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "Attempt ${attempt}/50: ghcr.io/cefiro-labs/cefiro-agent:${RELEASE_TAG} not published yet; waiting 30s..."
+            sleep 30
+          done
+          echo "::error::Timed out waiting for ghcr.io/cefiro-labs/cefiro-agent:${RELEASE_TAG}. Re-run this workflow once upstream publication completes."
+          exit 1
+
+      - name: Build release notes
+        env:
+          RELEASE_TAG: ${{ steps.resolve.outputs.tag }}
+          RELEASE_VERSION: ${{ steps.resolve.outputs.version }}
+          IMAGE_DIGEST: ${{ steps.oci.outputs.digest }}
+        run: |
+          set -euo pipefail
+          notes="$RUNNER_TEMP/release-notes.md"
+          cat "$RUNNER_TEMP/changelog-body.md" > "$notes"
+          cat >> "$notes" <<EOF
+
+          ## Installation & Verification
+
+          - **Container image:** \`ghcr.io/cefiro-labs/cefiro-agent:${RELEASE_TAG}@${IMAGE_DIGEST}\`
+          - **Helm chart:** \`oci://ghcr.io/cefiro-labs/charts/cefiro-agent\`
+
+          \`\`\`bash
+          helm upgrade --install cefiro-agent \\
+            oci://ghcr.io/cefiro-labs/charts/cefiro-agent \\
+            --namespace cefiro-agent --create-namespace
+          \`\`\`
+
+          Verify the signed OCI image digest with Cosign:
+
+          \`\`\`bash
+          cosign verify \\
+            --certificate-identity-regexp '^https://github\\.com/Cefiro-Labs/.*@refs/tags/${RELEASE_TAG}$' \\
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com \\
+            ghcr.io/cefiro-labs/cefiro-agent:${RELEASE_TAG}@${IMAGE_DIGEST}
+          \`\`\`
+          EOF
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ steps.resolve.outputs.tag }}
+        run: |
+          set -euo pipefail
+          notes="$RUNNER_TEMP/release-notes.md"
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release edit "$RELEASE_TAG" --title "Cefiro Agent ${RELEASE_TAG}" --notes-file "$notes"
+          else
+            gh release create "$RELEASE_TAG" --title "Cefiro Agent ${RELEASE_TAG}" --notes-file "$notes" --verify-tag
+          fi

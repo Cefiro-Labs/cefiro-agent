@@ -64,4 +64,4 @@ docker build --target runtime-ceph-debian -t cefiro-agent:local .
 
 ## Contributing and mirror notice
 
-`Cefiro-Labs/cefiro-agent` is automatically synchronized from Cefiro Labs' upstream source repository. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to report issues or propose changes, and [LICENSE](LICENSE) and [NOTICE](NOTICE) for licensing terms.
+`Cefiro-Labs/cefiro-agent` is automatically synchronized from Cefiro Labs' upstream source repository. See [CHANGELOG.md](CHANGELOG.md) for release history, [CONTRIBUTING.md](CONTRIBUTING.md) for how to report issues or propose changes, and [LICENSE](LICENSE) and [NOTICE](NOTICE) for licensing terms.
