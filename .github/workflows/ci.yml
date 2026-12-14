@@ -34,6 +34,7 @@ jobs:
         env:
           CGO_ENABLED: "0"
         run: |
+          while IFS= read -r v; do unset "$v"; done < <(compgen -e AGENT_ || true)
           pkgs=$(go list -e -f '{{.ImportPath}}{{range .Deps}} {{.}}{{end}}' ./... | awk -v n='github.com/Cefiro-Labs/cefiro-agent/agent/internal/services/ceph/native' '{for (i=1;i<=NF;i++) if ($i==n) next; print $1}')
           go vet $pkgs
           go test -short -count=1 $pkgs
