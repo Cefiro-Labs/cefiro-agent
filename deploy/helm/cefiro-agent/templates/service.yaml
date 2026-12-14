@@ -1,0 +1,23 @@
+{{- if .Values.service.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "cefiro-agent.fullname" . }}
+  labels:
+    {{- include "cefiro-agent.labels" . | nindent 4 }}
+  {{- with .Values.service.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  type: {{ .Values.service.type }}
+  # A NotReady agent (API outage, rejected credentials) still serves metrics;
+  # keep it in the endpoints so those outage metrics stay scrapeable.
+  publishNotReadyAddresses: true
+  selector:
+    {{- include "cefiro-agent.selectorLabels" . | nindent 4 }}
+  ports:
+    - name: metrics
+      port: {{ .Values.config.metricsPort }}
+      targetPort: metrics
+{{- end }}

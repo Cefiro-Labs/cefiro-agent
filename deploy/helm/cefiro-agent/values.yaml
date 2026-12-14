@@ -1,0 +1,398 @@
+# Cefiro agent. Deployed into the CUSTOMER's cluster, not the SaaS cluster.
+#
+# Create cefiro-agent-credentials in the release namespace first, then:
+#   helm upgrade --install cefiro-agent oci://ghcr.io/cefiro-labs/charts/cefiro-agent --version "$AGENT_CHART_VERSION" --namespace cefiro-agent --create-namespace
+
+image:
+  repository: ghcr.io/cefiro-labs/cefiro-agent
+  # Published charts replace these two values: every package pins the
+  # immutable image tag its CI run verified, with pullPolicy IfNotPresent
+  # (docs/CI_DELIVERY.md). Only this source chart, used for development,
+  # follows the mutable `latest` (always pulled). Set a tag to pin a version.
+  tag: latest
+  pullPolicy: Always
+
+# The image is published to ghcr.io. If the package is private, create a
+# docker-registry secret in the namespace and name it here:
+#   kubectl -n cefiro-agent create secret docker-registry ghcr \
+#     --docker-server=ghcr.io --docker-username=<user> --docker-password=<PAT>
+imagePullSecrets: []
+
+# --- Connection to the Cefiro API -----------------------------------------
+# Defaults are the SECURE ones. The dev manifest used plaintext http + gRPC
+# without TLS, which puts the OAuth2 bearer AND every ChangeSet (they carry
+# ConfigMap data and the literal environment values of reported workloads;
+# never a Secret object) in the clear on the wire.
+api:
+  # Hostname or IP of the Cefiro API, without scheme, port or path. Required.
+  host: cefiro.io
+  httpScheme: https
+  httpPort: 443
+  httpTokenPath: /oauth2/token
+  grpcPort: 443
+  # API GRPC_MAX_RECEIVE_MESSAGE_SIZE must exceed this value. Maximum: 15 MiB (API default 16 MB).
+  maxChangeSetBytes: 15728640
+  grpcTlsEnabled: true
+  # Verified TLS is mandatory: with httpScheme=http, grpcTlsEnabled=false or
+  # tlsInsecureSkipVerify=true the chart and the agent refuse to start unless
+  # this is true. Development stacks only.
+  allowInsecureTransport: false
+  # Disables certificate verification. Needs allowInsecureTransport=true; for a
+  # private CA, mount it with caSecretName or caConfigMapName instead.
+  tlsInsecureSkipVerify: false
+  # Private CA that signs the API's certificate: ONE existing Secret or
+  # ConfigMap in the release namespace holding the PEM bundle under caKey.
+  # Mounted at /etc/cefiro/api-ca/ca.crt (AGENT_API_TLS_CA_FILE). Nothing else
+  # is needed from that object. The agent then trusts only this CA for the API
+  # (add AGENT_API_TLS_CA_APPEND_SYSTEM=true in extraEnv to keep the system
+  # roots too).
+  caSecretName: ""
+  caConfigMapName: ""
+  caKey: ca.crt
+  # Client certificate for mutual TLS only: an existing Secret that MUST hold
+  # tls.crt and tls.key (the agent exits without them). Its tlsSecretCAKey
+  # entry (ca.crt) is also used as the API CA, and then the only one trusted,
+  # unless caSecretName or caConfigMapName is set; set tlsSecretCAKey="" when
+  # the API's certificate is publicly trusted or the Secret has no CA. For a
+  # private CA without mTLS use caSecretName instead.
+  tlsSecretName: ""
+  tlsSecretCAKey: ca.crt
+  # Increment on certificate or CA rotation to restart the single instance.
+  tlsSecretRevision: ""
+
+# --- Agent credentials (Hydra client-credentials) ---------------------------
+# Prefer existingSecret: values passed with --set land in the Helm release
+# secret and in your shell history. The secret must hold the keys
+# AGENT_API_CLIENT_ID and AGENT_API_CLIENT_SECRET.
+credentials:
+  existingSecret: cefiro-agent-credentials
+  # Increment whenever the credentials change (the external Secret, or
+  # clientSecret below); this rolls the pod. The pod template never carries a
+  # hash of the secret itself. Without a bump the agent keeps its old secret
+  # until the token endpoint rejects it repeatedly and it restarts (~20 min).
+  revision: ""
+  clientId: ""
+  clientSecret: ""
+
+# --- Agent configuration ----------------------------------------------------
+config:
+  # DEBUG, INFO, WARN or ERROR, in any case. DEBUG dumps continuously and
+  # voluminously, and the agent reads Secrets — raise it only while
+  # diagnosing, never as a steady state.
+  logLevel: INFO
+  # Log the payload of every Ceph change the agent reports, at INFO.
+  # Temporarily, while diagnosing.
+  debugCephJson: false
+  metricsPort: 9090
+  # Health probes and diagnostics (AGENT_DIAGNOSTIC_ADDRESS). Reachable by any
+  # pod unless networkPolicy.enabled=true (see below).
+  diagnosticPort: 8082
+  # Budget of the ordered shutdown after SIGTERM (AGENT_SHUTDOWN_TIMEOUT).
+  # terminationGracePeriodSeconds must be at least this + 10 (5s trace flush
+  # plus margin); rendering fails otherwise. Set it here, not in extraEnv.
+  shutdownTimeoutSeconds: 30
+
+# Any other AGENT_* setting; it overrides the agent's default. A variable
+# the chart sets itself (its ConfigMap keys, AGENT_POD_NAMESPACE,
+# AGENT_POD_NAME, GOMEMLIMIT) fails rendering, naming the value to use instead.
+extraEnv: []
+#  - name: AGENT_CEPH_COLLECT_INTERVAL
+#    value: "60s"
+
+# Host inspection and guarded node cordon/eviction are enabled by default.
+# Starting maintenance still requires approval in Cefiro. Temporary probe pods
+# use the running agent digest and are not privileged containers (privileged
+# false, no escalation, drop ALL, add SYS_ADMIN and SYS_PTRACE); they mount
+# read-only hostPath /proc and /sys and a private debugfs, without hostPID.
+mountMaintenance:
+  enabled: true
+  # The agent's account may create Pods in this namespace, which must allow
+  # the Pod Security level privileged for the probe (hostPath, SYS_ADMIN; the
+  # container itself is not privileged). A ValidatingAdmissionPolicy admits only the
+  # probe's exact shape (docs/specs/mount-maintenance.md#probe-admission-policy).
+  # auto: when the cluster serves admissionregistration.k8s.io/v1
+  # ValidatingAdmissionPolicy (Kubernetes 1.30+); enabled: always (fails on
+  # older clusters); disabled: never.
+  admissionPolicy: auto
+  # Image repositories a probe may use, as the runtime reports the agent's
+  # digest ("<repository>@sha256:..."). Empty: image.repository (plus its
+  # docker.io/ form when it names no registry). Set it when a registry mirror
+  # rewrites the repository name.
+  probeImageRepositories: []
+
+# Node maintenance (docs/specs/node-maintenance.md) is enabled by default: from
+# a cluster's Maintenance tab it plans, cordons and drains one storage node, then
+# uncordons it. Starting one still requires approval in Cefiro, and nothing is
+# forced past a PodDisruptionBudget. It shares the cluster-wide node patch and
+# pod eviction rules with mountMaintenance (either toggle renders them) and adds
+# a Role for its journal ConfigMap in this namespace.
+nodeMaintenance:
+  enabled: true
+
+# RBD mirroring (docs/specs/mirroring.md). Peering lets Cefiro pair two of your
+# clusters' block pools: the agent makes or opens a bootstrap token, creates the
+# peer Secret in the pool's namespace and patches the pool. That needs `create`
+# and `delete` on Secrets in each rbac.cephNamespaces namespace (nothing more on
+# them). Off by default; the plan says how to turn it on.
+#
+# Failover (docs/specs/mirroring-failover.md) lets Cefiro protect, relocate, fail
+# over and fail back the claims of a namespace between two paired clusters. The
+# agent then also writes, cluster-wide and exactly: VolumeReplications (create,
+# patch, delete), VolumeReplicationClasses (create), NetworkFences (create,
+# delete), ClientProfileMappings (create, update) and PersistentVolumes
+# (create). Reading those kinds, and the NetworkFenceClasses, is granted
+# whatever this value says. Off by default; the plan says how to turn it on.
+mirroring:
+  peering:
+    enabled: false
+  failover:
+    enabled: false
+
+# Workload performance per consumer (docs/specs/workload-performance.md): every
+# 30 seconds the agent reads the managers' RBD and CephFS perf reports
+# (`rbd perf image stats`, `fs perf stats`) of each Ceph cluster and ships the
+# ten busiest images and subvolumes by IOPS, throughput and latency. Reading
+# them makes the rbd_support module keep six OSD perf queries registered for
+# the cluster. The agent never enables a module: CephFS needs the `stats`
+# manager module, which an operator enables. Off: no command is sent.
+workloadPerformance:
+  enabled: true
+
+# Ceph namespaces for a fresh cluster (docs/specs/agent-connection.md,
+# criterion 95). The Roles of rbac.cephNamespaces need their namespaces to
+# exist, and Cefiro's Rook operator wizard installs only into a namespace it
+# may use. On: the chart creates each namespace of `names` (empty: every
+# rbac.cephNamespaces entry) labeled cefiro.io/ceph-namespace=true, which the
+# operator wizards accept, and with the Pod Security labels enforce, audit and
+# warn at `privileged`, which Rook's OSDs, host-network monitors and CSI node
+# plugins need. helm.sh/resource-policy: keep: uninstalling the agent, or
+# turning this off later, never deletes a namespace. Off by default: Helm
+# refuses to install a namespace that already exists, so leave it off when
+# Rook is already installed; turn it on only on a cluster without Rook.
+cephNamespaces:
+  create: false
+  # Each must also be in rbac.cephNamespaces (unless rbac.readAllSecrets) and
+  # differ from the release namespace.
+  names: []
+
+# Object storage features that need the agent to call a store's gateway.
+objectStorage:
+  adminOps:
+    # RGW admin operations from the agent (docs/specs/rgw-admin-operations.md).
+    # On: a Role in this namespace grants `get` on Secrets (the agent's code
+    # reads only the Secret of the admin user it created for the store it acts
+    # on, rook-ceph-object-user-<store>-<store>-cefiro-admin) and the agent
+    # advertises rgw-admin-ops-v1. Off: no Role, the capability is withheld and
+    # every rgw_ operation is refused. Kubernetes RBAC cannot match a Secret
+    # name by prefix, so the Role names no resource: turn this off if the
+    # agent's namespace holds Secrets you do not want the agent's account to be
+    # able to read.
+    enabled: true
+    # PEM bundle of the CA that signed the stores' gateway certificates. The
+    # agent trusts it and the cluster's service CA (when the pod has one), never
+    # the system roots. Empty with no service CA: every admin operation fails
+    # with tls_unverified.
+    caBundle: ""
+
+serviceAccount:
+  create: true
+  name: ""
+  annotations: {}
+
+# What the agent's ServiceAccount may do. Full table per toggle:
+# docs/specs/agent-connection.md#kubernetes-rbac. Imperative/GitOps is an API
+# preference; the chart does not select a mode. Set create=false only when
+# supplying equivalent Kubernetes RBAC separately.
+#
+# The base ClusterRole (always) is NOT read-only and NOT namespace-bound:
+#  - reads every ConfigMap, Pod and workload in the cluster, and the Secrets
+#    named below (every Secret only with readAllSecrets);
+#  - cluster-wide: delete/patch pods; create/patch/delete PVCs, StorageClasses,
+#    snapshots and Rook/ceph-csi CRs; patch/delete Deployments; patch
+#    StatefulSets/DaemonSets; patch/delete PersistentVolumes; create
+#    ConfigMaps and patch the two operator configuration ConfigMaps;
+#  - with mountMaintenance.enabled: patch nodes, evict pods anywhere, and
+#    create pods/ConfigMaps in the release namespace (Role);
+#  - with nodeMaintenance.enabled: patch nodes and evict pods anywhere (the
+#    same rules), and create/update its journal ConfigMap in the release
+#    namespace (Role);
+#  - with mirroring.peering.enabled: create and delete Secrets in each
+#    rbac.cephNamespaces namespace (its Role);
+#  - with mirroring.failover.enabled: create/patch/delete VolumeReplications,
+#    create VolumeReplicationClasses and PersistentVolumes, create/delete
+#    NetworkFences, create/update ClientProfileMappings, cluster-wide.
+# On Kubernetes 1.30+ (workloadWritePolicy) an admission policy narrows the
+# workload patches: a workload restart may change only its pod template's
+# metadata; the Rook/Ceph-CSI operator Deployments also take their operator
+# settings, never their account, host namespaces, volumes or command; the
+# snapshot controller Cefiro installed (rbac.operatorInstall.enabled) takes its
+# bundle's upgrade under the same limits; a Pod update only metadata; a Node
+# update never labels or taints; the monitors' Secret and ConfigMap only lose
+# Rook's disaster-protection finalizer. Without the
+# policy, a patch can rewrite any Pod, Node or workload template: an API
+# compromise then reaches every node (cluster-admin equivalent in practice).
+# It writes no Secret but the one named patch on rook-ceph-mon (a retirement's
+# finalizer release, granted only with that policy, which narrows it), never Jobs, CronJobs or
+# ReplicaSets, never creates
+# Deployments, DaemonSets or StatefulSets, and never replaces objects.
+rbac:
+  create: true
+  # Secret reads are granted by name (rook-ceph-mon and the default Rook CSI
+  # Secrets). Add the CSI Secret names your StorageClasses reference when they
+  # differ: mount maintenance blocks naming the missing one.
+  extraSecretNames: []
+  # Read every Secret in the cluster instead (service-account tokens and other
+  # credentials included). Not needed by any feature with the default names.
+  readAllSecrets: false
+  # The namespaces where Rook runs its CephClusters and operator and where the
+  # CSI keys live. The agent reads the Secrets above and writes the operator
+  # configuration (rook-ceph-operator-config) only there, through a Role per
+  # namespace. A CephCluster in another namespace stays disconnected (its
+  # rook-ceph-mon Secret cannot be read) until its namespace is added here.
+  # Ignored with readAllSecrets, which reads every Secret cluster-wide.
+  cephNamespaces:
+    - rook-ceph
+  # ValidatingAdmissionPolicy narrowing the agent's Pod, Node and workload
+  # updates (see above). auto: when the cluster serves
+  # admissionregistration.k8s.io/v1 ValidatingAdmissionPolicy (1.30+);
+  # enabled: always (fails on older clusters); disabled: never. Rendered with
+  # create=false too: externally supplied RBAC has the same reach.
+  workloadWritePolicy: auto
+  # Image repositories the operator Deployments may be switched to (an image
+  # already running stays allowed). Add your registry mirror here before
+  # changing the operator image repository from Cefiro.
+  operatorImageRepositories:
+    - docker.io/rook/ceph
+    - rook/ceph
+    - quay.io/cephcsi/ceph-csi-operator
+  # Installing the Rook/ceph-csi operator or the snapshot controller from
+  # Cefiro: Namespace, ServiceAccount, CRD and Deployment creation plus cluster
+  # RBAC writes with `escalate`/`bind`. That lets the agent grant ANY
+  # permission, including to itself: with this enabled (the default) the
+  # agent is cluster-admin equivalent. Set false when the operators are
+  # installed by other means.
+  operatorInstall:
+    enabled: true
+  # Kubelet access for node stats. true: the agent reads each kubelet directly
+  # (nodes/stats, nodes/metrics) and falls back per node to the API-server
+  # proxy when that fails (self-signed kubelet serving certificates, as on
+  # kubeadm, or port 10250 filtered), so stats work on any cluster. That
+  # fallback needs `get nodes/proxy`, which ALSO authorizes kubelet
+  # exec/attach on every node. Set false (direct only) once the kubelet is
+  # reachable and verifiable (see kubelet.caFile) to drop that permission.
+  nodeProxy:
+    enabled: true
+
+# Direct kubelet access (node stats). The serving certificate is verified
+# against the kubelet CA (default: the cluster CA). Clusters whose kubelets use
+# self-signed serving certificates need a CA bundle here, or — lab only —
+# insecureSkipVerify.
+kubelet:
+  # AGENT_K8S_KUBELET_ACCESS: auto, direct or proxy. Empty follows
+  # rbac.nodeProxy.enabled (true: auto, false: direct). auto and proxy need
+  # rbac.nodeProxy.enabled=true; proxy never dials a kubelet.
+  access: ""
+  # The CA bundle that signs the kubelets' serving certificates, from ONE
+  # existing Secret or ConfigMap in the release namespace, under caKey. It is
+  # mounted read-only at /etc/cefiro/kubelet-ca/ca.crt and the agent uses that
+  # path. The agent reads it at startup: restart it after rotating the bundle.
+  caSecretName: ""
+  caConfigMapName: ""
+  caKey: ca.crt
+  # Leave empty: the path is derived from the source above. Without a source
+  # only the service-account CA path (the default) is accepted, since the
+  # chart mounts nothing else.
+  caFile: ""
+  # Lab only: sends the kubelet-reader token (nodes/stats and nodes/metrics;
+  # never the agent's own token) to kubelets without verifying them. Needs
+  # api.allowInsecureTransport=true.
+  insecureSkipVerify: false
+
+# Single replica, Recreate strategy. Two agents sharing one client_id is
+# rejected by the API (single-instance enforcement), so a rolling update whose
+# new pod overlaps the old one would make the new pod fail to register.
+resources:
+  requests:
+    cpu: 50m
+    memory: 128Mi
+    ephemeral-storage: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+    ephemeral-storage: 1Gi
+# Memory sizing: the 512Mi limit fits Rook clusters of up to a few hundred
+# OSDs. Whatever the cluster size, a full scan keeps at most 32 MiB of its
+# batches waiting for the API, but the native Ceph collection, the scrape
+# target caches and each listed page grow with the OSD and node count. With
+# about 1,000 OSDs (3,000 or more Pods in the Rook namespace), set
+# limits.memory to 1Gi and leave the healthChecks thresholds below empty: they
+# derive from the limit.
+# GOMEMLIMIT for the agent: empty sets 80% of resources.limits.memory (in
+# bytes), so the Go runtime collects harder before the cgroup OOM kill; a Go
+# size ("400MiB") sets it explicitly; "off" leaves it unset.
+goMemLimit: ""
+
+# The memory health check reads the cgroup usage, which is capped by the pod
+# limit above. Empty (the default) derives 70% (warning) and 90% (critical:
+# reported degraded; the agent stays Ready) of resources.limits.memory, in
+# MiB: 358 and 460 for 512Mi.
+# Without a limit the agent's own defaults (512/1024) apply. Explicit values
+# (MiB) must not exceed the limit, and warning must not exceed critical:
+# rendering fails otherwise.
+healthChecks:
+  memoryWarningThresholdMb: ""
+  memoryCriticalThresholdMb: ""
+
+# Liveness is available during preflight; readiness remains false while remote
+# dependencies are unavailable. Startup budget covers local initialization.
+startupProbe:
+  periodSeconds: 2
+  timeoutSeconds: 3
+  failureThreshold: 30
+livenessProbe:
+  periodSeconds: 10
+  timeoutSeconds: 5
+  failureThreshold: 3
+readinessProbe:
+  periodSeconds: 5
+  timeoutSeconds: 5
+  failureThreshold: 3
+
+service:
+  # Exposes the metrics port for a Prometheus scrape. ClusterIP only — the
+  # agent is not a public service. NotReady agents stay in the endpoints
+  # (publishNotReadyAddresses) so metrics remain scrapeable during an outage.
+  enabled: true
+  type: ClusterIP
+  annotations: {}
+
+# Annotations on the Deployment object (e.g. a reloader's annotation, so a
+# rotated credentials Secret restarts the agent without credentials.revision).
+deploymentAnnotations: {}
+podAnnotations: {}
+podLabels: {}
+
+# Ingress policy for the metrics/diagnostic ports. OFF by default: then ANY
+# pod in the cluster can reach the diagnostic port (/info, stats; the
+# endpoints that expose cluster data stay disabled unless
+# AGENT_DIAGNOSTIC_EXPOSE_SENSITIVE=true) and the metrics port. It is not on
+# by default because a policy also blocks kubelet probes on CNIs that do not
+# exempt host traffic (the pod would never become Ready), and with an empty
+# metricsFrom it blocks every metrics scrape. Recommended once checked:
+#   networkPolicy:
+#     enabled: true
+#     metricsFrom:
+#       - namespaceSelector:
+#           matchLabels: {kubernetes.io/metadata.name: monitoring}
+networkPolicy:
+  enabled: false
+  # NetworkPolicyPeer entries allowed to scrape metrics. Empty with enabled=true
+  # denies all ingress (kubelet probes rely on the CNI's host exemption).
+  metricsFrom: []
+nodeSelector: {}
+tolerations: []
+affinity: {}
+priorityClassName: ""
+# Time before SIGKILL. Must be >= config.shutdownTimeoutSeconds + 10 (the
+# ordered shutdown, the 5s trace flush and a margin).
+terminationGracePeriodSeconds: 45

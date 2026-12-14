@@ -1,0 +1,785 @@
+{
+  "feature": [
+    {
+      "group": "",
+      "kind": "ConfigMap",
+      "resource": "configmaps",
+      "verbs": [
+        "create",
+        "patch"
+      ]
+    },
+    {
+      "group": "",
+      "kind": "Namespace",
+      "resource": "namespaces",
+      "verbs": [
+        "create",
+        "patch"
+      ]
+    },
+    {
+      "group": "",
+      "kind": "PersistentVolumeClaim",
+      "resource": "persistentvolumeclaims",
+      "verbs": [
+        "create",
+        "delete",
+        "patch"
+      ]
+    },
+    {
+      "group": "",
+      "kind": "PersistentVolume",
+      "resource": "persistentvolumes",
+      "verbs": [
+        "delete",
+        "patch"
+      ]
+    },
+    {
+      "group": "",
+      "kind": "Pod",
+      "resource": "pods",
+      "verbs": [
+        "delete",
+        "patch"
+      ]
+    },
+    {
+      "group": "",
+      "kind": "ServiceAccount",
+      "resource": "serviceaccounts",
+      "verbs": [
+        "create",
+        "delete",
+        "patch"
+      ]
+    },
+    {
+      "group": "apiextensions.k8s.io",
+      "kind": "CustomResourceDefinition",
+      "resource": "customresourcedefinitions",
+      "verbs": [
+        "create",
+        "patch"
+      ]
+    },
+    {
+      "group": "apps",
+      "kind": "DaemonSet",
+      "resource": "daemonsets",
+      "verbs": [
+        "patch"
+      ]
+    },
+    {
+      "group": "apps",
+      "kind": "Deployment",
+      "resource": "deployments",
+      "verbs": [
+        "create",
+        "delete",
+        "patch"
+      ]
+    },
+    {
+      "group": "apps",
+      "kind": "StatefulSet",
+      "resource": "statefulsets",
+      "verbs": [
+        "patch"
+      ]
+    },
+    {
+      "group": "ceph.rook.io",
+      "kind": "CephBlockPoolRadosNamespace",
+      "resource": "cephblockpoolradosnamespaces",
+      "verbs": [
+        "create",
+        "delete",
+        "patch"
+      ]
+    },
+    {
+      "group": "ceph.rook.io",
+      "kind": "CephBlockPool",
+      "resource": "cephblockpools",
+      "verbs": [
+        "create",
+        "delete",
+        "patch"
+      ]
+    },
+    {
+      "group": "ceph.rook.io",
+      "kind": "CephBucketNotification",
+      "resource": "cephbucketnotifications",
+      "verbs": [
+        "create",
+        "delete",
+        "patch"
+      ]
+    },
+    {
+      "group": "ceph.rook.io",
+      "kind": "CephBucketTopic",
+      "resource": "cephbuckettopics",
+      "verbs": [
+        "create",
+        "delete",
+        "patch"
+      ]
+    },
+    {
+      "group": "ceph.rook.io",
+      "kind": "CephClient",
+      "resource": "cephclients",
+      "verbs": [
+        "delete",
+        "patch"
+      ]
+    },
+    {
+      "group": "ceph.rook.io",
+      "kind": "CephCluster",
+      "resource": "cephclusters",
+      "verbs": [
+        "create",
+        "delete",
+        "patch"
+      ]
+    },
+    {
+      "group": "ceph.rook.io",
+      "kind": "CephFilesystem",
+      "resource": "cephfilesystems",
+      "verbs": [
+        "create",
+        "delete",
+        "patch"
+      ]
+    },
+    {
+      "group": "ceph.rook.io",
+      "kind": "CephFilesystemSubVolumeGroup",
+      "resource": "cephfilesystemsubvolumegroups",
+      "verbs": [
+        "create",
+        "delete",
+        "patch"
+      ]
+    },
+    {
+      "group": "ceph.rook.io",
+      "kind": "CephObjectRealm",
+      "resource": "cephobjectrealms",
+      "verbs": [
+        "create",
+        "delete",
+        "patch"
+      ]
+    },
+    {
+      "group": "ceph.rook.io",
+      "kind": "CephObjectStore",
+      "resource": "cephobjectstores",
+      "verbs": [
+        "create",
+        "delete",
+        "patch"
+      ]
+    },
+    {
+      "group": "ceph.rook.io",
+      "kind": "CephObjectStoreUser",
+      "resource": "cephobjectstoreusers",
+      "verbs": [
+        "create",
+        "delete",
+        "patch"
+      ]
+    },
+    {
+      "group": "ceph.rook.io",
+      "kind": "CephObjectZoneGroup",
+      "resource": "cephobjectzonegroups",
+      "verbs": [
+        "create",
+        "delete",
+        "patch"
+      ]
+    },
+    {
+      "group": "ceph.rook.io",
+      "kind": "CephObjectZone",
+      "resource": "cephobjectzones",
+      "verbs": [
+        "create",
+        "delete",
+        "patch"
+      ]
+    },
+    {
+      "group": "ceph.rook.io",
+      "kind": "CephRBDMirror",
+      "resource": "cephrbdmirrors",
+      "verbs": [
+        "create",
+        "delete",
+        "patch"
+      ]
+    },
+    {
+      "group": "csi.ceph.io",
+      "kind": "CephConnection",
+      "resource": "cephconnections",
+      "verbs": [
+        "delete"
+      ]
+    },
+    {
+      "group": "csi.ceph.io",
+      "kind": "ClientProfile",
+      "resource": "clientprofiles",
+      "verbs": [
+        "delete"
+      ]
+    },
+    {
+      "group": "csi.ceph.io",
+      "kind": "Driver",
+      "resource": "drivers",
+      "verbs": [
+        "create",
+        "delete",
+        "patch"
+      ]
+    },
+    {
+      "group": "csi.ceph.io",
+      "kind": "OperatorConfig",
+      "resource": "operatorconfigs",
+      "verbs": [
+        "create",
+        "delete",
+        "patch"
+      ]
+    },
+    {
+      "group": "groupsnapshot.storage.k8s.io",
+      "kind": "VolumeGroupSnapshotClass",
+      "resource": "volumegroupsnapshotclasses",
+      "verbs": [
+        "create",
+        "delete",
+        "patch"
+      ]
+    },
+    {
+      "group": "groupsnapshot.storage.k8s.io",
+      "kind": "VolumeGroupSnapshot",
+      "resource": "volumegroupsnapshots",
+      "verbs": [
+        "create",
+        "delete",
+        "patch"
+      ]
+    },
+    {
+      "group": "objectbucket.io",
+      "kind": "ObjectBucketClaim",
+      "resource": "objectbucketclaims",
+      "verbs": [
+        "create",
+        "delete",
+        "patch"
+      ]
+    },
+    {
+      "group": "objectbucket.io",
+      "kind": "ObjectBucket",
+      "resource": "objectbuckets",
+      "verbs": [
+        "delete",
+        "patch"
+      ]
+    },
+    {
+      "group": "rbac.authorization.k8s.io",
+      "kind": "ClusterRoleBinding",
+      "resource": "clusterrolebindings",
+      "verbs": [
+        "create",
+        "delete",
+        "patch"
+      ]
+    },
+    {
+      "group": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "resource": "clusterroles",
+      "verbs": [
+        "create",
+        "delete",
+        "patch"
+      ]
+    },
+    {
+      "group": "rbac.authorization.k8s.io",
+      "kind": "RoleBinding",
+      "resource": "rolebindings",
+      "verbs": [
+        "create",
+        "delete",
+        "patch"
+      ]
+    },
+    {
+      "group": "rbac.authorization.k8s.io",
+      "kind": "Role",
+      "resource": "roles",
+      "verbs": [
+        "create",
+        "delete",
+        "patch"
+      ]
+    },
+    {
+      "group": "snapshot.storage.k8s.io",
+      "kind": "VolumeSnapshotClass",
+      "resource": "volumesnapshotclasses",
+      "verbs": [
+        "create",
+        "delete",
+        "patch"
+      ]
+    },
+    {
+      "group": "snapshot.storage.k8s.io",
+      "kind": "VolumeSnapshotContent",
+      "resource": "volumesnapshotcontents",
+      "verbs": [
+        "delete",
+        "patch"
+      ]
+    },
+    {
+      "group": "snapshot.storage.k8s.io",
+      "kind": "VolumeSnapshot",
+      "resource": "volumesnapshots",
+      "verbs": [
+        "create",
+        "delete",
+        "patch"
+      ]
+    },
+    {
+      "group": "storage.k8s.io",
+      "kind": "CSIDriver",
+      "resource": "csidrivers",
+      "verbs": [
+        "delete"
+      ]
+    },
+    {
+      "group": "storage.k8s.io",
+      "kind": "StorageClass",
+      "resource": "storageclasses",
+      "verbs": [
+        "create",
+        "delete",
+        "patch"
+      ]
+    }
+  ],
+  "editor_only": [
+    {
+      "group": "ceph.rook.io",
+      "kind": "CephCOSIDriver",
+      "resource": "cephcosidrivers",
+      "verbs": [
+        "create",
+        "delete",
+        "patch"
+      ]
+    },
+    {
+      "group": "ceph.rook.io",
+      "kind": "CephFilesystemMirror",
+      "resource": "cephfilesystemmirrors",
+      "verbs": [
+        "create",
+        "delete",
+        "patch"
+      ]
+    },
+    {
+      "group": "ceph.rook.io",
+      "kind": "CephNFS",
+      "resource": "cephnfses",
+      "verbs": [
+        "create",
+        "delete",
+        "patch"
+      ]
+    },
+    {
+      "group": "ceph.rook.io",
+      "kind": "CephNVMeOFGateway",
+      "resource": "cephnvmeofgateways",
+      "verbs": [
+        "create",
+        "delete",
+        "patch"
+      ]
+    },
+    {
+      "group": "ceph.rook.io",
+      "kind": "CephObjectStoreAccount",
+      "resource": "cephobjectstoreaccounts",
+      "verbs": [
+        "create",
+        "delete",
+        "patch"
+      ]
+    },
+    {
+      "group": "csi.ceph.io",
+      "kind": "CephConnection",
+      "resource": "cephconnections",
+      "verbs": [
+        "create",
+        "patch"
+      ]
+    },
+    {
+      "group": "csi.ceph.io",
+      "kind": "ClientProfileMapping",
+      "resource": "clientprofilemappings",
+      "verbs": [
+        "create",
+        "patch"
+      ]
+    },
+    {
+      "group": "csi.ceph.io",
+      "kind": "ClientProfile",
+      "resource": "clientprofiles",
+      "verbs": [
+        "create",
+        "patch"
+      ]
+    },
+    {
+      "group": "objectbucket.io",
+      "kind": "ObjectBucket",
+      "resource": "objectbuckets",
+      "verbs": [
+        "create"
+      ]
+    }
+  ],
+  "readable": [
+    {
+      "group": "",
+      "kind": "ConfigMap",
+      "resource": "configmaps"
+    },
+    {
+      "group": "",
+      "kind": "Endpoints",
+      "resource": "endpoints"
+    },
+    {
+      "group": "",
+      "kind": "Event",
+      "resource": "events"
+    },
+    {
+      "group": "",
+      "kind": "Namespace",
+      "resource": "namespaces"
+    },
+    {
+      "group": "",
+      "kind": "Node",
+      "resource": "nodes"
+    },
+    {
+      "group": "",
+      "kind": "PersistentVolumeClaim",
+      "resource": "persistentvolumeclaims"
+    },
+    {
+      "group": "",
+      "kind": "PersistentVolume",
+      "resource": "persistentvolumes"
+    },
+    {
+      "group": "",
+      "kind": "Pod",
+      "resource": "pods"
+    },
+    {
+      "group": "",
+      "kind": "ReplicationController",
+      "resource": "replicationcontrollers"
+    },
+    {
+      "group": "",
+      "kind": "ServiceAccount",
+      "resource": "serviceaccounts"
+    },
+    {
+      "group": "",
+      "kind": "Service",
+      "resource": "services"
+    },
+    {
+      "group": "apiextensions.k8s.io",
+      "kind": "CustomResourceDefinition",
+      "resource": "customresourcedefinitions"
+    },
+    {
+      "group": "apps",
+      "kind": "DaemonSet",
+      "resource": "daemonsets"
+    },
+    {
+      "group": "apps",
+      "kind": "Deployment",
+      "resource": "deployments"
+    },
+    {
+      "group": "apps",
+      "kind": "ReplicaSet",
+      "resource": "replicasets"
+    },
+    {
+      "group": "apps",
+      "kind": "StatefulSet",
+      "resource": "statefulsets"
+    },
+    {
+      "group": "batch",
+      "kind": "CronJob",
+      "resource": "cronjobs"
+    },
+    {
+      "group": "batch",
+      "kind": "Job",
+      "resource": "jobs"
+    },
+    {
+      "group": "ceph.rook.io",
+      "kind": "CephBlockPoolRadosNamespace",
+      "resource": "cephblockpoolradosnamespaces"
+    },
+    {
+      "group": "ceph.rook.io",
+      "kind": "CephBlockPool",
+      "resource": "cephblockpools"
+    },
+    {
+      "group": "ceph.rook.io",
+      "kind": "CephBucketNotification",
+      "resource": "cephbucketnotifications"
+    },
+    {
+      "group": "ceph.rook.io",
+      "kind": "CephBucketTopic",
+      "resource": "cephbuckettopics"
+    },
+    {
+      "group": "ceph.rook.io",
+      "kind": "CephClient",
+      "resource": "cephclients"
+    },
+    {
+      "group": "ceph.rook.io",
+      "kind": "CephCluster",
+      "resource": "cephclusters"
+    },
+    {
+      "group": "ceph.rook.io",
+      "kind": "CephCOSIDriver",
+      "resource": "cephcosidrivers"
+    },
+    {
+      "group": "ceph.rook.io",
+      "kind": "CephFilesystemMirror",
+      "resource": "cephfilesystemmirrors"
+    },
+    {
+      "group": "ceph.rook.io",
+      "kind": "CephFilesystem",
+      "resource": "cephfilesystems"
+    },
+    {
+      "group": "ceph.rook.io",
+      "kind": "CephFilesystemSubVolumeGroup",
+      "resource": "cephfilesystemsubvolumegroups"
+    },
+    {
+      "group": "ceph.rook.io",
+      "kind": "CephNFS",
+      "resource": "cephnfses"
+    },
+    {
+      "group": "ceph.rook.io",
+      "kind": "CephObjectRealm",
+      "resource": "cephobjectrealms"
+    },
+    {
+      "group": "ceph.rook.io",
+      "kind": "CephObjectStoreAccount",
+      "resource": "cephobjectstoreaccounts"
+    },
+    {
+      "group": "ceph.rook.io",
+      "kind": "CephObjectStore",
+      "resource": "cephobjectstores"
+    },
+    {
+      "group": "ceph.rook.io",
+      "kind": "CephObjectStoreUser",
+      "resource": "cephobjectstoreusers"
+    },
+    {
+      "group": "ceph.rook.io",
+      "kind": "CephObjectZoneGroup",
+      "resource": "cephobjectzonegroups"
+    },
+    {
+      "group": "ceph.rook.io",
+      "kind": "CephObjectZone",
+      "resource": "cephobjectzones"
+    },
+    {
+      "group": "ceph.rook.io",
+      "kind": "CephRBDMirror",
+      "resource": "cephrbdmirrors"
+    },
+    {
+      "group": "csi.ceph.io",
+      "kind": "CephConnection",
+      "resource": "cephconnections"
+    },
+    {
+      "group": "csi.ceph.io",
+      "kind": "ClientProfile",
+      "resource": "clientprofiles"
+    },
+    {
+      "group": "csi.ceph.io",
+      "kind": "Driver",
+      "resource": "drivers"
+    },
+    {
+      "group": "csi.ceph.io",
+      "kind": "OperatorConfig",
+      "resource": "operatorconfigs"
+    },
+    {
+      "group": "groupsnapshot.storage.k8s.io",
+      "kind": "VolumeGroupSnapshotClass",
+      "resource": "volumegroupsnapshotclasses"
+    },
+    {
+      "group": "groupsnapshot.storage.k8s.io",
+      "kind": "VolumeGroupSnapshotContent",
+      "resource": "volumegroupsnapshotcontents"
+    },
+    {
+      "group": "groupsnapshot.storage.k8s.io",
+      "kind": "VolumeGroupSnapshot",
+      "resource": "volumegroupsnapshots"
+    },
+    {
+      "group": "objectbucket.io",
+      "kind": "ObjectBucketClaim",
+      "resource": "objectbucketclaims"
+    },
+    {
+      "group": "objectbucket.io",
+      "kind": "ObjectBucket",
+      "resource": "objectbuckets"
+    },
+    {
+      "group": "objectstorage.k8s.io",
+      "kind": "BucketAccessClass",
+      "resource": "bucketaccessclasses"
+    },
+    {
+      "group": "objectstorage.k8s.io",
+      "kind": "BucketAccess",
+      "resource": "bucketaccesses"
+    },
+    {
+      "group": "objectstorage.k8s.io",
+      "kind": "BucketClaim",
+      "resource": "bucketclaims"
+    },
+    {
+      "group": "objectstorage.k8s.io",
+      "kind": "BucketClass",
+      "resource": "bucketclasses"
+    },
+    {
+      "group": "objectstorage.k8s.io",
+      "kind": "Bucket",
+      "resource": "buckets"
+    },
+    {
+      "group": "policy",
+      "kind": "PodDisruptionBudget",
+      "resource": "poddisruptionbudgets"
+    },
+    {
+      "group": "rbac.authorization.k8s.io",
+      "kind": "ClusterRoleBinding",
+      "resource": "clusterrolebindings"
+    },
+    {
+      "group": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "resource": "clusterroles"
+    },
+    {
+      "group": "rbac.authorization.k8s.io",
+      "kind": "RoleBinding",
+      "resource": "rolebindings"
+    },
+    {
+      "group": "rbac.authorization.k8s.io",
+      "kind": "Role",
+      "resource": "roles"
+    },
+    {
+      "group": "snapshot.storage.k8s.io",
+      "kind": "VolumeSnapshotClass",
+      "resource": "volumesnapshotclasses"
+    },
+    {
+      "group": "snapshot.storage.k8s.io",
+      "kind": "VolumeSnapshotContent",
+      "resource": "volumesnapshotcontents"
+    },
+    {
+      "group": "snapshot.storage.k8s.io",
+      "kind": "VolumeSnapshot",
+      "resource": "volumesnapshots"
+    },
+    {
+      "group": "storage.k8s.io",
+      "kind": "CSIDriver",
+      "resource": "csidrivers"
+    },
+    {
+      "group": "storage.k8s.io",
+      "kind": "StorageClass",
+      "resource": "storageclasses"
+    }
+  ]
+}

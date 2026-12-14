@@ -1,0 +1,7 @@
+go test fuzz v1
+[]byte("0")
+uint16(1)
+uint16(29968)
+byte('\x03')
+byte('\u008d')
+byte('&')

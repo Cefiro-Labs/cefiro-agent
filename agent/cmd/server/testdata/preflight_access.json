@@ -1,0 +1,553 @@
+[
+  {
+    "verb": "list",
+    "group": "",
+    "resource": "configmaps",
+    "name": "rook-ceph-mon-endpoints"
+  },
+  {
+    "verb": "watch",
+    "group": "",
+    "resource": "configmaps",
+    "name": "rook-ceph-mon-endpoints"
+  },
+  {
+    "verb": "list",
+    "group": "",
+    "resource": "configmaps",
+    "name": "rook-ceph-operator-config"
+  },
+  {
+    "verb": "watch",
+    "group": "",
+    "resource": "configmaps",
+    "name": "rook-ceph-operator-config"
+  },
+  {
+    "verb": "list",
+    "group": "",
+    "resource": "events"
+  },
+  {
+    "verb": "list",
+    "group": "",
+    "resource": "namespaces",
+    "name": "kube-system"
+  },
+  {
+    "verb": "list",
+    "group": "",
+    "resource": "nodes"
+  },
+  {
+    "verb": "watch",
+    "group": "",
+    "resource": "nodes"
+  },
+  {
+    "verb": "list",
+    "group": "",
+    "resource": "persistentvolumeclaims"
+  },
+  {
+    "verb": "watch",
+    "group": "",
+    "resource": "persistentvolumeclaims"
+  },
+  {
+    "verb": "list",
+    "group": "",
+    "resource": "pods"
+  },
+  {
+    "verb": "watch",
+    "group": "",
+    "resource": "pods"
+  },
+  {
+    "verb": "get",
+    "group": "",
+    "resource": "pods",
+    "subresource": "log",
+    "optional": true
+  },
+  {
+    "verb": "get",
+    "group": "",
+    "resource": "secrets",
+    "name": "rook-ceph-mon"
+  },
+  {
+    "verb": "list",
+    "group": "",
+    "resource": "secrets",
+    "name": "rook-ceph-mon"
+  },
+  {
+    "verb": "watch",
+    "group": "",
+    "resource": "secrets",
+    "name": "rook-ceph-mon"
+  },
+  {
+    "verb": "get",
+    "group": "apiextensions.k8s.io",
+    "resource": "customresourcedefinitions"
+  },
+  {
+    "verb": "list",
+    "group": "apps",
+    "resource": "daemonsets"
+  },
+  {
+    "verb": "watch",
+    "group": "apps",
+    "resource": "daemonsets"
+  },
+  {
+    "verb": "list",
+    "group": "apps",
+    "resource": "deployments"
+  },
+  {
+    "verb": "watch",
+    "group": "apps",
+    "resource": "deployments"
+  },
+  {
+    "verb": "list",
+    "group": "ceph.rook.io",
+    "resource": "cephblockpoolradosnamespaces"
+  },
+  {
+    "verb": "watch",
+    "group": "ceph.rook.io",
+    "resource": "cephblockpoolradosnamespaces"
+  },
+  {
+    "verb": "list",
+    "group": "ceph.rook.io",
+    "resource": "cephblockpools"
+  },
+  {
+    "verb": "watch",
+    "group": "ceph.rook.io",
+    "resource": "cephblockpools"
+  },
+  {
+    "verb": "list",
+    "group": "ceph.rook.io",
+    "resource": "cephbucketnotifications"
+  },
+  {
+    "verb": "watch",
+    "group": "ceph.rook.io",
+    "resource": "cephbucketnotifications"
+  },
+  {
+    "verb": "list",
+    "group": "ceph.rook.io",
+    "resource": "cephbuckettopics"
+  },
+  {
+    "verb": "watch",
+    "group": "ceph.rook.io",
+    "resource": "cephbuckettopics"
+  },
+  {
+    "verb": "list",
+    "group": "ceph.rook.io",
+    "resource": "cephclients"
+  },
+  {
+    "verb": "watch",
+    "group": "ceph.rook.io",
+    "resource": "cephclients"
+  },
+  {
+    "verb": "list",
+    "group": "ceph.rook.io",
+    "resource": "cephclusters"
+  },
+  {
+    "verb": "watch",
+    "group": "ceph.rook.io",
+    "resource": "cephclusters"
+  },
+  {
+    "verb": "list",
+    "group": "ceph.rook.io",
+    "resource": "cephcosidrivers"
+  },
+  {
+    "verb": "watch",
+    "group": "ceph.rook.io",
+    "resource": "cephcosidrivers"
+  },
+  {
+    "verb": "list",
+    "group": "ceph.rook.io",
+    "resource": "cephfilesystemmirrors"
+  },
+  {
+    "verb": "watch",
+    "group": "ceph.rook.io",
+    "resource": "cephfilesystemmirrors"
+  },
+  {
+    "verb": "list",
+    "group": "ceph.rook.io",
+    "resource": "cephfilesystems"
+  },
+  {
+    "verb": "watch",
+    "group": "ceph.rook.io",
+    "resource": "cephfilesystems"
+  },
+  {
+    "verb": "list",
+    "group": "ceph.rook.io",
+    "resource": "cephfilesystemsubvolumegroups"
+  },
+  {
+    "verb": "watch",
+    "group": "ceph.rook.io",
+    "resource": "cephfilesystemsubvolumegroups"
+  },
+  {
+    "verb": "list",
+    "group": "ceph.rook.io",
+    "resource": "cephobjectrealms"
+  },
+  {
+    "verb": "watch",
+    "group": "ceph.rook.io",
+    "resource": "cephobjectrealms"
+  },
+  {
+    "verb": "list",
+    "group": "ceph.rook.io",
+    "resource": "cephobjectstoreaccounts"
+  },
+  {
+    "verb": "watch",
+    "group": "ceph.rook.io",
+    "resource": "cephobjectstoreaccounts"
+  },
+  {
+    "verb": "list",
+    "group": "ceph.rook.io",
+    "resource": "cephobjectstores"
+  },
+  {
+    "verb": "watch",
+    "group": "ceph.rook.io",
+    "resource": "cephobjectstores"
+  },
+  {
+    "verb": "list",
+    "group": "ceph.rook.io",
+    "resource": "cephobjectstoreusers"
+  },
+  {
+    "verb": "watch",
+    "group": "ceph.rook.io",
+    "resource": "cephobjectstoreusers"
+  },
+  {
+    "verb": "list",
+    "group": "ceph.rook.io",
+    "resource": "cephobjectzonegroups"
+  },
+  {
+    "verb": "watch",
+    "group": "ceph.rook.io",
+    "resource": "cephobjectzonegroups"
+  },
+  {
+    "verb": "list",
+    "group": "ceph.rook.io",
+    "resource": "cephobjectzones"
+  },
+  {
+    "verb": "watch",
+    "group": "ceph.rook.io",
+    "resource": "cephobjectzones"
+  },
+  {
+    "verb": "list",
+    "group": "ceph.rook.io",
+    "resource": "cephrbdmirrors"
+  },
+  {
+    "verb": "watch",
+    "group": "ceph.rook.io",
+    "resource": "cephrbdmirrors"
+  },
+  {
+    "verb": "list",
+    "group": "csi.ceph.io",
+    "resource": "cephconnections",
+    "optional": true
+  },
+  {
+    "verb": "watch",
+    "group": "csi.ceph.io",
+    "resource": "cephconnections",
+    "optional": true
+  },
+  {
+    "verb": "list",
+    "group": "csi.ceph.io",
+    "resource": "clientprofilemappings",
+    "optional": true
+  },
+  {
+    "verb": "watch",
+    "group": "csi.ceph.io",
+    "resource": "clientprofilemappings",
+    "optional": true
+  },
+  {
+    "verb": "list",
+    "group": "csi.ceph.io",
+    "resource": "clientprofiles",
+    "optional": true
+  },
+  {
+    "verb": "watch",
+    "group": "csi.ceph.io",
+    "resource": "clientprofiles",
+    "optional": true
+  },
+  {
+    "verb": "list",
+    "group": "csi.ceph.io",
+    "resource": "drivers",
+    "optional": true
+  },
+  {
+    "verb": "watch",
+    "group": "csi.ceph.io",
+    "resource": "drivers",
+    "optional": true
+  },
+  {
+    "verb": "list",
+    "group": "csi.ceph.io",
+    "resource": "operatorconfigs",
+    "optional": true
+  },
+  {
+    "verb": "watch",
+    "group": "csi.ceph.io",
+    "resource": "operatorconfigs",
+    "optional": true
+  },
+  {
+    "verb": "list",
+    "group": "csiaddons.openshift.io",
+    "resource": "csiaddonsnodes",
+    "optional": true
+  },
+  {
+    "verb": "watch",
+    "group": "csiaddons.openshift.io",
+    "resource": "csiaddonsnodes",
+    "optional": true
+  },
+  {
+    "verb": "list",
+    "group": "csiaddons.openshift.io",
+    "resource": "networkfenceclasses",
+    "optional": true
+  },
+  {
+    "verb": "list",
+    "group": "csiaddons.openshift.io",
+    "resource": "networkfences",
+    "optional": true
+  },
+  {
+    "verb": "watch",
+    "group": "csiaddons.openshift.io",
+    "resource": "networkfences",
+    "optional": true
+  },
+  {
+    "verb": "list",
+    "group": "groupsnapshot.storage.k8s.io",
+    "resource": "volumegroupsnapshotclasses",
+    "optional": true
+  },
+  {
+    "verb": "watch",
+    "group": "groupsnapshot.storage.k8s.io",
+    "resource": "volumegroupsnapshotclasses",
+    "optional": true
+  },
+  {
+    "verb": "list",
+    "group": "groupsnapshot.storage.k8s.io",
+    "resource": "volumegroupsnapshotcontents",
+    "optional": true
+  },
+  {
+    "verb": "watch",
+    "group": "groupsnapshot.storage.k8s.io",
+    "resource": "volumegroupsnapshotcontents",
+    "optional": true
+  },
+  {
+    "verb": "list",
+    "group": "groupsnapshot.storage.k8s.io",
+    "resource": "volumegroupsnapshots",
+    "optional": true
+  },
+  {
+    "verb": "watch",
+    "group": "groupsnapshot.storage.k8s.io",
+    "resource": "volumegroupsnapshots",
+    "optional": true
+  },
+  {
+    "verb": "list",
+    "group": "objectbucket.io",
+    "resource": "objectbucketclaims"
+  },
+  {
+    "verb": "watch",
+    "group": "objectbucket.io",
+    "resource": "objectbucketclaims"
+  },
+  {
+    "verb": "list",
+    "group": "objectbucket.io",
+    "resource": "objectbuckets"
+  },
+  {
+    "verb": "watch",
+    "group": "objectbucket.io",
+    "resource": "objectbuckets"
+  },
+  {
+    "verb": "list",
+    "group": "objectstorage.k8s.io",
+    "resource": "bucketaccessclasses"
+  },
+  {
+    "verb": "watch",
+    "group": "objectstorage.k8s.io",
+    "resource": "bucketaccessclasses"
+  },
+  {
+    "verb": "list",
+    "group": "objectstorage.k8s.io",
+    "resource": "bucketaccesses"
+  },
+  {
+    "verb": "watch",
+    "group": "objectstorage.k8s.io",
+    "resource": "bucketaccesses"
+  },
+  {
+    "verb": "list",
+    "group": "objectstorage.k8s.io",
+    "resource": "bucketclaims"
+  },
+  {
+    "verb": "watch",
+    "group": "objectstorage.k8s.io",
+    "resource": "bucketclaims"
+  },
+  {
+    "verb": "list",
+    "group": "objectstorage.k8s.io",
+    "resource": "bucketclasses"
+  },
+  {
+    "verb": "watch",
+    "group": "objectstorage.k8s.io",
+    "resource": "bucketclasses"
+  },
+  {
+    "verb": "list",
+    "group": "objectstorage.k8s.io",
+    "resource": "buckets"
+  },
+  {
+    "verb": "watch",
+    "group": "objectstorage.k8s.io",
+    "resource": "buckets"
+  },
+  {
+    "verb": "list",
+    "group": "replication.storage.openshift.io",
+    "resource": "volumereplicationclasses",
+    "optional": true
+  },
+  {
+    "verb": "watch",
+    "group": "replication.storage.openshift.io",
+    "resource": "volumereplicationclasses",
+    "optional": true
+  },
+  {
+    "verb": "list",
+    "group": "replication.storage.openshift.io",
+    "resource": "volumereplications",
+    "optional": true
+  },
+  {
+    "verb": "watch",
+    "group": "replication.storage.openshift.io",
+    "resource": "volumereplications",
+    "optional": true
+  },
+  {
+    "verb": "list",
+    "group": "snapshot.storage.k8s.io",
+    "resource": "volumesnapshotclasses",
+    "optional": true
+  },
+  {
+    "verb": "watch",
+    "group": "snapshot.storage.k8s.io",
+    "resource": "volumesnapshotclasses",
+    "optional": true
+  },
+  {
+    "verb": "list",
+    "group": "snapshot.storage.k8s.io",
+    "resource": "volumesnapshotcontents",
+    "optional": true
+  },
+  {
+    "verb": "watch",
+    "group": "snapshot.storage.k8s.io",
+    "resource": "volumesnapshotcontents",
+    "optional": true
+  },
+  {
+    "verb": "list",
+    "group": "snapshot.storage.k8s.io",
+    "resource": "volumesnapshots",
+    "optional": true
+  },
+  {
+    "verb": "watch",
+    "group": "snapshot.storage.k8s.io",
+    "resource": "volumesnapshots",
+    "optional": true
+  },
+  {
+    "verb": "list",
+    "group": "storage.k8s.io",
+    "resource": "storageclasses"
+  },
+  {
+    "verb": "watch",
+    "group": "storage.k8s.io",
+    "resource": "storageclasses"
+  }
+]

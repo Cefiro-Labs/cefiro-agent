@@ -1,0 +1,50 @@
+[
+  {
+    "id": "v5",
+    "management_mode": "imperative",
+    "policy_revision": "1",
+    "management_resource_type": "object_stores",
+    "generic_update_resource_request": {
+      "group": "ceph.rook.io",
+      "api_version": "v1",
+      "kind": "CephObjectStoreUser",
+      "namespace": "cefiro-agent",
+      "name": "my-store-cefiro-admin",
+      "patch_data": "{\"spec\":{\"capabilities\":{\"zone\":\"read\"}}}",
+      "patch_type": "merge",
+      "origin": "WRITE_ORIGIN_FEATURE"
+    }
+  },
+  {
+    "id": "v6",
+    "management_mode": "imperative",
+    "policy_revision": "1",
+    "management_resource_type": "object_stores",
+    "generic_update_resource_request": {
+      "group": "ceph.rook.io",
+      "api_version": "v1",
+      "kind": "CephObjectStoreUser",
+      "namespace": "cefiro-agent",
+      "name": "my-store-cefiro-admin",
+      "patch_data": "{\"spec\":{\"capabilities\":{\"buckets\":\"read\",\"usage\":\"read\",\"zone\":\"read\"}}}",
+      "patch_type": "merge",
+      "origin": "WRITE_ORIGIN_FEATURE"
+    }
+  },
+  {
+    "id": "v7",
+    "management_mode": "imperative",
+    "policy_revision": "1",
+    "management_resource_type": "object_stores",
+    "generic_update_resource_request": {
+      "group": "ceph.rook.io",
+      "api_version": "v1",
+      "kind": "CephObjectStoreUser",
+      "namespace": "cefiro-agent",
+      "name": "my-store-cefiro-admin",
+      "patch_data": "{\"spec\":{\"capabilities\":{\"buckets\":\"read, write\",\"ratelimit\":\"read, write\",\"usage\":\"read\",\"zone\":\"read\"}}}",
+      "patch_type": "merge",
+      "origin": "WRITE_ORIGIN_FEATURE"
+    }
+  }
+]

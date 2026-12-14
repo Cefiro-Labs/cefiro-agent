@@ -1,0 +1,173 @@
+# DefaultYAML as pushed by APIs before follow_redirects: false (commit 02b69fb5).
+# Pinned so a new agent keeps accepting an old API's configuration. Never edit.
+global:
+  scrape_interval: 30s
+  scrape_timeout: 10s
+scrape_configs:
+  - job_name: ceph-mgr
+    kubernetes_sd_configs:
+      - role: endpoints
+    relabel_configs:
+      - source_labels: [__address__]
+        regex: .*:9283
+        action: keep
+      - target_label: cefiro_type
+        replacement: ceph-cluster
+      - source_labels: [__meta_kubernetes_namespace]
+        target_label: cefiro_namespace
+      - source_labels: [__meta_kubernetes_pod_name]
+        target_label: cefiro_name
+      - source_labels: [__meta_kubernetes_pod_label_rook_cluster]
+        regex: (.+)
+        target_label: cefiro_name
+        replacement: $1
+  - job_name: rook-ceph-exporter
+    # CephFS subvolume gauges expire after a 30s idle window by default.
+    scrape_interval: 15s
+    kubernetes_sd_configs:
+      - role: pod
+    relabel_configs:
+      - source_labels: [__meta_kubernetes_pod_label_app]
+        regex: rook-ceph-exporter
+        action: keep
+      # The exporter's container port is named "http-metrics" on :9926, but scope by
+      # label and pin the address so any extra ports collapse to a single target.
+      # ponytail: 9926 is the Rook ceph-exporter default (spec.monitoring.exporter.
+      # port). Calibrate if a cluster overrides it. Verified live on v1.20 (2026-07-03).
+      - source_labels: [__meta_kubernetes_pod_ip]
+        regex: (.+)
+        target_label: __address__
+        replacement: $1:9926
+      - target_label: cefiro_type
+        replacement: pod
+      - source_labels: [__meta_kubernetes_namespace]
+        target_label: cefiro_namespace
+      - source_labels: [__meta_kubernetes_pod_name]
+        target_label: cefiro_name
+  # Kubelet volume stats: per-PVC capacity/used/available + inode usage, labeled
+  # by persistentvolumeclaim + namespace (the PVC's own labels). Universal — works
+  # for both RBD and CephFS volumes, no Ceph mgr change. Written in the API-server
+  # proxy form older agents scrape as-is (needs get nodes/proxy RBAC, which also
+  # authorizes kubelet exec); newer agents rewrite it to direct kubelet access
+  # (nodes/metrics) with a per-node proxy fallback. Keep the __metrics_path__
+  # template exact: it is how the agent recognizes this job. metric_relabel keeps
+  # only the volume-stats series so we don't ingest the kubelet's full (large)
+  # metric surface.
+  - job_name: kubelet-volume-stats
+    scheme: https
+    kubernetes_sd_configs:
+      - role: node
+    bearer_token_file: /var/run/secrets/kubernetes.io/serviceaccount/token
+    # kubernetes.default.svc's serving cert is signed by the cluster CA mounted
+    # in every service account — verify it instead of skipping verification.
+    tls_config:
+      ca_file: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+    relabel_configs:
+      - target_label: __address__
+        replacement: kubernetes.default.svc:443
+      - source_labels: [__meta_kubernetes_node_name]
+        regex: (.+)
+        target_label: __metrics_path__
+        replacement: /api/v1/nodes/$1/proxy/metrics
+      - target_label: cefiro_type
+        replacement: volume
+      - source_labels: [__meta_kubernetes_node_name]
+        target_label: cefiro_name
+    metric_relabel_configs:
+      - source_labels: [__name__]
+        regex: kubelet_volume_stats_.*
+        action: keep
+  # Kubelet cadvisor: node root-fs usage + per-daemon memory. Same kubelet access
+  # contract as kubelet-volume-stats (proxy form here, direct nodes/metrics access
+  # after the agent's rewrite, exact path template). Node fs is where
+  # hostPath (dataDirHostPath) mon/mgr stores sit — a node running low is what raises
+  # MON_DISK_LOW there. Memory (working set) is the mgr's failure analog: it keeps no
+  # disk store, so OOMKill is what takes it down.
+  #
+  # cadvisor exposes a huge surface, so the metric_relabel keeps only two families,
+  # each with its own bound to hold cardinality flat: container_fs_* pinned to id="/"
+  # (one series per device per node, no per-container fan-out) and memory/CPU pinned
+  # to rook-ceph-* and ceph-csi pods (the Monitoring tabs plot both against the
+  # configured requests/limits). Prometheus keeps are AND-only, so we tag wanted
+  # series with a temp __keep__ label (OR of two ANDs), keep on it, then drop it.
+  - job_name: node-cadvisor
+    scheme: https
+    kubernetes_sd_configs:
+      - role: node
+    bearer_token_file: /var/run/secrets/kubernetes.io/serviceaccount/token
+    # kubernetes.default.svc's serving cert is signed by the cluster CA mounted
+    # in every service account — verify it instead of skipping verification.
+    tls_config:
+      ca_file: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+    relabel_configs:
+      - target_label: __address__
+        replacement: kubernetes.default.svc:443
+      - source_labels: [__meta_kubernetes_node_name]
+        regex: (.+)
+        target_label: __metrics_path__
+        replacement: /api/v1/nodes/$1/proxy/metrics/cadvisor
+      - target_label: cefiro_type
+        replacement: node
+      - source_labels: [__meta_kubernetes_node_name]
+        target_label: cefiro_name
+    metric_relabel_configs:
+      - source_labels: [__name__, id]
+        regex: container_fs_(usage|limit)_bytes;/
+        target_label: __keep__
+        replacement: "1"
+      - source_labels: [__name__, pod]
+        regex: (container_memory_working_set_bytes|container_cpu_usage_seconds_total);(rook-ceph-|ceph-csi-controller-manager-).*
+        target_label: __keep__
+        replacement: "1"
+      # CSI plugin pods are named "<driver>.csi.ceph.com-(ctrlplugin|nodeplugin)-…";
+      # their memory + CPU feed the CSI operator Monitoring tab.
+      - source_labels: [__name__, pod]
+        regex: (container_memory_working_set_bytes|container_cpu_usage_seconds_total);.*\.csi\.ceph\.com-.*
+        target_label: __keep__
+        replacement: "1"
+      - source_labels: [__keep__]
+        regex: "1"
+        action: keep
+      - regex: __keep__
+        action: labeldrop
+  # agent-self: the agent scrapes its own metrics port so the telemetry pipeline
+  # reports on itself. Without this job agent_change_dropped_total — the ONLY
+  # signal that drop-oldest is discarding discovered changes — is incremented
+  # in-process and read by nobody, and a dead scraper is indistinguishable from
+  # an unconfigured one (no series arrive either way, the pod stays Ready and
+  # /health says healthy). Verified live 2026-08-03: a connected agent was
+  # already sitting on agent_change_dropped_total{reason="send_failed"}=6 with
+  # nothing surfacing it.
+  - job_name: agent-self
+    kubernetes_sd_configs:
+      - role: pod
+    relabel_configs:
+      - source_labels: [__meta_kubernetes_pod_label_app]
+        regex: cefiro-agent
+        action: keep
+      # ponytail: 9090 is the deployed AGENT_METRICS_ADDRESS
+      # (deploy/k8s/agent/cefiro-agent.yaml). Calibrate if a deployment overrides it.
+      - source_labels: [__meta_kubernetes_pod_ip]
+        regex: (.+)
+        target_label: __address__
+        replacement: $1:9090
+      - target_label: cefiro_type
+        replacement: agent
+      - source_labels: [__meta_kubernetes_namespace]
+        target_label: cefiro_namespace
+      - source_labels: [__meta_kubernetes_pod_name]
+        target_label: cefiro_name
+    metric_relabel_configs:
+      # Narrow on purpose: only the series that answer "is this agent shipping
+      # everything it discovered, and are its streams healthy?". The endpoint
+      # serves ~288 series (go_*, otel_*, the full runtime families); keeping all
+      # of them would nearly quadruple this job's ingest for no consumer.
+      # Prometheus synthesizes the "up" series for the target on its own, which
+      # is the liveness half. (No backticks in here: this is a Go raw string.)
+      - source_labels: [__name__]
+        regex: agent_(change_dropped_total|change_queue_length|send_failures_total|heartbeat_failures_total|connection_state_changes_total|goroutines)
+        action: keep
+      # otel_scope_* is stamped on every series by the OTel Prometheus exporter
+      # and carries no information beyond "cefiro.agent".
+      - regex: otel_scope_.*
+        action: labeldrop

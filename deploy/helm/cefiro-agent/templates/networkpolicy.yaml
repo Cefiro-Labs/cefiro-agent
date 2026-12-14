@@ -1,0 +1,24 @@
+{{- if .Values.networkPolicy.enabled }}
+# Ingress only: the agent's own egress (API server, Ceph mons/OSDs, Cefiro API,
+# kubelets) varies per cluster and stays unrestricted.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "cefiro-agent.fullname" . }}
+  labels:
+    {{- include "cefiro-agent.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "cefiro-agent.selectorLabels" . | nindent 6 }}
+  policyTypes: [Ingress]
+  {{- if .Values.networkPolicy.metricsFrom }}
+  ingress:
+    - from:
+        {{- toYaml .Values.networkPolicy.metricsFrom | nindent 8 }}
+      ports:
+        - {protocol: TCP, port: {{ .Values.config.metricsPort }}}
+  {{- else }}
+  ingress: []
+  {{- end }}
+{{- end }}

@@ -1,0 +1,382 @@
+# Generated: helm template of deploy/helm/cefiro-agent (rbac.workloadWritePolicy=enabled), the admission policies and their bindings.
+# tests/unit/test_helm_agent_workload_policy.py keeps it current (UPDATE_GOLDEN=1 rewrites it).
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: cefiro-agent-cefiro-agent-pod-writes
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+    - apiGroups:
+      - ''
+      apiVersions:
+      - v1
+      operations:
+      - UPDATE
+      resources:
+      - pods
+  matchConditions:
+  - name: agent-service-account
+    expression: request.userInfo.username == 'system:serviceaccount:cefiro-agent:cefiro-agent'
+  validations:
+  - expression: object.spec == oldObject.spec
+    message: the agent may change only a Pod's metadata
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: cefiro-agent-cefiro-agent-node-writes
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+    - apiGroups:
+      - ''
+      apiVersions:
+      - v1
+      operations:
+      - UPDATE
+      resources:
+      - nodes
+  matchConditions:
+  - name: agent-service-account
+    expression: request.userInfo.username == 'system:serviceaccount:cefiro-agent:cefiro-agent'
+  validations:
+  - expression: has(object.metadata.labels) == has(oldObject.metadata.labels) && (!has(object.metadata.labels)
+      || object.metadata.labels == oldObject.metadata.labels) && has(object.spec.taints)
+      == has(oldObject.spec.taints) && (!has(object.spec.taints) || object.spec.taints
+      == oldObject.spec.taints)
+    message: 'the agent may only cordon a Node: labels and taints unchanged'
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: cefiro-agent-cefiro-agent-workload-writes
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+    - apiGroups:
+      - apps
+      apiVersions:
+      - v1
+      operations:
+      - UPDATE
+      resources:
+      - deployments
+      - statefulsets
+      - daemonsets
+  matchConditions:
+  - name: agent-service-account
+    expression: request.userInfo.username == 'system:serviceaccount:cefiro-agent:cefiro-agent'
+  variables:
+  - name: oldOperator
+    expression: request.resource.resource == 'deployments' && ((has(oldObject.metadata.labels)
+      && ([['operator', 'rook'], ['app', 'rook-ceph-operator'], ['app.kubernetes.io/name',
+      'rook-ceph-operator'], ['app.kubernetes.io/part-of', 'rook-ceph-operator'],
+      ['app.kubernetes.io/name', 'ceph-csi-operator'], ['app.kubernetes.io/part-of',
+      'ceph-csi-operator'], ['app.kubernetes.io/instance', 'ceph-csi-operator']].exists(l,
+      l[0] in oldObject.metadata.labels && oldObject.metadata.labels[l[0]] == l[1])
+      || ('app.kubernetes.io/component' in oldObject.metadata.labels && oldObject.metadata.labels['app.kubernetes.io/component']
+      == 'operator' && 'app.kubernetes.io/part-of' in oldObject.metadata.labels &&
+      oldObject.metadata.labels['app.kubernetes.io/part-of'] == 'rook-ceph'))) ||
+      (oldObject.metadata.name.contains('ceph-csi') && oldObject.metadata.name.contains('controller-manager')))
+  - name: newOperator
+    expression: request.resource.resource == 'deployments' && ((has(object.metadata.labels)
+      && ([['operator', 'rook'], ['app', 'rook-ceph-operator'], ['app.kubernetes.io/name',
+      'rook-ceph-operator'], ['app.kubernetes.io/part-of', 'rook-ceph-operator'],
+      ['app.kubernetes.io/name', 'ceph-csi-operator'], ['app.kubernetes.io/part-of',
+      'ceph-csi-operator'], ['app.kubernetes.io/instance', 'ceph-csi-operator']].exists(l,
+      l[0] in object.metadata.labels && object.metadata.labels[l[0]] == l[1]) || ('app.kubernetes.io/component'
+      in object.metadata.labels && object.metadata.labels['app.kubernetes.io/component']
+      == 'operator' && 'app.kubernetes.io/part-of' in object.metadata.labels && object.metadata.labels['app.kubernetes.io/part-of']
+      == 'rook-ceph'))) || (object.metadata.name.contains('ceph-csi') && object.metadata.name.contains('controller-manager')))
+  - name: installers
+    expression: '[[''cefiro-snapshot-system'', ''snapshot-controller'', ''snapshot-support'',
+      ''registry.k8s.io/sig-storage/snapshot-controller'']]'
+  - name: oldInstaller
+    expression: request.resource.resource == 'deployments' && has(oldObject.metadata.namespace)
+      && has(oldObject.metadata.labels) && 'app.kubernetes.io/managed-by' in oldObject.metadata.labels
+      && oldObject.metadata.labels['app.kubernetes.io/managed-by'] == 'cefiro' &&
+      'cefiro.io/component' in oldObject.metadata.labels && variables.installers.exists(i,
+      i[0] == oldObject.metadata.namespace && i[1] == oldObject.metadata.name && i[2]
+      == oldObject.metadata.labels['cefiro.io/component'])
+  - name: newInstaller
+    expression: request.resource.resource == 'deployments' && has(object.metadata.namespace)
+      && has(object.metadata.labels) && 'app.kubernetes.io/managed-by' in object.metadata.labels
+      && object.metadata.labels['app.kubernetes.io/managed-by'] == 'cefiro' && 'cefiro.io/component'
+      in object.metadata.labels && variables.installers.exists(i, i[0] == object.metadata.namespace
+      && i[1] == object.metadata.name && i[2] == object.metadata.labels['cefiro.io/component'])
+  - name: installerRepositories
+    expression: variables.installers.filter(i, has(oldObject.metadata.namespace) &&
+      i[0] == oldObject.metadata.namespace && i[1] == oldObject.metadata.name).map(i,
+      i[3])
+  validations:
+  - expression: variables.oldOperator || variables.oldInstaller || object.spec.template.spec
+      == oldObject.spec.template.spec
+    message: 'the agent may only restart a workload: pod template spec unchanged'
+  - expression: variables.oldOperator || !variables.newOperator
+    message: the agent may not label a workload as a Rook or Ceph-CSI operator
+  - expression: '!variables.oldOperator || (has(object.spec.template.spec.serviceAccountName)
+      == has(oldObject.spec.template.spec.serviceAccountName) && (!has(object.spec.template.spec.serviceAccountName)
+      || object.spec.template.spec.serviceAccountName == oldObject.spec.template.spec.serviceAccountName)
+      && has(object.spec.template.spec.serviceAccount) == has(oldObject.spec.template.spec.serviceAccount)
+      && (!has(object.spec.template.spec.serviceAccount) || object.spec.template.spec.serviceAccount
+      == oldObject.spec.template.spec.serviceAccount) && has(object.spec.template.spec.automountServiceAccountToken)
+      == has(oldObject.spec.template.spec.automountServiceAccountToken) && (!has(object.spec.template.spec.automountServiceAccountToken)
+      || object.spec.template.spec.automountServiceAccountToken == oldObject.spec.template.spec.automountServiceAccountToken)
+      && has(object.spec.template.spec.hostNetwork) == has(oldObject.spec.template.spec.hostNetwork)
+      && (!has(object.spec.template.spec.hostNetwork) || object.spec.template.spec.hostNetwork
+      == oldObject.spec.template.spec.hostNetwork) && has(object.spec.template.spec.hostPID)
+      == has(oldObject.spec.template.spec.hostPID) && (!has(object.spec.template.spec.hostPID)
+      || object.spec.template.spec.hostPID == oldObject.spec.template.spec.hostPID)
+      && has(object.spec.template.spec.hostIPC) == has(oldObject.spec.template.spec.hostIPC)
+      && (!has(object.spec.template.spec.hostIPC) || object.spec.template.spec.hostIPC
+      == oldObject.spec.template.spec.hostIPC) && has(object.spec.template.spec.securityContext)
+      == has(oldObject.spec.template.spec.securityContext) && (!has(object.spec.template.spec.securityContext)
+      || object.spec.template.spec.securityContext == oldObject.spec.template.spec.securityContext)
+      && has(object.spec.template.spec.volumes) == has(oldObject.spec.template.spec.volumes)
+      && (!has(object.spec.template.spec.volumes) || object.spec.template.spec.volumes
+      == oldObject.spec.template.spec.volumes) && has(object.spec.template.spec.initContainers)
+      == has(oldObject.spec.template.spec.initContainers) && (!has(object.spec.template.spec.initContainers)
+      || object.spec.template.spec.initContainers == oldObject.spec.template.spec.initContainers)
+      && has(object.spec.template.spec.schedulerName) == has(oldObject.spec.template.spec.schedulerName)
+      && (!has(object.spec.template.spec.schedulerName) || object.spec.template.spec.schedulerName
+      == oldObject.spec.template.spec.schedulerName) && has(object.spec.template.spec.runtimeClassName)
+      == has(oldObject.spec.template.spec.runtimeClassName) && (!has(object.spec.template.spec.runtimeClassName)
+      || object.spec.template.spec.runtimeClassName == oldObject.spec.template.spec.runtimeClassName)
+      && has(object.spec.template.spec.dnsPolicy) == has(oldObject.spec.template.spec.dnsPolicy)
+      && (!has(object.spec.template.spec.dnsPolicy) || object.spec.template.spec.dnsPolicy
+      == oldObject.spec.template.spec.dnsPolicy) && has(object.spec.template.spec.dnsConfig)
+      == has(oldObject.spec.template.spec.dnsConfig) && (!has(object.spec.template.spec.dnsConfig)
+      || object.spec.template.spec.dnsConfig == oldObject.spec.template.spec.dnsConfig)
+      && has(object.spec.template.spec.hostAliases) == has(oldObject.spec.template.spec.hostAliases)
+      && (!has(object.spec.template.spec.hostAliases) || object.spec.template.spec.hostAliases
+      == oldObject.spec.template.spec.hostAliases) && has(object.spec.template.spec.shareProcessNamespace)
+      == has(oldObject.spec.template.spec.shareProcessNamespace) && (!has(object.spec.template.spec.shareProcessNamespace)
+      || object.spec.template.spec.shareProcessNamespace == oldObject.spec.template.spec.shareProcessNamespace)
+      && has(object.spec.template.spec.hostUsers) == has(oldObject.spec.template.spec.hostUsers)
+      && (!has(object.spec.template.spec.hostUsers) || object.spec.template.spec.hostUsers
+      == oldObject.spec.template.spec.hostUsers))'
+    message: 'operator Deployment: account, host namespaces, security context, volumes,
+      init containers, scheduler, runtime class and DNS settings unchanged'
+  - expression: '!variables.oldOperator || (size(object.spec.template.spec.containers)
+      == size(oldObject.spec.template.spec.containers) && object.spec.template.spec.containers.all(c,
+      oldObject.spec.template.spec.containers.exists(p, p.name == c.name && has(c.command)
+      == has(p.command) && (!has(c.command) || c.command == p.command) && has(c.args)
+      == has(p.args) && (!has(c.args) || c.args == p.args) && has(c.volumeMounts)
+      == has(p.volumeMounts) && (!has(c.volumeMounts) || c.volumeMounts == p.volumeMounts)
+      && has(c.securityContext) == has(p.securityContext) && (!has(c.securityContext)
+      || c.securityContext == p.securityContext) && has(c.lifecycle) == has(p.lifecycle)
+      && (!has(c.lifecycle) || c.lifecycle == p.lifecycle) && has(c.workingDir) ==
+      has(p.workingDir) && (!has(c.workingDir) || c.workingDir == p.workingDir) &&
+      has(c.envFrom) == has(p.envFrom) && (!has(c.envFrom) || c.envFrom == p.envFrom)
+      && has(c.volumeDevices) == has(p.volumeDevices) && (!has(c.volumeDevices) ||
+      c.volumeDevices == p.volumeDevices) && (!has(c.ports) || c.ports.all(x, !has(x.hostPort)
+      || x.hostPort == 0 || (has(p.ports) && p.ports.exists(y, has(y.hostPort) &&
+      y.hostPort == x.hostPort)))))))'
+    message: 'operator Deployment: the same containers, commands, mounts, security
+      context, lifecycle hooks and host ports'
+  - expression: '!variables.oldOperator || object.spec.template.spec.containers.all(c,
+      oldObject.spec.template.spec.containers.exists(p, p.name == c.name && (p.image
+      == c.image || c.image.startsWith((p.image.split(''@'')[0].lastIndexOf('':'')
+      > p.image.split(''@'')[0].lastIndexOf(''/'') ? p.image.split(''@'')[0].substring(0,
+      p.image.split(''@'')[0].lastIndexOf('':'')) : p.image.split(''@'')[0]) + '':'')
+      || c.image.startsWith((p.image.split(''@'')[0].lastIndexOf('':'') > p.image.split(''@'')[0].lastIndexOf(''/'')
+      ? p.image.split(''@'')[0].substring(0, p.image.split(''@'')[0].lastIndexOf('':''))
+      : p.image.split(''@'')[0]) + ''@''))) || [''docker.io/rook/ceph'', ''rook/ceph'',
+      ''quay.io/cephcsi/ceph-csi-operator''].exists(r, c.image.startsWith(r + '':'')
+      || c.image.startsWith(r + ''@'')))'
+    message: 'operator Deployment: images from the running repository or rbac.operatorImageRepositories'
+  - expression: variables.oldInstaller || !variables.newInstaller
+    message: the agent may not label a workload as a Cefiro-installed controller
+  - expression: '!variables.oldInstaller || (has(object.spec.template.spec.serviceAccountName)
+      == has(oldObject.spec.template.spec.serviceAccountName) && (!has(object.spec.template.spec.serviceAccountName)
+      || object.spec.template.spec.serviceAccountName == oldObject.spec.template.spec.serviceAccountName)
+      && has(object.spec.template.spec.serviceAccount) == has(oldObject.spec.template.spec.serviceAccount)
+      && (!has(object.spec.template.spec.serviceAccount) || object.spec.template.spec.serviceAccount
+      == oldObject.spec.template.spec.serviceAccount) && has(object.spec.template.spec.automountServiceAccountToken)
+      == has(oldObject.spec.template.spec.automountServiceAccountToken) && (!has(object.spec.template.spec.automountServiceAccountToken)
+      || object.spec.template.spec.automountServiceAccountToken == oldObject.spec.template.spec.automountServiceAccountToken)
+      && has(object.spec.template.spec.hostNetwork) == has(oldObject.spec.template.spec.hostNetwork)
+      && (!has(object.spec.template.spec.hostNetwork) || object.spec.template.spec.hostNetwork
+      == oldObject.spec.template.spec.hostNetwork) && has(object.spec.template.spec.hostPID)
+      == has(oldObject.spec.template.spec.hostPID) && (!has(object.spec.template.spec.hostPID)
+      || object.spec.template.spec.hostPID == oldObject.spec.template.spec.hostPID)
+      && has(object.spec.template.spec.hostIPC) == has(oldObject.spec.template.spec.hostIPC)
+      && (!has(object.spec.template.spec.hostIPC) || object.spec.template.spec.hostIPC
+      == oldObject.spec.template.spec.hostIPC) && has(object.spec.template.spec.securityContext)
+      == has(oldObject.spec.template.spec.securityContext) && (!has(object.spec.template.spec.securityContext)
+      || object.spec.template.spec.securityContext == oldObject.spec.template.spec.securityContext)
+      && has(object.spec.template.spec.volumes) == has(oldObject.spec.template.spec.volumes)
+      && (!has(object.spec.template.spec.volumes) || object.spec.template.spec.volumes
+      == oldObject.spec.template.spec.volumes) && has(object.spec.template.spec.initContainers)
+      == has(oldObject.spec.template.spec.initContainers) && (!has(object.spec.template.spec.initContainers)
+      || object.spec.template.spec.initContainers == oldObject.spec.template.spec.initContainers)
+      && has(object.spec.template.spec.schedulerName) == has(oldObject.spec.template.spec.schedulerName)
+      && (!has(object.spec.template.spec.schedulerName) || object.spec.template.spec.schedulerName
+      == oldObject.spec.template.spec.schedulerName) && has(object.spec.template.spec.runtimeClassName)
+      == has(oldObject.spec.template.spec.runtimeClassName) && (!has(object.spec.template.spec.runtimeClassName)
+      || object.spec.template.spec.runtimeClassName == oldObject.spec.template.spec.runtimeClassName)
+      && has(object.spec.template.spec.dnsPolicy) == has(oldObject.spec.template.spec.dnsPolicy)
+      && (!has(object.spec.template.spec.dnsPolicy) || object.spec.template.spec.dnsPolicy
+      == oldObject.spec.template.spec.dnsPolicy) && has(object.spec.template.spec.dnsConfig)
+      == has(oldObject.spec.template.spec.dnsConfig) && (!has(object.spec.template.spec.dnsConfig)
+      || object.spec.template.spec.dnsConfig == oldObject.spec.template.spec.dnsConfig)
+      && has(object.spec.template.spec.hostAliases) == has(oldObject.spec.template.spec.hostAliases)
+      && (!has(object.spec.template.spec.hostAliases) || object.spec.template.spec.hostAliases
+      == oldObject.spec.template.spec.hostAliases) && has(object.spec.template.spec.shareProcessNamespace)
+      == has(oldObject.spec.template.spec.shareProcessNamespace) && (!has(object.spec.template.spec.shareProcessNamespace)
+      || object.spec.template.spec.shareProcessNamespace == oldObject.spec.template.spec.shareProcessNamespace)
+      && has(object.spec.template.spec.hostUsers) == has(oldObject.spec.template.spec.hostUsers)
+      && (!has(object.spec.template.spec.hostUsers) || object.spec.template.spec.hostUsers
+      == oldObject.spec.template.spec.hostUsers))'
+    message: 'Cefiro-installed controller: account, host namespaces, security context,
+      volumes, init containers, scheduler, runtime class and DNS settings unchanged'
+  - expression: '!variables.oldInstaller || (size(object.spec.template.spec.containers)
+      == size(oldObject.spec.template.spec.containers) && object.spec.template.spec.containers.all(c,
+      oldObject.spec.template.spec.containers.exists(p, p.name == c.name && has(c.command)
+      == has(p.command) && (!has(c.command) || c.command == p.command) && has(c.volumeMounts)
+      == has(p.volumeMounts) && (!has(c.volumeMounts) || c.volumeMounts == p.volumeMounts)
+      && has(c.securityContext) == has(p.securityContext) && (!has(c.securityContext)
+      || c.securityContext == p.securityContext) && has(c.lifecycle) == has(p.lifecycle)
+      && (!has(c.lifecycle) || c.lifecycle == p.lifecycle) && has(c.workingDir) ==
+      has(p.workingDir) && (!has(c.workingDir) || c.workingDir == p.workingDir) &&
+      has(c.envFrom) == has(p.envFrom) && (!has(c.envFrom) || c.envFrom == p.envFrom)
+      && has(c.volumeDevices) == has(p.volumeDevices) && (!has(c.volumeDevices) ||
+      c.volumeDevices == p.volumeDevices) && (!has(c.ports) || c.ports.all(x, !has(x.hostPort)
+      || x.hostPort == 0 || (has(p.ports) && p.ports.exists(y, has(y.hostPort) &&
+      y.hostPort == x.hostPort)))))))'
+    message: 'Cefiro-installed controller: the same containers, commands, mounts,
+      security context, lifecycle hooks and host ports'
+  - expression: '!variables.oldInstaller || object.spec.template.spec.containers.all(c,
+      oldObject.spec.template.spec.containers.exists(p, p.name == c.name && p.image
+      == c.image) || variables.installerRepositories.exists(r, c.image.startsWith(r
+      + '':'') || c.image.startsWith(r + ''@'')))'
+    message: 'Cefiro-installed controller: images from the running image or the bundle''s
+      repository'
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: cefiro-agent-cefiro-agent-mon-secret-writes
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+    - apiGroups:
+      - ''
+      apiVersions:
+      - v1
+      operations:
+      - UPDATE
+      resources:
+      - secrets
+      resourceNames:
+      - rook-ceph-mon
+  matchConditions:
+  - name: agent-service-account
+    expression: request.userInfo.username == 'system:serviceaccount:cefiro-agent:cefiro-agent'
+  validations:
+  - expression: '(has(object.metadata.finalizers) ? object.metadata.finalizers : [])
+      == (has(oldObject.metadata.finalizers) ? oldObject.metadata.finalizers : []).filter(f,
+      f != ''ceph.rook.io/disaster-protection'')'
+    message: the agent may only remove the disaster-protection finalizer
+  - expression: has(object.data) == has(oldObject.data) && (!has(object.data) || object.data
+      == oldObject.data) && has(object.type) == has(oldObject.type) && (!has(object.type)
+      || object.type == oldObject.type) && has(object.immutable) == has(oldObject.immutable)
+      && (!has(object.immutable) || object.immutable == oldObject.immutable) && has(object.metadata.labels)
+      == has(oldObject.metadata.labels) && (!has(object.metadata.labels) || object.metadata.labels
+      == oldObject.metadata.labels) && has(object.metadata.annotations) == has(oldObject.metadata.annotations)
+      && (!has(object.metadata.annotations) || object.metadata.annotations == oldObject.metadata.annotations)
+      && has(object.metadata.ownerReferences) == has(oldObject.metadata.ownerReferences)
+      && (!has(object.metadata.ownerReferences) || object.metadata.ownerReferences
+      == oldObject.metadata.ownerReferences)
+    message: 'the agent may only release the disaster-protection finalizer of the
+      monitors'' Secret: data, labels, annotations and owners unchanged'
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: cefiro-agent-cefiro-agent-mon-configmap-writes
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+    - apiGroups:
+      - ''
+      apiVersions:
+      - v1
+      operations:
+      - UPDATE
+      resources:
+      - configmaps
+      resourceNames:
+      - rook-ceph-mon-endpoints
+  matchConditions:
+  - name: agent-service-account
+    expression: request.userInfo.username == 'system:serviceaccount:cefiro-agent:cefiro-agent'
+  validations:
+  - expression: '(has(object.metadata.finalizers) ? object.metadata.finalizers : [])
+      == (has(oldObject.metadata.finalizers) ? oldObject.metadata.finalizers : []).filter(f,
+      f != ''ceph.rook.io/disaster-protection'')'
+    message: the agent may only remove the disaster-protection finalizer
+  - expression: has(object.data) == has(oldObject.data) && (!has(object.data) || object.data
+      == oldObject.data) && has(object.binaryData) == has(oldObject.binaryData) &&
+      (!has(object.binaryData) || object.binaryData == oldObject.binaryData) && has(object.immutable)
+      == has(oldObject.immutable) && (!has(object.immutable) || object.immutable ==
+      oldObject.immutable) && has(object.metadata.labels) == has(oldObject.metadata.labels)
+      && (!has(object.metadata.labels) || object.metadata.labels == oldObject.metadata.labels)
+      && has(object.metadata.annotations) == has(oldObject.metadata.annotations) &&
+      (!has(object.metadata.annotations) || object.metadata.annotations == oldObject.metadata.annotations)
+      && has(object.metadata.ownerReferences) == has(oldObject.metadata.ownerReferences)
+      && (!has(object.metadata.ownerReferences) || object.metadata.ownerReferences
+      == oldObject.metadata.ownerReferences)
+    message: 'the agent may only release the disaster-protection finalizer of the
+      monitors'' ConfigMap: data, labels, annotations and owners unchanged'
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: cefiro-agent-cefiro-agent-pod-writes
+spec:
+  policyName: cefiro-agent-cefiro-agent-pod-writes
+  validationActions:
+  - Deny
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: cefiro-agent-cefiro-agent-node-writes
+spec:
+  policyName: cefiro-agent-cefiro-agent-node-writes
+  validationActions:
+  - Deny
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: cefiro-agent-cefiro-agent-workload-writes
+spec:
+  policyName: cefiro-agent-cefiro-agent-workload-writes
+  validationActions:
+  - Deny
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: cefiro-agent-cefiro-agent-mon-secret-writes
+spec:
+  policyName: cefiro-agent-cefiro-agent-mon-secret-writes
+  validationActions:
+  - Deny
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: cefiro-agent-cefiro-agent-mon-configmap-writes
+spec:
+  policyName: cefiro-agent-cefiro-agent-mon-configmap-writes
+  validationActions:
+  - Deny

@@ -1,0 +1,693 @@
+{
+  "balancer_off": {
+    "read_only": false,
+    "native": false,
+    "builds": {
+      "empty": "command: prefix=\"balancer off\"",
+      "extra key": "command: prefix=\"balancer off\"",
+      "valid": "command: prefix=\"balancer off\""
+    }
+  },
+  "balancer_on": {
+    "read_only": false,
+    "native": false,
+    "builds": {
+      "empty": "command: prefix=\"balancer on\"",
+      "extra key": "command: prefix=\"balancer on\"",
+      "valid": "command: prefix=\"balancer on\""
+    }
+  },
+  "cephfs_snap_rm": {
+    "read_only": false,
+    "native": true,
+    "builds": {
+      "empty": "error: missing \"filesystem\"",
+      "extra key": "command: force=bool(true) prefix=\"fs subvolume snapshot rm\" snap_name=\"csi-snap-1\" sub_name=\"csi-vol-1\" vol_name=\"myfs\"",
+      "filesystem blank": "error: missing \"filesystem\"",
+      "filesystem padded": "command: force=bool(true) prefix=\"fs subvolume snapshot rm\" snap_name=\"csi-snap-1\" sub_name=\"csi-vol-1\" vol_name=\"myfs\"",
+      "filesystem with a space": "error: filesystem name \"a b\" contains invalid characters",
+      "filesystem=a b": "error: filesystem name \"a b\" contains invalid characters",
+      "filesystem=my.fs": "command: force=bool(true) prefix=\"fs subvolume snapshot rm\" snap_name=\"csi-snap-1\" sub_name=\"csi-vol-1\" vol_name=\"my.fs\"",
+      "name blank": "error: missing \"name\"",
+      "name padded": "command: force=bool(true) prefix=\"fs subvolume snapshot rm\" snap_name=\"csi-snap-1\" sub_name=\"csi-vol-1\" vol_name=\"myfs\"",
+      "name with a space": "error: \"name\" must be a csi-snap-* object name",
+      "name=a;b": "error: \"name\" must be a csi-snap-* object name",
+      "name=b": "error: \"name\" must be a csi-snap-* object name",
+      "name=csi-snap-other": "command: force=bool(true) prefix=\"fs subvolume snapshot rm\" snap_name=\"csi-snap-other\" sub_name=\"csi-vol-1\" vol_name=\"myfs\"",
+      "name=plain": "error: \"name\" must be a csi-snap-* object name",
+      "subvolume blank": "error: missing \"subvolume\"",
+      "subvolume padded": "command: force=bool(true) prefix=\"fs subvolume snapshot rm\" snap_name=\"csi-snap-1\" sub_name=\"csi-vol-1\" vol_name=\"myfs\"",
+      "subvolume with a space": "error: \"subvolume\" must be a csi-vol-* object name",
+      "subvolume=csi-vol-x": "command: force=bool(true) prefix=\"fs subvolume snapshot rm\" snap_name=\"csi-snap-1\" sub_name=\"csi-vol-x\" vol_name=\"myfs\"",
+      "subvolume=vol": "error: \"subvolume\" must be a csi-vol-* object name",
+      "valid": "command: force=bool(true) prefix=\"fs subvolume snapshot rm\" snap_name=\"csi-snap-1\" sub_name=\"csi-vol-1\" vol_name=\"myfs\"",
+      "without filesystem": "error: missing \"filesystem\"",
+      "without name": "error: missing \"name\"",
+      "without subvolume": "error: missing \"subvolume\""
+    }
+  },
+  "cephx_inspect": {
+    "read_only": true,
+    "native": true,
+    "builds": {
+      "empty": "command: ",
+      "extra key": "error: cephx_inspect accepts no arguments",
+      "valid": "command: "
+    }
+  },
+  "crash_archive": {
+    "read_only": false,
+    "native": false,
+    "builds": {
+      "empty": "error: missing \"id\"",
+      "extra key": "command: id=\"2024-01-02T03:04:05.678901Z_abcd\" prefix=\"crash archive\"",
+      "id blank": "error: missing \"id\"",
+      "id padded": "command: id=\"2024-01-02T03:04:05.678901Z_abcd\" prefix=\"crash archive\"",
+      "id with a space": "error: \"a b\" is not a valid crash id",
+      "id=-1": "error: \"-1\" is not a valid crash id",
+      "id=007": "error: \"007\" is not a valid crash id",
+      "id=2024-01-02T03:04:05.678901Z_8e0a5c9d-dead-beef": "command: id=\"2024-01-02T03:04:05.678901Z_8e0a5c9d-dead-beef\" prefix=\"crash archive\"",
+      "id=abc": "error: \"abc\" is not a valid crash id",
+      "id=osd.7": "command: id=\"osd.7\" prefix=\"crash archive\"",
+      "id=x;y": "error: \"x;y\" is not a valid crash id",
+      "valid": "command: id=\"2024-01-02T03:04:05.678901Z_abcd\" prefix=\"crash archive\"",
+      "without id": "error: missing \"id\""
+    }
+  },
+  "crash_archive_all": {
+    "read_only": false,
+    "native": false,
+    "builds": {
+      "empty": "command: prefix=\"crash archive-all\"",
+      "extra key": "command: prefix=\"crash archive-all\"",
+      "valid": "command: prefix=\"crash archive-all\""
+    }
+  },
+  "crash_info": {
+    "read_only": true,
+    "native": false,
+    "builds": {
+      "empty": "error: missing \"id\"",
+      "extra key": "command: id=\"2024-01-02T03:04:05.678901Z_abcd\" prefix=\"crash info\"",
+      "id blank": "error: missing \"id\"",
+      "id padded": "command: id=\"2024-01-02T03:04:05.678901Z_abcd\" prefix=\"crash info\"",
+      "id with a space": "error: \"a b\" is not a valid crash id",
+      "id=-1": "error: \"-1\" is not a valid crash id",
+      "id=007": "error: \"007\" is not a valid crash id",
+      "id=2024-01-02T03:04:05.678901Z_8e0a5c9d-dead-beef": "command: id=\"2024-01-02T03:04:05.678901Z_8e0a5c9d-dead-beef\" prefix=\"crash info\"",
+      "id=abc": "error: \"abc\" is not a valid crash id",
+      "id=osd.7": "command: id=\"osd.7\" prefix=\"crash info\"",
+      "id=x;y": "error: \"x;y\" is not a valid crash id",
+      "valid": "command: id=\"2024-01-02T03:04:05.678901Z_abcd\" prefix=\"crash info\"",
+      "without id": "error: missing \"id\""
+    }
+  },
+  "crash_ls": {
+    "read_only": true,
+    "native": false,
+    "builds": {
+      "empty": "command: prefix=\"crash ls\"",
+      "extra key": "command: prefix=\"crash ls\"",
+      "valid": "command: prefix=\"crash ls\""
+    }
+  },
+  "crash_prune": {
+    "read_only": false,
+    "native": false,
+    "builds": {
+      "empty": "error: keep must be a positive whole number of days",
+      "extra key": "command: keep=int(7) prefix=\"crash prune\"",
+      "keep blank": "error: keep must be a positive whole number of days",
+      "keep padded": "command: keep=int(7) prefix=\"crash prune\"",
+      "keep with a space": "error: keep must be a positive whole number of days",
+      "keep=-1": "error: keep must be a positive whole number of days",
+      "keep=0": "error: keep must be a positive whole number of days",
+      "keep=x": "error: keep must be a positive whole number of days",
+      "valid": "command: keep=int(7) prefix=\"crash prune\"",
+      "without keep": "error: keep must be a positive whole number of days"
+    }
+  },
+  "crash_rm": {
+    "read_only": false,
+    "native": false,
+    "builds": {
+      "empty": "error: missing \"id\"",
+      "extra key": "command: id=\"2024-01-02T03:04:05.678901Z_abcd\" prefix=\"crash rm\"",
+      "id blank": "error: missing \"id\"",
+      "id padded": "command: id=\"2024-01-02T03:04:05.678901Z_abcd\" prefix=\"crash rm\"",
+      "id with a space": "error: \"a b\" is not a valid crash id",
+      "id=-1": "error: \"-1\" is not a valid crash id",
+      "id=007": "error: \"007\" is not a valid crash id",
+      "id=2024-01-02T03:04:05.678901Z_8e0a5c9d-dead-beef": "command: id=\"2024-01-02T03:04:05.678901Z_8e0a5c9d-dead-beef\" prefix=\"crash rm\"",
+      "id=abc": "error: \"abc\" is not a valid crash id",
+      "id=osd.7": "command: id=\"osd.7\" prefix=\"crash rm\"",
+      "id=x;y": "error: \"x;y\" is not a valid crash id",
+      "valid": "command: id=\"2024-01-02T03:04:05.678901Z_abcd\" prefix=\"crash rm\"",
+      "without id": "error: missing \"id\""
+    }
+  },
+  "mds_fail": {
+    "read_only": false,
+    "native": false,
+    "builds": {
+      "empty": "error: missing \"who\"",
+      "extra key": "command: prefix=\"mds fail\" role_or_gid=\"a\"",
+      "valid": "command: prefix=\"mds fail\" role_or_gid=\"a\"",
+      "who blank": "error: missing \"who\"",
+      "who padded": "command: prefix=\"mds fail\" role_or_gid=\"a\"",
+      "who with a space": "error: daemon name \"a b\" contains invalid characters",
+      "who=*": "error: daemon name \"*\" contains invalid characters",
+      "who=-1": "command: prefix=\"mds fail\" role_or_gid=\"-1\"",
+      "who=a;b": "error: daemon name \"a;b\" contains invalid characters",
+      "who=myfs-a": "command: prefix=\"mds fail\" role_or_gid=\"myfs-a\"",
+      "who=osd.2": "command: prefix=\"mds fail\" role_or_gid=\"osd.2\"",
+      "who=x": "command: prefix=\"mds fail\" role_or_gid=\"x\"",
+      "without who": "error: missing \"who\""
+    }
+  },
+  "mgr_fail": {
+    "read_only": false,
+    "native": false,
+    "builds": {
+      "empty": "error: missing \"who\"",
+      "extra key": "command: prefix=\"mgr fail\" who=\"a\"",
+      "valid": "command: prefix=\"mgr fail\" who=\"a\"",
+      "who blank": "error: missing \"who\"",
+      "who padded": "command: prefix=\"mgr fail\" who=\"a\"",
+      "who with a space": "error: daemon name \"a b\" contains invalid characters",
+      "who=*": "error: daemon name \"*\" contains invalid characters",
+      "who=-1": "command: prefix=\"mgr fail\" who=\"-1\"",
+      "who=a;b": "error: daemon name \"a;b\" contains invalid characters",
+      "who=myfs-a": "command: prefix=\"mgr fail\" who=\"myfs-a\"",
+      "who=osd.2": "command: prefix=\"mgr fail\" who=\"osd.2\"",
+      "who=x": "command: prefix=\"mgr fail\" who=\"x\"",
+      "without who": "error: missing \"who\""
+    }
+  },
+  "mgr_module_disable": {
+    "read_only": false,
+    "native": false,
+    "builds": {
+      "empty": "error: missing \"module\"",
+      "extra key": "command: module=\"dashboard\" prefix=\"mgr module disable\"",
+      "module blank": "error: missing \"module\"",
+      "module padded": "command: module=\"dashboard\" prefix=\"mgr module disable\"",
+      "module with a space": "error: mgr module \"a b\" is not permitted",
+      "module=crash": "error: mgr module \"crash\" is not permitted",
+      "module=prometheus": "command: module=\"prometheus\" prefix=\"mgr module disable\"",
+      "valid": "command: module=\"dashboard\" prefix=\"mgr module disable\"",
+      "without module": "error: missing \"module\""
+    }
+  },
+  "mgr_module_enable": {
+    "read_only": false,
+    "native": false,
+    "builds": {
+      "empty": "error: missing \"module\"",
+      "extra key": "command: module=\"dashboard\" prefix=\"mgr module enable\"",
+      "module blank": "error: missing \"module\"",
+      "module padded": "command: module=\"dashboard\" prefix=\"mgr module enable\"",
+      "module with a space": "error: mgr module \"a b\" is not permitted",
+      "module=crash": "error: mgr module \"crash\" is not permitted",
+      "module=prometheus": "command: module=\"prometheus\" prefix=\"mgr module enable\"",
+      "valid": "command: module=\"dashboard\" prefix=\"mgr module enable\"",
+      "without module": "error: missing \"module\""
+    }
+  },
+  "mon_remove": {
+    "read_only": false,
+    "native": false,
+    "builds": {
+      "empty": "error: missing \"name\"",
+      "extra key": "command: name=\"c\" prefix=\"mon remove\"",
+      "name blank": "error: missing \"name\"",
+      "name padded": "command: name=\"c\" prefix=\"mon remove\"",
+      "name with a space": "error: daemon name \"a b\" contains invalid characters",
+      "name=a;b": "error: daemon name \"a;b\" contains invalid characters",
+      "name=b": "command: name=\"b\" prefix=\"mon remove\"",
+      "name=csi-snap-other": "command: name=\"csi-snap-other\" prefix=\"mon remove\"",
+      "name=plain": "command: name=\"plain\" prefix=\"mon remove\"",
+      "valid": "command: name=\"c\" prefix=\"mon remove\"",
+      "without name": "error: missing \"name\""
+    }
+  },
+  "node_maintenance_inspect": {
+    "read_only": true,
+    "native": true,
+    "builds": {
+      "empty": "error: missing \"request\"",
+      "extra key": "error: node_maintenance_inspect accepts no \"extra\" argument",
+      "request blank": "error: missing \"request\"",
+      "request padded": "command: request=nodemaint.InspectRequest({[3] [a] [myfs-a] false ^active(\\+(clean|deep|scrubbing|snaptrim|snaptrim_wait))+$})",
+      "request with a space": "error: request is not a valid inspection request: invalid character 'a' looking for beginning of value",
+      "request=[1]": "error: request is not a valid inspection request: json: cannot unmarshal array into Go value of type nodemaint.InspectRequest",
+      "request={\"mds\":[\"myfs-a\",\"myfs-b\"]}": "command: request=nodemaint.InspectRequest({[] [] [myfs-a myfs-b] false ^active(\\+(clean|deep|scrubbing|snaptrim|snaptrim_wait))+$})",
+      "request={\"mons\":[\"a;b\"]}": "error: invalid daemon name \"a;b\"",
+      "request={\"osds\":[-1]}": "error: invalid OSD id -1",
+      "request={\"osds\":[1,2]}": "command: request=nodemaint.InspectRequest({[1 2] [] [] false ^active(\\+(clean|deep|scrubbing|snaptrim|snaptrim_wait))+$})",
+      "request={\"pg_healthy_regex\":\"(\"}": "error: pg_healthy_regex does not compile: error parsing regexp: missing closing ): `(`",
+      "request={\"pg_healthy_regex\":\"^active\"}": "command: request=nodemaint.InspectRequest({[] [] [] false ^active})",
+      "request={\"unknown\":1}": "error: request is not a valid inspection request: json: unknown field \"unknown\"",
+      "request={}": "command: request=nodemaint.InspectRequest({[] [] [] false ^active(\\+(clean|deep|scrubbing|snaptrim|snaptrim_wait))+$})",
+      "request={} {}": "error: request has trailing data",
+      "valid": "command: request=nodemaint.InspectRequest({[3] [a] [myfs-a] false ^active(\\+(clean|deep|scrubbing|snaptrim|snaptrim_wait))+$})",
+      "without request": "error: missing \"request\""
+    }
+  },
+  "osd_crush_remove_host": {
+    "read_only": false,
+    "native": false,
+    "builds": {
+      "empty": "error: missing \"name\"",
+      "extra key": "command: name=\"node-a\" prefix=\"osd crush rm\"",
+      "name blank": "error: missing \"name\"",
+      "name padded": "command: name=\"node-a\" prefix=\"osd crush rm\"",
+      "name with a space": "error: bucket name \"a b\" contains invalid characters",
+      "name=a;b": "error: bucket name \"a;b\" contains invalid characters",
+      "name=b": "command: name=\"b\" prefix=\"osd crush rm\"",
+      "name=csi-snap-other": "command: name=\"csi-snap-other\" prefix=\"osd crush rm\"",
+      "name=plain": "command: name=\"plain\" prefix=\"osd crush rm\"",
+      "valid": "command: name=\"node-a\" prefix=\"osd crush rm\"",
+      "without name": "error: missing \"name\""
+    }
+  },
+  "osd_deep_scrub": {
+    "read_only": false,
+    "native": false,
+    "builds": {
+      "empty": "error: missing \"who\"",
+      "extra key": "command: prefix=\"osd deep-scrub\" who=\"3\"",
+      "valid": "command: prefix=\"osd deep-scrub\" who=\"3\"",
+      "who blank": "error: missing \"who\"",
+      "who padded": "command: prefix=\"osd deep-scrub\" who=\"3\"",
+      "who with a space": "error: \"who\" must be a non-negative OSD id",
+      "who=*": "command: prefix=\"osd deep-scrub\" who=\"*\"",
+      "who=-1": "error: \"who\" must be a non-negative OSD id",
+      "who=a;b": "error: \"who\" must be a non-negative OSD id",
+      "who=myfs-a": "error: \"who\" must be a non-negative OSD id",
+      "who=osd.2": "command: prefix=\"osd deep-scrub\" who=\"2\"",
+      "who=x": "error: \"who\" must be a non-negative OSD id",
+      "without who": "error: missing \"who\""
+    }
+  },
+  "osd_destroy": {
+    "read_only": false,
+    "native": false,
+    "builds": {
+      "empty": "error: missing \"id\"",
+      "extra key": "command: id=int(3) prefix=\"osd destroy\"",
+      "id blank": "error: missing \"id\"",
+      "id padded": "command: id=int(3) prefix=\"osd destroy\"",
+      "id with a space": "error: \"id\" must be a non-negative OSD id",
+      "id=-1": "error: \"id\" must be a non-negative OSD id",
+      "id=007": "command: id=int(7) prefix=\"osd destroy\"",
+      "id=2024-01-02T03:04:05.678901Z_8e0a5c9d-dead-beef": "error: \"id\" must be a non-negative OSD id",
+      "id=abc": "error: \"id\" must be a non-negative OSD id",
+      "id=osd.7": "command: id=int(7) prefix=\"osd destroy\"",
+      "id=x;y": "error: \"id\" must be a non-negative OSD id",
+      "valid": "command: id=int(3) prefix=\"osd destroy\"",
+      "without id": "error: missing \"id\""
+    }
+  },
+  "osd_down": {
+    "read_only": false,
+    "native": false,
+    "builds": {
+      "empty": "error: missing \"ids\"",
+      "extra key": "command: ids=[]string{\"3\"} prefix=\"osd down\"",
+      "ids blank": "error: missing \"ids\"",
+      "ids padded": "command: ids=[]string{\"3\"} prefix=\"osd down\"",
+      "ids with a space": "error: invalid OSD id \"a b\"",
+      "ids= , , ": "error: no valid OSD ids provided",
+      "ids=-1": "error: invalid OSD id \"-1\"",
+      "ids=0, 1 ,osd.2,,": "command: ids=[]string{\"0\", \"1\", \"2\"} prefix=\"osd down\"",
+      "ids=1,x": "error: invalid OSD id \"x\"",
+      "ids=osd.5": "command: ids=[]string{\"5\"} prefix=\"osd down\"",
+      "valid": "command: ids=[]string{\"3\"} prefix=\"osd down\"",
+      "without ids": "error: missing \"ids\""
+    }
+  },
+  "osd_in": {
+    "read_only": false,
+    "native": false,
+    "builds": {
+      "empty": "error: missing \"ids\"",
+      "extra key": "command: ids=[]string{\"3\"} prefix=\"osd in\"",
+      "ids blank": "error: missing \"ids\"",
+      "ids padded": "command: ids=[]string{\"3\"} prefix=\"osd in\"",
+      "ids with a space": "error: invalid OSD id \"a b\"",
+      "ids= , , ": "error: no valid OSD ids provided",
+      "ids=-1": "error: invalid OSD id \"-1\"",
+      "ids=0, 1 ,osd.2,,": "command: ids=[]string{\"0\", \"1\", \"2\"} prefix=\"osd in\"",
+      "ids=1,x": "error: invalid OSD id \"x\"",
+      "ids=osd.5": "command: ids=[]string{\"5\"} prefix=\"osd in\"",
+      "valid": "command: ids=[]string{\"3\"} prefix=\"osd in\"",
+      "without ids": "error: missing \"ids\""
+    }
+  },
+  "osd_ok_to_stop": {
+    "read_only": true,
+    "native": false,
+    "builds": {
+      "empty": "error: missing \"ids\"",
+      "extra key": "command: ids=[]string{\"3\"} prefix=\"osd ok-to-stop\"",
+      "ids blank": "error: missing \"ids\"",
+      "ids padded": "command: ids=[]string{\"3\"} prefix=\"osd ok-to-stop\"",
+      "ids with a space": "error: invalid OSD id \"a b\"",
+      "ids= , , ": "error: no valid OSD ids provided",
+      "ids=-1": "error: invalid OSD id \"-1\"",
+      "ids=0, 1 ,osd.2,,": "command: ids=[]string{\"0\", \"1\", \"2\"} prefix=\"osd ok-to-stop\"",
+      "ids=1,x": "error: invalid OSD id \"x\"",
+      "ids=osd.5": "command: ids=[]string{\"5\"} prefix=\"osd ok-to-stop\"",
+      "valid": "command: ids=[]string{\"3\"} prefix=\"osd ok-to-stop\"",
+      "without ids": "error: missing \"ids\""
+    }
+  },
+  "osd_out": {
+    "read_only": false,
+    "native": false,
+    "builds": {
+      "empty": "error: missing \"ids\"",
+      "extra key": "command: ids=[]string{\"3\"} prefix=\"osd out\"",
+      "ids blank": "error: missing \"ids\"",
+      "ids padded": "command: ids=[]string{\"3\"} prefix=\"osd out\"",
+      "ids with a space": "error: invalid OSD id \"a b\"",
+      "ids= , , ": "error: no valid OSD ids provided",
+      "ids=-1": "error: invalid OSD id \"-1\"",
+      "ids=0, 1 ,osd.2,,": "command: ids=[]string{\"0\", \"1\", \"2\"} prefix=\"osd out\"",
+      "ids=1,x": "error: invalid OSD id \"x\"",
+      "ids=osd.5": "command: ids=[]string{\"5\"} prefix=\"osd out\"",
+      "valid": "command: ids=[]string{\"3\"} prefix=\"osd out\"",
+      "without ids": "error: missing \"ids\""
+    }
+  },
+  "osd_purge": {
+    "read_only": false,
+    "native": false,
+    "builds": {
+      "empty": "error: missing \"id\"",
+      "extra key": "command: id=int(3) prefix=\"osd purge\"",
+      "id blank": "error: missing \"id\"",
+      "id padded": "command: id=int(3) prefix=\"osd purge\"",
+      "id with a space": "error: \"id\" must be a non-negative OSD id",
+      "id=-1": "error: \"id\" must be a non-negative OSD id",
+      "id=007": "command: id=int(7) prefix=\"osd purge\"",
+      "id=2024-01-02T03:04:05.678901Z_8e0a5c9d-dead-beef": "error: \"id\" must be a non-negative OSD id",
+      "id=abc": "error: \"id\" must be a non-negative OSD id",
+      "id=osd.7": "command: id=int(7) prefix=\"osd purge\"",
+      "id=x;y": "error: \"id\" must be a non-negative OSD id",
+      "valid": "command: id=int(3) prefix=\"osd purge\"",
+      "without id": "error: missing \"id\""
+    }
+  },
+  "osd_reweight": {
+    "read_only": false,
+    "native": false,
+    "builds": {
+      "empty": "error: missing \"id\"",
+      "extra key": "command: id=int(3) prefix=\"osd reweight\" weight=float64(0.5)",
+      "id blank": "error: missing \"id\"",
+      "id padded": "command: id=int(3) prefix=\"osd reweight\" weight=float64(0.5)",
+      "id with a space": "error: \"id\" must be a non-negative OSD id",
+      "id=-1": "error: \"id\" must be a non-negative OSD id",
+      "id=007": "command: id=int(7) prefix=\"osd reweight\" weight=float64(0.5)",
+      "id=2024-01-02T03:04:05.678901Z_8e0a5c9d-dead-beef": "error: \"id\" must be a non-negative OSD id",
+      "id=abc": "error: \"id\" must be a non-negative OSD id",
+      "id=osd.7": "command: id=int(7) prefix=\"osd reweight\" weight=float64(0.5)",
+      "id=x;y": "error: \"id\" must be a non-negative OSD id",
+      "valid": "command: id=int(3) prefix=\"osd reweight\" weight=float64(0.5)",
+      "weight blank": "error: missing \"weight\"",
+      "weight padded": "command: id=int(3) prefix=\"osd reweight\" weight=float64(0.5)",
+      "weight with a space": "error: \"weight\" must be a number",
+      "weight=0": "command: id=int(3) prefix=\"osd reweight\" weight=float64(0)",
+      "weight=1": "command: id=int(3) prefix=\"osd reweight\" weight=float64(1)",
+      "weight=1.5": "error: \"weight\" must be between 0 and 1",
+      "weight=Inf": "error: \"weight\" must be between 0 and 1",
+      "weight=NaN": "error: \"weight\" must be a number",
+      "weight=abc": "error: \"weight\" must be a number",
+      "without id": "error: missing \"id\"",
+      "without weight": "error: missing \"weight\""
+    }
+  },
+  "osd_safe_to_destroy": {
+    "read_only": true,
+    "native": false,
+    "builds": {
+      "empty": "error: missing \"ids\"",
+      "extra key": "command: ids=[]string{\"3\"} prefix=\"osd safe-to-destroy\"",
+      "ids blank": "error: missing \"ids\"",
+      "ids padded": "command: ids=[]string{\"3\"} prefix=\"osd safe-to-destroy\"",
+      "ids with a space": "error: invalid OSD id \"a b\"",
+      "ids= , , ": "error: no valid OSD ids provided",
+      "ids=-1": "error: invalid OSD id \"-1\"",
+      "ids=0, 1 ,osd.2,,": "command: ids=[]string{\"0\", \"1\", \"2\"} prefix=\"osd safe-to-destroy\"",
+      "ids=1,x": "error: invalid OSD id \"x\"",
+      "ids=osd.5": "command: ids=[]string{\"5\"} prefix=\"osd safe-to-destroy\"",
+      "valid": "command: ids=[]string{\"3\"} prefix=\"osd safe-to-destroy\"",
+      "without ids": "error: missing \"ids\""
+    }
+  },
+  "osd_scrub": {
+    "read_only": false,
+    "native": false,
+    "builds": {
+      "empty": "error: missing \"who\"",
+      "extra key": "command: prefix=\"osd scrub\" who=\"3\"",
+      "valid": "command: prefix=\"osd scrub\" who=\"3\"",
+      "who blank": "error: missing \"who\"",
+      "who padded": "command: prefix=\"osd scrub\" who=\"3\"",
+      "who with a space": "error: \"who\" must be a non-negative OSD id",
+      "who=*": "command: prefix=\"osd scrub\" who=\"*\"",
+      "who=-1": "error: \"who\" must be a non-negative OSD id",
+      "who=a;b": "error: \"who\" must be a non-negative OSD id",
+      "who=myfs-a": "error: \"who\" must be a non-negative OSD id",
+      "who=osd.2": "command: prefix=\"osd scrub\" who=\"2\"",
+      "who=x": "error: \"who\" must be a non-negative OSD id",
+      "without who": "error: missing \"who\""
+    }
+  },
+  "osd_set_flag": {
+    "read_only": false,
+    "native": false,
+    "builds": {
+      "empty": "error: missing \"flag\"",
+      "extra key": "command: key=\"noout\" prefix=\"osd set\"",
+      "flag blank": "error: missing \"flag\"",
+      "flag padded": "command: key=\"noout\" prefix=\"osd set\"",
+      "flag with a space": "error: flag \"a b\" is not permitted",
+      "flag=full": "error: flag \"full\" is not permitted",
+      "flag=nodeep-scrub": "command: key=\"nodeep-scrub\" prefix=\"osd set\"",
+      "flag=pause": "command: key=\"pause\" prefix=\"osd set\"",
+      "valid": "command: key=\"noout\" prefix=\"osd set\"",
+      "without flag": "error: missing \"flag\""
+    }
+  },
+  "osd_unset_flag": {
+    "read_only": false,
+    "native": false,
+    "builds": {
+      "empty": "error: missing \"flag\"",
+      "extra key": "command: key=\"noout\" prefix=\"osd unset\"",
+      "flag blank": "error: missing \"flag\"",
+      "flag padded": "command: key=\"noout\" prefix=\"osd unset\"",
+      "flag with a space": "error: flag \"a b\" is not permitted",
+      "flag=full": "error: flag \"full\" is not permitted",
+      "flag=nodeep-scrub": "command: key=\"nodeep-scrub\" prefix=\"osd unset\"",
+      "flag=pause": "command: key=\"pause\" prefix=\"osd unset\"",
+      "valid": "command: key=\"noout\" prefix=\"osd unset\"",
+      "without flag": "error: missing \"flag\""
+    }
+  },
+  "pg_deep_scrub": {
+    "read_only": false,
+    "native": false,
+    "builds": {
+      "empty": "error: missing \"pgid\"",
+      "extra key": "command: pgid=\"1.0\" prefix=\"pg deep-scrub\"",
+      "pgid blank": "error: missing \"pgid\"",
+      "pgid padded": "command: pgid=\"1.0\" prefix=\"pg deep-scrub\"",
+      "pgid with a space": "error: \"a b\" is not a valid placement-group id",
+      "pgid=1": "error: \"1\" is not a valid placement-group id",
+      "pgid=1.g": "error: \"1.g\" is not a valid placement-group id",
+      "pgid=12.3af": "command: pgid=\"12.3af\" prefix=\"pg deep-scrub\"",
+      "valid": "command: pgid=\"1.0\" prefix=\"pg deep-scrub\"",
+      "without pgid": "error: missing \"pgid\""
+    }
+  },
+  "pg_repair": {
+    "read_only": false,
+    "native": false,
+    "builds": {
+      "empty": "error: missing \"pgid\"",
+      "extra key": "command: pgid=\"1.0\" prefix=\"pg repair\"",
+      "pgid blank": "error: missing \"pgid\"",
+      "pgid padded": "command: pgid=\"1.0\" prefix=\"pg repair\"",
+      "pgid with a space": "error: \"a b\" is not a valid placement-group id",
+      "pgid=1": "error: \"1\" is not a valid placement-group id",
+      "pgid=1.g": "error: \"1.g\" is not a valid placement-group id",
+      "pgid=12.3af": "command: pgid=\"12.3af\" prefix=\"pg repair\"",
+      "valid": "command: pgid=\"1.0\" prefix=\"pg repair\"",
+      "without pgid": "error: missing \"pgid\""
+    }
+  },
+  "pg_scrub": {
+    "read_only": false,
+    "native": false,
+    "builds": {
+      "empty": "error: missing \"pgid\"",
+      "extra key": "command: pgid=\"1.0\" prefix=\"pg scrub\"",
+      "pgid blank": "error: missing \"pgid\"",
+      "pgid padded": "command: pgid=\"1.0\" prefix=\"pg scrub\"",
+      "pgid with a space": "error: \"a b\" is not a valid placement-group id",
+      "pgid=1": "error: \"1\" is not a valid placement-group id",
+      "pgid=1.g": "error: \"1.g\" is not a valid placement-group id",
+      "pgid=12.3af": "command: pgid=\"12.3af\" prefix=\"pg scrub\"",
+      "valid": "command: pgid=\"1.0\" prefix=\"pg scrub\"",
+      "without pgid": "error: missing \"pgid\""
+    }
+  },
+  "pool_deep_scrub": {
+    "read_only": false,
+    "native": false,
+    "builds": {
+      "empty": "error: missing \"pool\"",
+      "extra key": "command: prefix=\"osd pool deep-scrub\" who=[]string{\"rbd\"}",
+      "pool blank": "error: missing \"pool\"",
+      "pool padded": "command: prefix=\"osd pool deep-scrub\" who=[]string{\"rbd\"}",
+      "pool with a space": "error: pool name \"a b\" contains invalid characters",
+      "pool=../etc": "error: pool name \"../etc\" contains invalid characters",
+      "pool=pool.with-dots_1": "command: prefix=\"osd pool deep-scrub\" who=[]string{\"pool.with-dots_1\"}",
+      "valid": "command: prefix=\"osd pool deep-scrub\" who=[]string{\"rbd\"}",
+      "without pool": "error: missing \"pool\""
+    }
+  },
+  "pool_scrub": {
+    "read_only": false,
+    "native": false,
+    "builds": {
+      "empty": "error: missing \"pool\"",
+      "extra key": "command: prefix=\"osd pool scrub\" who=[]string{\"rbd\"}",
+      "pool blank": "error: missing \"pool\"",
+      "pool padded": "command: prefix=\"osd pool scrub\" who=[]string{\"rbd\"}",
+      "pool with a space": "error: pool name \"a b\" contains invalid characters",
+      "pool=../etc": "error: pool name \"../etc\" contains invalid characters",
+      "pool=pool.with-dots_1": "command: prefix=\"osd pool scrub\" who=[]string{\"pool.with-dots_1\"}",
+      "valid": "command: prefix=\"osd pool scrub\" who=[]string{\"rbd\"}",
+      "without pool": "error: missing \"pool\""
+    }
+  },
+  "pool_set": {
+    "read_only": false,
+    "native": false,
+    "builds": {
+      "empty": "error: missing \"pool\"",
+      "extra key": "command: pool=\"rbd\" prefix=\"osd pool set\" val=\"3\" var=\"size\"",
+      "pool blank": "error: missing \"pool\"",
+      "pool padded": "command: pool=\"rbd\" prefix=\"osd pool set\" val=\"3\" var=\"size\"",
+      "pool with a space": "error: pool name \"a b\" contains invalid characters",
+      "pool=../etc": "error: pool name \"../etc\" contains invalid characters",
+      "pool=pool.with-dots_1": "command: pool=\"pool.with-dots_1\" prefix=\"osd pool set\" val=\"3\" var=\"size\"",
+      "val blank": "error: missing \"val\"",
+      "val padded": "command: pool=\"rbd\" prefix=\"osd pool set\" val=\"3\" var=\"size\"",
+      "val with a space": "error: \"size\" must be a non-negative integer",
+      "val=+Inf": "error: \"size\" must be a non-negative integer",
+      "val=-1": "error: \"size\" must be a non-negative integer",
+      "val=0.5": "error: \"size\" must be a non-negative integer",
+      "val=NaN": "error: \"size\" must be a non-negative integer",
+      "val=bogus": "error: \"size\" must be a non-negative integer",
+      "val=on": "error: \"size\" must be a non-negative integer",
+      "valid": "command: pool=\"rbd\" prefix=\"osd pool set\" val=\"3\" var=\"size\"",
+      "var blank": "error: missing \"var\"",
+      "var padded": "command: pool=\"rbd\" prefix=\"osd pool set\" val=\"3\" var=\"size\"",
+      "var with a space": "error: pool variable \"a b\" is not permitted",
+      "var=hashpspool": "error: pool variable \"hashpspool\" is not permitted",
+      "var=nosuch": "error: pool variable \"nosuch\" is not permitted",
+      "var=pg_autoscale_mode": "error: \"pg_autoscale_mode\" must be one of: on, off, warn",
+      "var=target_size_ratio": "command: pool=\"rbd\" prefix=\"osd pool set\" val=\"3\" var=\"target_size_ratio\"",
+      "without pool": "error: missing \"pool\"",
+      "without val": "error: missing \"val\"",
+      "without var": "error: missing \"var\""
+    }
+  },
+  "rbd_qos_set": {
+    "read_only": false,
+    "native": true,
+    "builds": {
+      "empty": "error: missing \"pool\"",
+      "extra key": "command: key=\"qos_iops_limit\" pool=\"rbd\" val=\"100\"",
+      "key blank": "error: qos key \"\" is not permitted",
+      "key padded": "command: key=\"qos_iops_limit\" pool=\"rbd\" val=\"100\"",
+      "key with a space": "error: qos key \"a b\" is not permitted",
+      "key=evil_key": "error: qos key \"evil_key\" is not permitted",
+      "key=qos_bps_limit": "command: key=\"qos_bps_limit\" pool=\"rbd\" val=\"100\"",
+      "pool blank": "error: missing \"pool\"",
+      "pool padded": "command: key=\"qos_iops_limit\" pool=\"rbd\" val=\"100\"",
+      "pool with a space": "error: pool name \"a b\" contains invalid characters",
+      "pool=../etc": "error: pool name \"../etc\" contains invalid characters",
+      "pool=pool.with-dots_1": "command: key=\"qos_iops_limit\" pool=\"pool.with-dots_1\" val=\"100\"",
+      "val blank": "error: \"val\" must be a non-negative integer",
+      "val padded": "command: key=\"qos_iops_limit\" pool=\"rbd\" val=\"100\"",
+      "val with a space": "error: \"val\" must be a non-negative integer",
+      "val=+Inf": "error: \"val\" must be a non-negative integer",
+      "val=-1": "error: \"val\" must be a non-negative integer",
+      "val=0.5": "error: \"val\" must be a non-negative integer",
+      "val=NaN": "error: \"val\" must be a non-negative integer",
+      "val=bogus": "error: \"val\" must be a non-negative integer",
+      "val=on": "error: \"val\" must be a non-negative integer",
+      "valid": "command: key=\"qos_iops_limit\" pool=\"rbd\" val=\"100\"",
+      "without key": "error: qos key \"\" is not permitted",
+      "without pool": "error: missing \"pool\"",
+      "without val": "error: \"val\" must be a non-negative integer"
+    }
+  },
+  "rbd_snap_rm": {
+    "read_only": false,
+    "native": true,
+    "builds": {
+      "empty": "error: missing \"pool\"",
+      "extra key": "command: kind=\"direct\" name=\"csi-snap-1\" pool=\"rbd\" source=\"csi-vol-1\"",
+      "kind blank": "error: \"kind\" must be \"clone\" or \"direct\"",
+      "kind padded": "command: kind=\"direct\" name=\"csi-snap-1\" pool=\"rbd\" source=\"csi-vol-1\"",
+      "kind with a space": "error: \"kind\" must be \"clone\" or \"direct\"",
+      "kind=clone": "command: kind=\"clone\" name=\"csi-snap-1\" pool=\"rbd\" source=\"csi-vol-1\"",
+      "kind=other": "error: \"kind\" must be \"clone\" or \"direct\"",
+      "name blank": "error: missing \"name\"",
+      "name padded": "command: kind=\"direct\" name=\"csi-snap-1\" pool=\"rbd\" source=\"csi-vol-1\"",
+      "name with a space": "error: \"name\" must be a csi-snap-* object name",
+      "name=a;b": "error: \"name\" must be a csi-snap-* object name",
+      "name=b": "error: \"name\" must be a csi-snap-* object name",
+      "name=csi-snap-other": "command: kind=\"direct\" name=\"csi-snap-other\" pool=\"rbd\" source=\"csi-vol-1\"",
+      "name=plain": "error: \"name\" must be a csi-snap-* object name",
+      "pool blank": "error: missing \"pool\"",
+      "pool padded": "command: kind=\"direct\" name=\"csi-snap-1\" pool=\"rbd\" source=\"csi-vol-1\"",
+      "pool with a space": "error: pool name \"a b\" contains invalid characters",
+      "pool=../etc": "error: pool name \"../etc\" contains invalid characters",
+      "pool=pool.with-dots_1": "command: kind=\"direct\" name=\"csi-snap-1\" pool=\"pool.with-dots_1\" source=\"csi-vol-1\"",
+      "source blank": "error: missing \"source\"",
+      "source padded": "command: kind=\"direct\" name=\"csi-snap-1\" pool=\"rbd\" source=\"csi-vol-1\"",
+      "source with a space": "error: \"source\" must be a csi-vol-* object name",
+      "source=csi-snap-1": "error: \"source\" must be a csi-vol-* object name",
+      "source=image": "error: \"source\" must be a csi-vol-* object name",
+      "valid": "command: kind=\"direct\" name=\"csi-snap-1\" pool=\"rbd\" source=\"csi-vol-1\"",
+      "without kind": "error: \"kind\" must be \"clone\" or \"direct\"",
+      "without name": "error: missing \"name\"",
+      "without pool": "error: missing \"pool\"",
+      "without source": "error: missing \"source\""
+    }
+  },
+  "rbd_trash_purge": {
+    "read_only": false,
+    "native": true,
+    "builds": {
+      "empty": "error: missing \"pool\"",
+      "extra key": "command: pool=\"rbd\"",
+      "pool blank": "error: missing \"pool\"",
+      "pool padded": "command: pool=\"rbd\"",
+      "pool with a space": "error: pool name \"a b\" contains invalid characters",
+      "pool=../etc": "error: pool name \"../etc\" contains invalid characters",
+      "pool=pool.with-dots_1": "command: pool=\"pool.with-dots_1\"",
+      "valid": "command: pool=\"rbd\"",
+      "without pool": "error: missing \"pool\""
+    }
+  }
+}

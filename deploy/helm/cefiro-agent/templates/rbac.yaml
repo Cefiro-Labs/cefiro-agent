@@ -1,0 +1,580 @@
+{{- if .Values.rbac.create }}
+{{- $mountMaintenance := dig "enabled" true (default dict .Values.mountMaintenance) }}
+{{- $nodeMaintenance := dig "enabled" true (default dict .Values.nodeMaintenance) }}
+{{- $mirrorFailover := dig "enabled" false (default dict (dig "failover" dict (default dict .Values.mirroring))) }}
+# What each toggle grants: docs/specs/agent-connection.md#kubernetes-rbac.
+# Cluster-scoped objects carry the namespace in their names so two agent
+# releases in one cluster don't collide.
+#
+# Base role: cluster-wide READ of every kind the agent discovers but Secrets
+# (read by name in the rbac.cephNamespaces Roles, unless rbac.readAllSecrets),
+# and cluster-wide WRITES limited to the
+# verbs the product's own features send, narrowed further by the workload
+# write admission policy. These writes are not namespace-bound: users pick
+# the namespace of a PVC, snapshot or workload in the UI, and the Rook/CSI
+# operator namespace is chosen at install time. The agent never replaces
+# objects (no `update`): it uses server-side apply, create-only and patches.
+# The one exception is its mount-maintenance journal, below.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: {{ include "cefiro-agent.fullname" . }}-{{ .Release.Namespace }}
+  labels:
+    {{- include "cefiro-agent.labels" . | nindent 4 }}
+rules:
+  {{- if or $mountMaintenance $nodeMaintenance }}
+  # Mount maintenance and node maintenance: cordon/uncordon nodes and evict the
+  # pods on them (mount maintenance those that use a Ceph volume, node
+  # maintenance every pod but DaemonSet and static ones), in any namespace,
+  # honouring PodDisruptionBudgets (the plan lists them). The workload write
+  # policy keeps a Node's labels and taints unchanged.
+  - apiGroups: [""]
+    resources: ["nodes"]
+    verbs: ["patch"]
+  - apiGroups: ["policy"]
+    resources: ["poddisruptionbudgets"]
+    verbs: ["list"]
+  - apiGroups: [""]
+    resources: ["pods/eviction"]
+    verbs: ["create"]
+  {{- end }}
+  # No nodes/stats or nodes/metrics: kubelets only ever see the kubelet
+  # reader's token (below), never this account's.
+  - apiGroups: [""]
+    resources: ["nodes", "replicationcontrollers", "services", "endpoints", "events"]
+    verbs: ["get", "list", "watch"]
+  {{- if .Values.rbac.nodeProxy.enabled }}
+  # Fallback through the API-server proxy for clusters where the kubelet port
+  # is unreachable from pods. `get nodes/proxy` is NOT read-only: it also
+  # authorizes kubelet exec/attach over a WebSocket upgrade on every node.
+  - apiGroups: [""]
+    resources: ["nodes/proxy"]
+    verbs: ["get"]
+  {{- end }}
+  # Discovery reads, cluster-wide.
+  - apiGroups: [""]
+    resources: ["pods", "pods/log", "configmaps", "persistentvolumeclaims", "namespaces", "serviceaccounts"]
+    verbs: ["get", "list", "watch"]
+  {{- if .Values.rbac.readAllSecrets }}
+  # rbac.readAllSecrets=true: every Secret in the cluster (service-account
+  # tokens and credentials included). Otherwise the named Secrets are read
+  # through the Role of each rbac.cephNamespaces namespace, below.
+  - apiGroups: [""]
+    resources: ["secrets"]
+    verbs: ["get", "list", "watch"]
+  {{- end }}
+  - apiGroups: ["apps"]
+    resources: ["deployments", "statefulsets", "daemonsets", "replicasets"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["batch"]
+    resources: ["jobs", "cronjobs"]
+    verbs: ["get", "list", "watch"]
+  # Pods: delete/restart from the UI; the guarded force delete of a
+  # Terminating pod patches its finalizers away (the workload write policy
+  # admits metadata-only Pod updates).
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["patch", "delete"]
+  # Volume wizards (create-only or server-side apply), resize/edit and delete,
+  # in the namespace the user picks.
+  - apiGroups: [""]
+    resources: ["persistentvolumeclaims"]
+    verbs: ["create", "patch", "delete"]
+  # Stuck-PV recovery from the UI: release (clear spec.claimRef) and force
+  # delete (strip finalizers + delete). No create: the CSI provisioner creates
+  # PVs from the PVC.
+  - apiGroups: [""]
+    resources: ["persistentvolumes"]
+    verbs: ["get", "list", "watch", "patch", "delete"]
+  # Restart (Deployment/DaemonSet/StatefulSet restart annotation); operator
+  # scale, version, resources and placement (Deployment patch); operator
+  # uninstall (UID-guarded Deployment delete). The workload write policy
+  # (workload-writes-policy.yaml) admits only a template-metadata change,
+  # except the operator settings on the Rook/Ceph-CSI operator Deployments and
+  # the upgrade of the snapshot controller Cefiro installed.
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    verbs: ["patch", "delete"]
+  - apiGroups: ["apps"]
+    resources: ["statefulsets", "daemonsets"]
+    verbs: ["patch"]
+  - apiGroups: ["storage.k8s.io"]
+    resources: ["storageclasses"]
+    verbs: ["get", "list", "watch", "create", "patch", "delete"]
+  # Snapshots: VolumeSnapshotClass (cluster-scoped) and VolumeSnapshot
+  # (namespaced), plus group snapshots in their own API group. Requires the
+  # external-snapshotter CRDs; the agent skips the kind when they are absent.
+  - apiGroups: ["snapshot.storage.k8s.io"]
+    resources: ["volumesnapshotclasses", "volumesnapshots"]
+    verbs: ["get", "list", "watch", "create", "patch", "delete"]
+  # VolumeSnapshotContent (cluster-scoped): read to correlate
+  # status.snapshotHandle with the real Ceph snapshots (orphan detection), plus
+  # delete/patch for the Snapshot Contents tab. Never created by the agent;
+  # both paths are gated in the API on verdicts derived from the live cluster.
+  - apiGroups: ["snapshot.storage.k8s.io"]
+    resources: ["volumesnapshotcontents"]
+    verbs: ["get", "list", "watch", "patch", "delete"]
+  - apiGroups: ["groupsnapshot.storage.k8s.io"]
+    resources: ["volumegroupsnapshotclasses", "volumegroupsnapshots"]
+    verbs: ["get", "list", "watch", "create", "patch", "delete"]
+  # VolumeGroupSnapshotContent: read only, to diagnose Pending group snapshots.
+  - apiGroups: ["groupsnapshot.storage.k8s.io"]
+    resources: ["volumegroupsnapshotcontents"]
+    verbs: ["get", "list", "watch"]
+  # Deleting a Driver CR must clean up its CSIDriver object (cluster-scoped):
+  # nothing garbage-collects it and the ceph-csi-operator error-loops.
+  - apiGroups: ["storage.k8s.io"]
+    resources: ["csidrivers"]
+    verbs: ["get", "list", "watch", "delete"]
+  - apiGroups: ["apiextensions.k8s.io"]
+    resources: ["customresourcedefinitions"]
+    verbs: ["get", "list", "watch"]
+  {{- if $mirrorFailover }}
+  # Persistent volumes: with mirroring.failover.enabled the agent also creates the
+  # PersistentVolume of a recovered claim (docs/specs/mirroring-failover.md,
+  # criteria 36 and 37); the base rule never creates one, since the CSI
+  # provisioner does. The agent creates only one of its own RBD driver, whose
+  # volume handle names the image the request names.
+  - apiGroups: [""]
+    resources: ["persistentvolumes"]
+    verbs: ["create"]
+  {{- end }}
+  # Keep in sync with the CRDs in api/internal/rook/manifests/assets.
+  # Features write CephCluster, CephBlockPool, CephFilesystem, CephObjectStore
+  # (the object store wizard, its edits and deletes), CephObjectStoreUser,
+  # CephBucketTopic and CephBucketNotification (their wizards, edits and
+  # deletes), the RADOS namespace and subvolume group kinds, and CephRBDMirror
+  # (create and patch: the rbdmirror wizard, the mirroring setup and the
+  # rbd-mirrors PATCH route; delete: the retirement of an unrecoverable
+  # cluster, besides the editor's); the others only the generic editor routes
+  # write
+  # (docs/specs/agent-connection.md#writes-only-the-editor-routes-use).
+  - apiGroups: ["ceph.rook.io"]
+    resources:
+      - cephblockpoolradosnamespaces
+      - cephblockpools
+      - cephbucketnotifications
+      - cephbuckettopics
+      - cephclusters
+      - cephcosidrivers
+      - cephfilesystemmirrors
+      - cephfilesystems
+      - cephfilesystemsubvolumegroups
+      - cephnfses
+      - cephnvmeofgateways
+      - cephobjectrealms
+      - cephobjectstoreaccounts
+      - cephobjectstores
+      - cephobjectstoreusers
+      - cephobjectzonegroups
+      - cephobjectzones
+      - cephrbdmirrors
+    verbs: ["get", "list", "watch", "create", "patch", "delete"]
+  # CephClient: scanned, and never created or changed. Deleting one of a
+  # living cluster would remove its cephx user, so the agent's policy admits
+  # one write alone: the retirement of an unrecoverable cluster deletes its
+  # CephClients and takes Rook's finalizer off one that stays Terminating,
+  # each only after the agent proved the cluster dead itself
+  # (docs/specs/cluster-retirement.md;
+  # docs/specs/rados-namespaces-and-subvolume-groups.md, criterion 109).
+  - apiGroups: ["ceph.rook.io"]
+    resources: ["cephclients"]
+    verbs: ["get", "list", "watch", "patch", "delete"]
+  # ceph-csi operator CRDs (Rook v1.19+). Driver and OperatorConfig: CSI
+  # driver and operator configuration, and their UID-guarded teardown.
+  - apiGroups: ["csi.ceph.io"]
+    resources: ["drivers", "operatorconfigs"]
+    verbs: ["get", "list", "watch", "create", "patch", "delete"]
+  # CephConnection, ClientProfile, ClientProfileMapping: written by the generic
+  # editor routes, whose policy never deletes a csi.ceph.io kind (the
+  # retirement's delete is the next rule)
+  # (docs/specs/agent-connection.md#writes-only-the-editor-routes-use).
+  - apiGroups: ["csi.ceph.io"]
+    resources: ["cephconnections", "clientprofilemappings", "clientprofiles"]
+    verbs: ["get", "list", "watch", "create", "patch"]
+  # The retirement of an unrecoverable cluster deletes the CephConnection and the
+  # ClientProfiles Rook made for it (docs/specs/cluster-retirement.md, D6), by UID,
+  # behind its live proof that the cluster the connection names is dead. Cluster-wide
+  # because the operator's namespace is chosen at install; mappings get no delete.
+  - apiGroups: ["csi.ceph.io"]
+    resources: ["cephconnections", "clientprofiles"]
+    verbs: ["delete"]
+  {{- if $mirrorFailover }}
+  # The failover executor creates the ClientProfileMapping Cefiro names and
+  # replaces it only when it is Cefiro's (docs/specs/mirroring-failover.md,
+  # criteria 36 and 37): update is the one verb the value adds on mappings.
+  - apiGroups: ["csi.ceph.io"]
+    resources: ["clientprofilemappings"]
+    verbs: ["update"]
+  {{- end }}
+  # Mirroring failover's kinds (docs/specs/mirroring-failover.md, criteria 1 and 37):
+  # the CSI-Addons replication, fence and node kinds are read in every install
+  # (the full scan lists and watches them; a cluster without the CRDs has none),
+  # NetworkFenceClass only read, to tell whose a fence is. With
+  # mirroring.failover.enabled the agent also writes exactly: VolumeReplications
+  # (create, patch of spec.replicationState, delete by UID), the replication
+  # class (create-only) and the NetworkFences (create, delete by UID).
+  - apiGroups: ["replication.storage.openshift.io"]
+    resources: ["volumereplications", "volumereplicationclasses"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["csiaddons.openshift.io"]
+    resources: ["networkfences", "networkfenceclasses", "csiaddonsnodes"]
+    verbs: ["get", "list", "watch"]
+  {{- if $mirrorFailover }}
+  - apiGroups: ["replication.storage.openshift.io"]
+    resources: ["volumereplications"]
+    verbs: ["create", "patch", "delete"]
+  - apiGroups: ["replication.storage.openshift.io"]
+    resources: ["volumereplicationclasses"]
+    verbs: ["create"]
+  - apiGroups: ["csiaddons.openshift.io"]
+    resources: ["networkfences"]
+    verbs: ["create", "delete"]
+  {{- end }}
+  # ObjectBucketClaim is written by the object bucket wizard, its edits and
+  # deletes (a feature); ObjectBucket, which the bucket provisioner creates and
+  # the agent reports without its spec.authentication, is deleted and loses
+  # the provisioner's finalizer in the retirement of an unrecoverable cluster
+  # (docs/specs/cluster-retirement.md) and is created only by the generic
+  # editor routes (docs/specs/agent-connection.md#writes-only-the-editor-routes-use).
+  - apiGroups: ["objectbucket.io"]
+    resources: ["objectbucketclaims", "objectbuckets"]
+    verbs: ["get", "list", "watch", "create", "patch", "delete"]
+  # COSI (objectstorage.k8s.io): read only. The full scan lists and watches the
+  # five kinds and the agent reports them; nothing writes them
+  # (docs/specs/object-storage.md, criterion 137). The reads are required at
+  # pre-flight (an agent reading an older ClusterRole stops with preflight_failed),
+  # so an install with rbac.create=false must grant them before upgrading the
+  # agent (docs/specs/agent-connection.md, Compatibility).
+  - apiGroups: ["objectstorage.k8s.io"]
+    resources: ["bucketclaims", "buckets", "bucketaccesses", "bucketclasses", "bucketaccessclasses"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: {{ include "cefiro-agent.fullname" . }}-{{ .Release.Namespace }}
+  labels:
+    {{- include "cefiro-agent.labels" . | nindent 4 }}
+subjects:
+  - kind: ServiceAccount
+    name: {{ include "cefiro-agent.serviceAccountName" . }}
+    namespace: {{ .Release.Namespace }}
+roleRef:
+  kind: ClusterRole
+  name: {{ include "cefiro-agent.fullname" . }}-{{ .Release.Namespace }}
+  apiGroup: rbac.authorization.k8s.io
+{{- range .Values.rbac.cephNamespaces }}
+---
+# The Rook namespace {{ . }} (rbac.cephNamespaces;
+# docs/specs/agent-connection.md, criterion 92): the Secrets the agent reads by
+# name (the Rook mon Secret, watched with a metadata.name field selector, and
+# the CSI keys mount maintenance verifies, plus rbac.extraSecretNames), and the
+# operator configuration (rook-ceph-operator-config incl. ROOK_LOG_LEVEL) by
+# merge patch or server-side apply, which needs `create` when the object is
+# missing. Kubernetes cannot bound `create` by name; `patch` is bound to the
+# object. No route patches the CSI image set (kubernetes-writes). The retirement
+# of an unrecoverable cluster (docs/specs/cluster-retirement.md, D3) also patches
+# the monitors' ConfigMap rook-ceph-mon-endpoints and Secret rook-ceph-mon, by
+# name and nothing else, to take Rook's disaster-protection finalizer off; the
+# agent runs that one JSON patch only behind its live proof that the cluster is dead,
+# and the mon-secret-writes and mon-configmap-writes admission policies refuse any
+# other change to those two objects.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: {{ include "cefiro-agent.fullname" $ }}-{{ $.Release.Namespace }}-ceph
+  namespace: {{ . }}
+  labels:
+    {{- include "cefiro-agent.labels" $ | nindent 4 }}
+rules:
+  {{- if not $.Values.rbac.readAllSecrets }}
+  - apiGroups: [""]
+    resources: ["secrets"]
+    resourceNames: {{ concat (list "rook-ceph-mon" "rook-csi-rbd-node" "rook-csi-rbd-provisioner" "rook-csi-cephfs-node" "rook-csi-cephfs-provisioner") ($.Values.rbac.extraSecretNames | default list) | uniq | toJson }}
+    verbs: ["get", "list", "watch"]
+  {{- end }}
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    verbs: ["create"]
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    resourceNames: ["rook-ceph-operator-config"]
+    verbs: ["patch"]
+  {{- if include "cefiro-agent.workloadWritePolicyEnabled" $ }}
+  # The retirement's release of Rook's disaster-protection finalizer
+  # (docs/specs/cluster-retirement.md, D3 and D9). Granted only with the
+  # mon-secret-writes and mon-configmap-writes admission policies that narrow
+  # these two patches to that release: without them a patch could rewrite the
+  # monitors' endpoints and keyring, so the Role leaves them out and the
+  # retirement leaves both objects in place (D4).
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    resourceNames: ["rook-ceph-mon-endpoints"]
+    verbs: ["patch"]
+  - apiGroups: [""]
+    resources: ["secrets"]
+    resourceNames: ["rook-ceph-mon"]
+    verbs: ["patch"]
+  {{- end }}
+  {{- if dig "enabled" false (default dict (dig "peering" dict (default dict $.Values.mirroring))) }}
+  # Mirror peering (docs/specs/mirroring.md, D13 and criterion 42): the peer
+  # Secret of a pairing is created and deleted here. RBAC cannot narrow either
+  # verb by a name nobody knows at install; the agent deletes only a Secret
+  # whose name has Cefiro's pattern and whose UID the pool's annotation records.
+  - apiGroups: [""]
+    resources: ["secrets"]
+    verbs: ["create", "delete"]
+  {{- end }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: {{ include "cefiro-agent.fullname" $ }}-{{ $.Release.Namespace }}-ceph
+  namespace: {{ . }}
+  labels:
+    {{- include "cefiro-agent.labels" $ | nindent 4 }}
+subjects:
+  - kind: ServiceAccount
+    name: {{ include "cefiro-agent.serviceAccountName" $ }}
+    namespace: {{ $.Release.Namespace }}
+roleRef:
+  kind: Role
+  name: {{ include "cefiro-agent.fullname" $ }}-{{ $.Release.Namespace }}-ceph
+  apiGroup: rbac.authorization.k8s.io
+{{- end }}
+---
+# Kubelet reader: the only credential the agent sends to kubelets (direct
+# /stats/summary and /metrics*). Every kubelet sees the token it is sent, so
+# this account can read node stats and metrics and nothing else
+# (docs/specs/kubelet-and-node-telemetry.md#credentials).
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: {{ include "cefiro-agent.fullname" . }}-{{ .Release.Namespace }}-kubelet-reader
+  labels:
+    {{- include "cefiro-agent.labels" . | nindent 4 }}
+rules:
+  - apiGroups: [""]
+    resources: ["nodes/stats", "nodes/metrics"]
+    verbs: ["get"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: {{ include "cefiro-agent.fullname" . }}-{{ .Release.Namespace }}-kubelet-reader
+  labels:
+    {{- include "cefiro-agent.labels" . | nindent 4 }}
+subjects:
+  - kind: ServiceAccount
+    name: {{ include "cefiro-agent.kubeletReaderName" . }}
+    namespace: {{ .Release.Namespace }}
+roleRef:
+  kind: ClusterRole
+  name: {{ include "cefiro-agent.fullname" . }}-{{ .Release.Namespace }}-kubelet-reader
+  apiGroup: rbac.authorization.k8s.io
+---
+# The agent requests short-lived kubelet-reader tokens (TokenRequest), for
+# that one account only.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: {{ include "cefiro-agent.fullname" . }}-kubelet-token
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "cefiro-agent.labels" . | nindent 4 }}
+rules:
+  - apiGroups: [""]
+    resources: ["serviceaccounts/token"]
+    resourceNames: [{{ include "cefiro-agent.kubeletReaderName" . | quote }}]
+    verbs: ["create"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: {{ include "cefiro-agent.fullname" . }}-kubelet-token
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "cefiro-agent.labels" . | nindent 4 }}
+subjects:
+  - kind: ServiceAccount
+    name: {{ include "cefiro-agent.serviceAccountName" . }}
+    namespace: {{ .Release.Namespace }}
+roleRef:
+  kind: Role
+  name: {{ include "cefiro-agent.fullname" . }}-kubelet-token
+  apiGroup: rbac.authorization.k8s.io
+{{- if $mountMaintenance }}
+---
+# Mount maintenance runs its probe pods (two capabilities, read-only hostPath /proc
+# and /sys) and keeps its journal ConfigMap in the release namespace only. It
+# deletes probe pods under the base role's Pod delete. `create` cannot be bound
+# by name; the journal is the only object the agent replaces (`update`), by
+# name.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: {{ include "cefiro-agent.fullname" . }}-mount-maintenance
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "cefiro-agent.labels" . | nindent 4 }}
+rules:
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["create"]
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    verbs: ["create"]
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    resourceNames: ["cefiro-cephx-mount-maintenance"]
+    verbs: ["update"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: {{ include "cefiro-agent.fullname" . }}-mount-maintenance
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "cefiro-agent.labels" . | nindent 4 }}
+subjects:
+  - kind: ServiceAccount
+    name: {{ include "cefiro-agent.serviceAccountName" . }}
+    namespace: {{ .Release.Namespace }}
+roleRef:
+  kind: Role
+  name: {{ include "cefiro-agent.fullname" . }}-mount-maintenance
+  apiGroup: rbac.authorization.k8s.io
+{{- end }}
+{{- if $nodeMaintenance }}
+---
+# Node maintenance (docs/specs/node-maintenance.md) keeps its journal ConfigMap
+# in the release namespace only. `create` cannot be bound by name; the journal
+# is replaced (`update`) by name, like the mount-maintenance journal. Its node
+# patches and evictions are the base ClusterRole's (rendered with either
+# maintenance toggle).
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: {{ include "cefiro-agent.fullname" . }}-node-maintenance
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "cefiro-agent.labels" . | nindent 4 }}
+rules:
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    verbs: ["create"]
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    resourceNames: ["cefiro-node-maintenance"]
+    verbs: ["update"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: {{ include "cefiro-agent.fullname" . }}-node-maintenance
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "cefiro-agent.labels" . | nindent 4 }}
+subjects:
+  - kind: ServiceAccount
+    name: {{ include "cefiro-agent.serviceAccountName" . }}
+    namespace: {{ .Release.Namespace }}
+roleRef:
+  kind: Role
+  name: {{ include "cefiro-agent.fullname" . }}-node-maintenance
+  apiGroup: rbac.authorization.k8s.io
+{{- end }}
+{{- if eq (include "cefiro-agent.rgwAdminOpsEnabled" .) "true" }}
+---
+# RGW admin operations (docs/specs/rgw-admin-operations.md): the agent reads the
+# Secret Rook writes for a store's admin operations user,
+# rook-ceph-object-user-<store>-<store>-cefiro-admin, in this namespace. RBAC
+# cannot match a name by prefix, so `get` is granted on Secrets of this
+# namespace without resourceNames; the agent's code reads only that derived
+# name (resourcepolicy.CanReadAdminOpsSecret). No list, no watch. Turn it off
+# with objectStorage.adminOps.enabled=false.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: {{ include "cefiro-agent.fullname" . }}-rgw-admin-secrets
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "cefiro-agent.labels" . | nindent 4 }}
+rules:
+  - apiGroups: [""]
+    resources: ["secrets"]
+    verbs: ["get"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: {{ include "cefiro-agent.fullname" . }}-rgw-admin-secrets
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "cefiro-agent.labels" . | nindent 4 }}
+subjects:
+  - kind: ServiceAccount
+    name: {{ include "cefiro-agent.serviceAccountName" . }}
+    namespace: {{ .Release.Namespace }}
+roleRef:
+  kind: Role
+  name: {{ include "cefiro-agent.fullname" . }}-rgw-admin-secrets
+  apiGroup: rbac.authorization.k8s.io
+{{- end }}
+{{- if .Values.rbac.operatorInstall.enabled }}
+---
+# Rook/ceph-csi operator and snapshot-controller installation from Cefiro.
+# `escalate` + `bind` on cluster RBAC let the agent grant ANY permission,
+# including to itself: with this role the agent is cluster-admin equivalent.
+# Set rbac.operatorInstall.enabled=false when the operators are installed by
+# other means.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: {{ include "cefiro-agent.fullname" . }}-{{ .Release.Namespace }}-operator-install
+  labels:
+    {{- include "cefiro-agent.labels" . | nindent 4 }}
+rules:
+  # The bundles are server-side applied (create + patch); nothing is replaced
+  # (`update`). The bundle creates the Namespace and the ServiceAccounts
+  # (operator + CSI); uninstall deletes the ServiceAccounts (UID-guarded). The
+  # agent never deletes a Namespace or a CRD.
+  - apiGroups: [""]
+    resources: ["namespaces"]
+    verbs: ["create", "patch"]
+  - apiGroups: [""]
+    resources: ["serviceaccounts"]
+    verbs: ["create", "patch", "delete"]
+  # The bundles ship the operator, CSI operator and snapshot-controller
+  # Deployments (server-side apply creates them).
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    verbs: ["create"]
+  # The bundle ships the Rook and ceph-csi CRDs.
+  - apiGroups: ["apiextensions.k8s.io"]
+    resources: ["customresourcedefinitions"]
+    verbs: ["create", "patch"]
+  # ClusterRoles/Roles and bindings for the operator and CSI drivers.
+  # `escalate` and `bind` let the agent grant permissions it does not hold
+  # itself; Kubernetes blocks that privilege escalation without them.
+  - apiGroups: ["rbac.authorization.k8s.io"]
+    resources: ["clusterroles", "clusterrolebindings", "roles", "rolebindings"]
+    verbs: ["get", "list", "watch", "create", "patch", "delete", "escalate", "bind"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: {{ include "cefiro-agent.fullname" . }}-{{ .Release.Namespace }}-operator-install
+  labels:
+    {{- include "cefiro-agent.labels" . | nindent 4 }}
+subjects:
+  - kind: ServiceAccount
+    name: {{ include "cefiro-agent.serviceAccountName" . }}
+    namespace: {{ .Release.Namespace }}
+roleRef:
+  kind: ClusterRole
+  name: {{ include "cefiro-agent.fullname" . }}-{{ .Release.Namespace }}-operator-install
+  apiGroup: rbac.authorization.k8s.io
+{{- end }}
+{{- end }}

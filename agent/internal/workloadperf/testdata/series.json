@@ -1,0 +1,9 @@
+[
+  "__name__=cefiro_workload_source_state,cefiro_namespace=rook-ceph,cefiro_type=ceph-cluster,source=rbd,state=ok 1",
+  "__name__=cefiro_workload_iops,cefiro_namespace=rook-ceph,cefiro_type=ceph-cluster,image=csi-vol-1,op=read,pool=replicapool,rados_namespace=tenant-a,source=rbd 0.5",
+  "__name__=cefiro_workload_iops,cefiro_namespace=rook-ceph,cefiro_type=ceph-cluster,image=csi-vol-1,op=write,pool=replicapool,rados_namespace=tenant-a,source=rbd 200",
+  "__name__=cefiro_workload_throughput_bytes_per_second,cefiro_namespace=rook-ceph,cefiro_type=ceph-cluster,image=csi-vol-1,op=read,pool=replicapool,rados_namespace=tenant-a,source=rbd 2048",
+  "__name__=cefiro_workload_throughput_bytes_per_second,cefiro_namespace=rook-ceph,cefiro_type=ceph-cluster,image=csi-vol-1,op=write,pool=replicapool,rados_namespace=tenant-a,source=rbd 819200",
+  "__name__=cefiro_workload_latency_seconds,cefiro_namespace=rook-ceph,cefiro_type=ceph-cluster,image=csi-vol-1,op=write,pool=replicapool,rados_namespace=tenant-a,source=rbd 0.0015",
+  "__name__=cefiro_workload_source_state,cefiro_namespace=rook-ceph,cefiro_type=ceph-cluster,source=cephfs,state=module_disabled 1"
+]

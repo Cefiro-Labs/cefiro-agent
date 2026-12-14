@@ -1,0 +1,28 @@
+# Compiled Go binaries and test artifacts
+/agent/server
+/agent/main
+*.test
+*.out
+coverage.*
+*.exe
+
+# Vendored Helm dependencies
+/deploy/helm/cefiro-agent/charts/
+deploy/helm/cefiro-agent/*.tgz
+
+# Local credentials and overrides
+.env
+.env.*
+!.env.example
+.kube/
+kubeconfig
+*.kubeconfig
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Editor and OS files
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,721 @@
+{
+  "complete": {
+    "partial": false,
+    "sets": [
+      {
+        "scan_type": "capacity",
+        "scan_time": "census collection time",
+        "total_changes": 1,
+        "changes": [
+          {
+            "kind": "CefiroCapacityClusters",
+            "name": "capacity",
+            "data": {
+              "clusters": [
+                {
+                  "name": "prod",
+                  "namespace": "rook-ceph",
+                  "uid": "cluster-1"
+                }
+              ],
+              "collected_at": "census collection time",
+              "installation_uid": "installation-1"
+            }
+          }
+        ]
+      },
+      {
+        "scan_type": "full",
+        "scan_time": "scan start",
+        "total_changes": 39,
+        "changes": [
+          {
+            "kind": "Bucket",
+            "name": "bucket-1",
+            "resource_version": "20",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"kind\":\"Bucket\",\"metadata\":{\"name\":\"bucket-1\",\"resourceVersion\":\"20\",\"uid\":\"uid-bucket-1\"},\"spec\":{\"bucketClaim\":{\"name\":\"claim-1\",\"namespace\":\"app\"},\"bucketClassName\":\"ceph\"}}"
+          },
+          {
+            "kind": "CSIDriver",
+            "namespace": "ceph-csi",
+            "name": "rook-ceph.cephfs.csi.ceph.com",
+            "resource_version": "25",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"health\":\"\",\"helm_managed\":false},\"kind\":\"Driver\",\"metadata\":{\"name\":\"rook-ceph.cephfs.csi.ceph.com\",\"namespace\":\"ceph-csi\",\"resourceVersion\":\"25\",\"uid\":\"uid-rook-ceph.cephfs.csi.ceph.com\"}}"
+          },
+          {
+            "kind": "CSIDriver",
+            "namespace": "ceph-csi",
+            "name": "rook-ceph.rbd.csi.ceph.com",
+            "resource_version": "25",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"health\":\"Healthy\",\"helm_managed\":false},\"kind\":\"Driver\",\"metadata\":{\"name\":\"rook-ceph.rbd.csi.ceph.com\",\"namespace\":\"ceph-csi\",\"resourceVersion\":\"25\",\"uid\":\"uid-rook-ceph.rbd.csi.ceph.com\"}}"
+          },
+          {
+            "kind": "CSIOperator",
+            "namespace": "ceph-csi",
+            "name": "ceph-csi-controller-manager",
+            "resource_version": "21",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"csi\":{\"status\":\"Healthy\"},\"helm_managed\":false},\"kind\":\"Deployment\",\"metadata\":{\"generation\":1,\"labels\":{\"app.kubernetes.io/name\":\"ceph-csi-operator\"},\"name\":\"ceph-csi-controller-manager\",\"namespace\":\"ceph-csi\",\"resourceVersion\":\"21\",\"uid\":\"uid-ceph-csi-controller-manager\"},\"spec\":{\"replicas\":1},\"status\":{\"observedGeneration\":1,\"readyReplicas\":1}}"
+          },
+          {
+            "kind": "CSIOperatorConfig",
+            "namespace": "ceph-csi",
+            "name": "ceph-csi-operator-config",
+            "resource_version": "25",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"kind\":\"OperatorConfig\",\"metadata\":{\"name\":\"ceph-csi-operator-config\",\"namespace\":\"ceph-csi\",\"resourceVersion\":\"25\",\"uid\":\"uid-ceph-csi-operator-config\"}}"
+          },
+          {
+            "kind": "CephBlockPool",
+            "namespace": "rook-ceph",
+            "name": "replicapool",
+            "resource_version": "12",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"kind\":\"CephBlockPool\",\"metadata\":{\"name\":\"replicapool\",\"namespace\":\"rook-ceph\",\"resourceVersion\":\"12\",\"uid\":\"uid-replicapool\"},\"spec\":{\"replicated\":{\"size\":3}},\"status\":{\"phase\":\"Ready\"}}"
+          },
+          {
+            "kind": "CephBucketNotification",
+            "namespace": "app",
+            "name": "n1",
+            "resource_version": "20",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"kind\":\"CephBucketNotification\",\"metadata\":{\"name\":\"n1\",\"namespace\":\"app\",\"resourceVersion\":\"20\",\"uid\":\"uid-n1\"},\"spec\":{\"events\":[\"s3:ObjectCreated:*\"],\"topic\":\"t1\"}}"
+          },
+          {
+            "kind": "CephBucketTopic",
+            "namespace": "app",
+            "name": "t1",
+            "resource_version": "20",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"kind\":\"CephBucketTopic\",\"metadata\":{\"name\":\"t1\",\"namespace\":\"app\",\"resourceVersion\":\"20\",\"uid\":\"uid-t1\"},\"spec\":{\"endpoint\":{\"amqp\":{\"ackLevel\":\"broker\",\"uri\":\"amqp://broker.app.svc:5672/vhost\"},\"http\":{\"sendCloudEvents\":false,\"uri\":\"http://webhook.app.svc:8080/events\"},\"kafka\":{\"uri\":\"kafka://kafka.app.svc:9092\",\"userSecretRef\":{\"key\":\"user\",\"name\":\"kafka-user\"}}},\"objectStoreName\":\"my-store\",\"objectStoreNamespace\":\"rook-ceph\"}}"
+          },
+          {
+            "kind": "CephCluster",
+            "namespace": "rook-ceph",
+            "name": "prod",
+            "resource_version": "11",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":true},\"kind\":\"CephCluster\",\"metadata\":{\"annotations\":{\"meta.helm.sh/release-name\":\"rook-ceph-cluster\"},\"generation\":3,\"name\":\"prod\",\"namespace\":\"rook-ceph\",\"resourceVersion\":\"11\",\"uid\":\"cluster-1\"},\"spec\":{\"cephVersion\":{\"image\":\"quay.io/ceph/ceph:v19.2.3\"}},\"status\":{\"phase\":\"Ready\"}}"
+          },
+          {
+            "kind": "CephConnection",
+            "namespace": "ceph-csi",
+            "name": "rook-conn",
+            "resource_version": "24",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"cluster_namespace\":\"rook-ceph\",\"helm_managed\":false},\"kind\":\"CephConnection\",\"metadata\":{\"name\":\"rook-conn\",\"namespace\":\"ceph-csi\",\"resourceVersion\":\"24\",\"uid\":\"uid-rook-conn\"},\"spec\":{\"monitors\":[\"10.0.0.1:3300\"]}}"
+          },
+          {
+            "kind": "CephFilesystem",
+            "namespace": "rook-ceph",
+            "name": "myfs",
+            "resource_version": "13",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"kind\":\"CephFilesystem\",\"metadata\":{\"name\":\"myfs\",\"namespace\":\"rook-ceph\",\"resourceVersion\":\"13\",\"uid\":\"uid-myfs\"}}"
+          },
+          {
+            "kind": "CephObjectStore",
+            "namespace": "rook-ceph",
+            "name": "my-store",
+            "resource_version": "13",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"kind\":\"CephObjectStore\",\"metadata\":{\"name\":\"my-store\",\"namespace\":\"rook-ceph\",\"resourceVersion\":\"13\",\"uid\":\"uid-my-store\"},\"spec\":{\"gateway\":{\"instances\":1,\"port\":80}},\"status\":{\"phase\":\"Ready\"}}"
+          },
+          {
+            "kind": "CephObjectStoreUser",
+            "namespace": "app",
+            "name": "u1",
+            "resource_version": "20",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"kind\":\"CephObjectStoreUser\",\"metadata\":{\"name\":\"u1\",\"namespace\":\"app\",\"resourceVersion\":\"20\",\"uid\":\"uid-u1\"},\"spec\":{\"clusterNamespace\":\"rook-ceph\",\"store\":\"my-store\"},\"status\":{\"info\":{\"secretName\":\"rook-ceph-object-user-my-store-u1\"},\"phase\":\"Ready\"}}"
+          },
+          {
+            "kind": "ClientProfile",
+            "namespace": "ceph-csi",
+            "name": "profile-a",
+            "resource_version": "24",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"cluster_namespace\":\"rook-ceph\",\"helm_managed\":false},\"kind\":\"ClientProfile\",\"metadata\":{\"name\":\"profile-a\",\"namespace\":\"ceph-csi\",\"resourceVersion\":\"24\",\"uid\":\"uid-profile-a\"},\"spec\":{\"cephConnectionRef\":{\"name\":\"rook-conn\"}}}"
+          },
+          {
+            "kind": "ClientProfile",
+            "namespace": "ceph-csi",
+            "name": "profile-orphan",
+            "resource_version": "24",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"cluster_namespace\":\"\",\"helm_managed\":false},\"kind\":\"ClientProfile\",\"metadata\":{\"name\":\"profile-orphan\",\"namespace\":\"ceph-csi\",\"resourceVersion\":\"24\",\"uid\":\"uid-profile-orphan\"},\"spec\":{\"cephConnectionRef\":{\"name\":\"gone\"}}}"
+          },
+          {
+            "kind": "ConfigMap",
+            "namespace": "rook-ceph",
+            "name": "rook-ceph-operator-config",
+            "resource_version": "23",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"data\":{\"ROOK_CSI_ENABLE_RBD\":\"true\"},\"kind\":\"ConfigMap\",\"metadata\":{\"name\":\"rook-ceph-operator-config\",\"namespace\":\"rook-ceph\",\"resourceVersion\":\"23\",\"uid\":\"uid-rook-ceph-operator-config\"}}"
+          },
+          {
+            "kind": "DaemonSet",
+            "namespace": "ceph-csi",
+            "name": "rook-ceph.rbd.csi.ceph.com-nodeplugin",
+            "resource_version": "21",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"kind\":\"DaemonSet\",\"metadata\":{\"generation\":1,\"name\":\"rook-ceph.rbd.csi.ceph.com-nodeplugin\",\"namespace\":\"ceph-csi\",\"resourceVersion\":\"21\",\"uid\":\"uid-rook-ceph.rbd.csi.ceph.com-nodeplugin\"},\"status\":{\"desiredNumberScheduled\":3,\"numberReady\":3,\"observedGeneration\":1}}"
+          },
+          {
+            "kind": "DaemonSet",
+            "namespace": "rook-ceph",
+            "name": "csi-rbdplugin",
+            "resource_version": "21",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"kind\":\"DaemonSet\",\"metadata\":{\"generation\":1,\"name\":\"csi-rbdplugin\",\"namespace\":\"rook-ceph\",\"resourceVersion\":\"21\",\"uid\":\"uid-csi-rbdplugin\"},\"status\":{\"desiredNumberScheduled\":3,\"numberReady\":2,\"observedGeneration\":1}}"
+          },
+          {
+            "kind": "Deployment",
+            "namespace": "ceph-csi",
+            "name": "ceph-csi-controller-manager",
+            "resource_version": "21",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"kind\":\"Deployment\",\"metadata\":{\"generation\":1,\"labels\":{\"app.kubernetes.io/name\":\"ceph-csi-operator\"},\"name\":\"ceph-csi-controller-manager\",\"namespace\":\"ceph-csi\",\"resourceVersion\":\"21\",\"uid\":\"uid-ceph-csi-controller-manager\"},\"spec\":{\"replicas\":1},\"status\":{\"observedGeneration\":1,\"readyReplicas\":1}}"
+          },
+          {
+            "kind": "Deployment",
+            "namespace": "ceph-csi",
+            "name": "rook-ceph.rbd.csi.ceph.com-ctrlplugin",
+            "resource_version": "21",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"kind\":\"Deployment\",\"metadata\":{\"generation\":1,\"name\":\"rook-ceph.rbd.csi.ceph.com-ctrlplugin\",\"namespace\":\"ceph-csi\",\"resourceVersion\":\"21\",\"uid\":\"uid-rook-ceph.rbd.csi.ceph.com-ctrlplugin\"},\"spec\":{\"replicas\":2},\"status\":{\"observedGeneration\":1,\"readyReplicas\":2}}"
+          },
+          {
+            "kind": "Deployment",
+            "namespace": "rook-ceph",
+            "name": "rook-ceph-mgr-a",
+            "resource_version": "21",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"kind\":\"Deployment\",\"metadata\":{\"generation\":1,\"name\":\"rook-ceph-mgr-a\",\"namespace\":\"rook-ceph\",\"resourceVersion\":\"21\",\"uid\":\"uid-rook-ceph-mgr-a\"},\"spec\":{\"replicas\":1},\"status\":{\"observedGeneration\":1,\"readyReplicas\":1}}"
+          },
+          {
+            "kind": "Deployment",
+            "namespace": "rook-ceph",
+            "name": "rook-ceph-operator",
+            "resource_version": "21",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"kind\":\"Deployment\",\"metadata\":{\"generation\":1,\"labels\":{\"operator\":\"rook\"},\"name\":\"rook-ceph-operator\",\"namespace\":\"rook-ceph\",\"resourceVersion\":\"21\",\"uid\":\"uid-rook-ceph-operator\"},\"spec\":{\"replicas\":1},\"status\":{\"observedGeneration\":1,\"readyReplicas\":1}}"
+          },
+          {
+            "kind": "ObjectBucket",
+            "name": "obc-app-backups",
+            "resource_version": "19",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"apiVersion\":\"objectbucket.io/v1alpha1\",\"kind\":\"ObjectBucket\",\"metadata\":{\"name\":\"obc-app-backups\",\"resourceVersion\":\"19\",\"uid\":\"uid-obc-app-backups\"},\"spec\":{\"endpoint\":{\"bucketHost\":\"minio.apps.svc\",\"bucketName\":\"backups\"},\"storageClassName\":\"minio-bucket\"}}"
+          },
+          {
+            "kind": "ObjectBucket",
+            "name": "obc-app-photos",
+            "resource_version": "19",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"apiVersion\":\"objectbucket.io/v1alpha1\",\"kind\":\"ObjectBucket\",\"metadata\":{\"name\":\"obc-app-photos\",\"resourceVersion\":\"19\",\"uid\":\"uid-obc-app-photos\"},\"spec\":{\"endpoint\":{\"bucketHost\":\"rook-ceph-rgw-my-store.rook-ceph.svc\",\"bucketName\":\"photos\"},\"storageClassName\":\"ceph-bucket\"}}"
+          },
+          {
+            "kind": "ObjectBucketClaim",
+            "namespace": "app",
+            "name": "backups",
+            "resource_version": "19",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"kind\":\"ObjectBucketClaim\",\"metadata\":{\"name\":\"backups\",\"namespace\":\"app\",\"resourceVersion\":\"19\",\"uid\":\"uid-backups\"},\"spec\":{\"storageClassName\":\"minio-bucket\"}}"
+          },
+          {
+            "kind": "ObjectBucketClaim",
+            "namespace": "app",
+            "name": "photos",
+            "resource_version": "19",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"kind\":\"ObjectBucketClaim\",\"metadata\":{\"name\":\"photos\",\"namespace\":\"app\",\"resourceVersion\":\"19\",\"uid\":\"uid-photos\"},\"spec\":{\"storageClassName\":\"ceph-bucket\"}}"
+          },
+          {
+            "kind": "PersistentVolumeClaim",
+            "namespace": "app",
+            "name": "data",
+            "resource_version": "19",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"kind\":\"PersistentVolumeClaim\",\"metadata\":{\"name\":\"data\",\"namespace\":\"app\",\"resourceVersion\":\"19\",\"uid\":\"uid-data\"},\"spec\":{\"storageClassName\":\"ceph-rbd\"}}"
+          },
+          {
+            "kind": "Pod",
+            "namespace": "rook-ceph",
+            "name": "rook-ceph-mon-a",
+            "resource_version": "22",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"kind\":\"Pod\",\"metadata\":{\"name\":\"rook-ceph-mon-a\",\"namespace\":\"rook-ceph\",\"resourceVersion\":\"22\",\"uid\":\"uid-rook-ceph-mon-a\"},\"status\":{\"phase\":\"Running\"}}"
+          },
+          {
+            "kind": "RookOperator",
+            "namespace": "rook-ceph",
+            "name": "rook-ceph-operator",
+            "resource_version": "21",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"kind\":\"Deployment\",\"metadata\":{\"generation\":1,\"labels\":{\"operator\":\"rook\"},\"name\":\"rook-ceph-operator\",\"namespace\":\"rook-ceph\",\"resourceVersion\":\"21\",\"uid\":\"uid-rook-ceph-operator\"},\"spec\":{\"replicas\":1},\"status\":{\"observedGeneration\":1,\"readyReplicas\":1}}"
+          },
+          {
+            "kind": "StorageClass",
+            "name": "ceph-bucket",
+            "resource_version": "14",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"kind\":\"StorageClass\",\"metadata\":{\"name\":\"ceph-bucket\",\"resourceVersion\":\"14\",\"uid\":\"uid-ceph-bucket\"},\"provisioner\":\"rook-ceph.ceph.rook.io/bucket\"}"
+          },
+          {
+            "kind": "StorageClass",
+            "name": "ceph-rbd",
+            "resource_version": "14",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"kind\":\"StorageClass\",\"metadata\":{\"name\":\"ceph-rbd\",\"resourceVersion\":\"14\",\"uid\":\"uid-ceph-rbd\"},\"parameters\":{\"clusterID\":\"rook-ceph\"},\"provisioner\":\"rook-ceph.rbd.csi.ceph.com\"}"
+          },
+          {
+            "kind": "StorageClass",
+            "name": "local-path",
+            "resource_version": "14",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"kind\":\"StorageClass\",\"metadata\":{\"name\":\"local-path\",\"resourceVersion\":\"14\",\"uid\":\"uid-local-path\"},\"provisioner\":\"rancher.io/local-path\"}"
+          },
+          {
+            "kind": "VolumeGroupSnapshot",
+            "namespace": "app",
+            "name": "group-1",
+            "resource_version": "18",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"kind\":\"VolumeGroupSnapshot\",\"metadata\":{\"name\":\"group-1\",\"namespace\":\"app\",\"resourceVersion\":\"18\",\"uid\":\"uid-group-1\"},\"spec\":{\"volumeGroupSnapshotClassName\":\"ceph-group\"},\"status\":{\"boundVolumeGroupSnapshotContentName\":\"groupcontent-1\"}}"
+          },
+          {
+            "kind": "VolumeGroupSnapshotClass",
+            "name": "ceph-group",
+            "resource_version": "18",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"driver\":\"rook-ceph.rbd.csi.ceph.com\",\"kind\":\"VolumeGroupSnapshotClass\",\"metadata\":{\"name\":\"ceph-group\",\"resourceVersion\":\"18\",\"uid\":\"uid-ceph-group\"}}"
+          },
+          {
+            "kind": "VolumeGroupSnapshotContent",
+            "name": "groupcontent-1",
+            "resource_version": "18",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"kind\":\"VolumeGroupSnapshotContent\",\"metadata\":{\"name\":\"groupcontent-1\",\"resourceVersion\":\"18\",\"uid\":\"uid-groupcontent-1\"}}"
+          },
+          {
+            "kind": "VolumeSnapshot",
+            "namespace": "app",
+            "name": "snap-1",
+            "resource_version": "16",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"kind\":\"VolumeSnapshot\",\"metadata\":{\"name\":\"snap-1\",\"namespace\":\"app\",\"resourceVersion\":\"16\",\"uid\":\"uid-snap-1\"},\"spec\":{\"volumeSnapshotClassName\":\"ceph-snap\"},\"status\":{\"boundVolumeSnapshotContentName\":\"snapcontent-1\"}}"
+          },
+          {
+            "kind": "VolumeSnapshotClass",
+            "name": "ceph-snap",
+            "resource_version": "15",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"driver\":\"rook-ceph.rbd.csi.ceph.com\",\"kind\":\"VolumeSnapshotClass\",\"metadata\":{\"name\":\"ceph-snap\",\"resourceVersion\":\"15\",\"uid\":\"uid-ceph-snap\"}}"
+          },
+          {
+            "kind": "VolumeSnapshotClass",
+            "name": "ebs-snap",
+            "resource_version": "15",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"driver\":\"ebs.csi.aws.com\",\"kind\":\"VolumeSnapshotClass\",\"metadata\":{\"name\":\"ebs-snap\",\"resourceVersion\":\"15\",\"uid\":\"uid-ebs-snap\"}}"
+          },
+          {
+            "kind": "VolumeSnapshotContent",
+            "name": "snapcontent-1",
+            "resource_version": "17",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"kind\":\"VolumeSnapshotContent\",\"metadata\":{\"name\":\"snapcontent-1\",\"resourceVersion\":\"17\",\"uid\":\"uid-snapcontent-1\"},\"status\":{\"snapshotHandle\":\"0001-rook-ceph-csi-snap-1\"}}"
+          }
+        ]
+      },
+      {
+        "scan_type": "full",
+        "scan_time": "scan start",
+        "total_changes": 0,
+        "is_final_batch": true,
+        "total_batches": 2
+      }
+    ],
+    "rook_namespaces": [
+      "ceph-csi",
+      "rook-ceph"
+    ],
+    "storage_allowlist": {
+      "app": [
+        "CephBucketNotification/n1",
+        "CephBucketTopic/t1",
+        "CephObjectStoreUser/u1",
+        "ObjectBucketClaim/photos",
+        "PersistentVolumeClaim/data",
+        "VolumeGroupSnapshot/group-1",
+        "VolumeSnapshot/snap-1"
+      ],
+      "default": [
+        "VolumeGroupSnapshotContent/groupcontent-1",
+        "VolumeSnapshotContent/snapcontent-1"
+      ]
+    },
+    "storage_classes": {
+      "BucketStorageClass/ceph-bucket": true,
+      "BucketStorageClass/ceph-rbd": false,
+      "BucketStorageClass/local-path": false,
+      "StorageClass/ceph-bucket": false,
+      "StorageClass/ceph-rbd": true,
+      "StorageClass/local-path": false,
+      "VolumeGroupSnapshotClass/ceph-group": true,
+      "VolumeSnapshotClass/ceph-snap": true,
+      "VolumeSnapshotClass/ebs-snap": false
+    },
+    "listings": {
+      "/ConfigMap ns= label= field=metadata.name=rook-ceph-operator-config": "42",
+      "/Node ns= label= field=": "42",
+      "/PersistentVolumeClaim ns= label= field=": "42",
+      "/Pod ns=ceph-csi label= field=": "42",
+      "/Pod ns=rook-ceph label= field=": "42",
+      "apps/DaemonSet ns=ceph-csi label= field=": "42",
+      "apps/DaemonSet ns=rook-ceph label= field=": "42",
+      "apps/Deployment ns= label= field=": "42",
+      "apps/Deployment ns=ceph-csi label= field=": "42",
+      "apps/Deployment ns=rook-ceph label= field=": "42",
+      "ceph.rook.io/CephBlockPool ns= label= field=": "42",
+      "ceph.rook.io/CephBlockPoolRadosNamespace ns= label= field=": "42",
+      "ceph.rook.io/CephBucketNotification ns= label= field=": "42",
+      "ceph.rook.io/CephBucketTopic ns= label= field=": "42",
+      "ceph.rook.io/CephCOSIDriver ns= label= field=": "42",
+      "ceph.rook.io/CephClient ns= label= field=": "42",
+      "ceph.rook.io/CephCluster ns= label= field=": "42",
+      "ceph.rook.io/CephFilesystem ns= label= field=": "42",
+      "ceph.rook.io/CephFilesystemMirror ns= label= field=": "42",
+      "ceph.rook.io/CephFilesystemSubVolumeGroup ns= label= field=": "42",
+      "ceph.rook.io/CephObjectRealm ns= label= field=": "42",
+      "ceph.rook.io/CephObjectStore ns= label= field=": "42",
+      "ceph.rook.io/CephObjectStoreAccount ns= label= field=": "42",
+      "ceph.rook.io/CephObjectStoreUser ns= label= field=": "42",
+      "ceph.rook.io/CephObjectZone ns= label= field=": "42",
+      "ceph.rook.io/CephObjectZoneGroup ns= label= field=": "42",
+      "ceph.rook.io/CephRBDMirror ns= label= field=": "42",
+      "csi.ceph.io/CephConnection ns= label= field=": "42",
+      "csi.ceph.io/ClientProfile ns= label= field=": "42",
+      "csi.ceph.io/ClientProfileMapping ns= label= field=": "42",
+      "csi.ceph.io/Driver ns= label= field=": "42",
+      "csi.ceph.io/OperatorConfig ns= label= field=": "42",
+      "csiaddons.openshift.io/CSIAddonsNode ns= label= field=": "42",
+      "csiaddons.openshift.io/NetworkFence ns= label= field=": "42",
+      "groupsnapshot.storage.k8s.io/VolumeGroupSnapshot ns= label= field=": "42",
+      "groupsnapshot.storage.k8s.io/VolumeGroupSnapshotClass ns= label= field=": "42",
+      "groupsnapshot.storage.k8s.io/VolumeGroupSnapshotContent ns= label= field=": "42",
+      "objectbucket.io/ObjectBucket ns= label= field=": "42",
+      "objectbucket.io/ObjectBucketClaim ns= label= field=": "42",
+      "objectstorage.k8s.io/Bucket ns= label= field=": "42",
+      "objectstorage.k8s.io/BucketAccess ns= label= field=": "42",
+      "objectstorage.k8s.io/BucketAccessClass ns= label= field=": "42",
+      "objectstorage.k8s.io/BucketClaim ns= label= field=": "42",
+      "objectstorage.k8s.io/BucketClass ns= label= field=": "42",
+      "replication.storage.openshift.io/VolumeReplication ns= label= field=": "42",
+      "replication.storage.openshift.io/VolumeReplicationClass ns= label= field=": "42",
+      "snapshot.storage.k8s.io/VolumeSnapshot ns= label= field=": "42",
+      "snapshot.storage.k8s.io/VolumeSnapshotClass ns= label= field=": "42",
+      "snapshot.storage.k8s.io/VolumeSnapshotContent ns= label= field=": "42",
+      "storage.k8s.io/StorageClass ns= label= field=": "42"
+    },
+    "source_failures": {}
+  },
+  "partial": {
+    "partial": true,
+    "sets": [
+      {
+        "scan_type": "capacity",
+        "scan_time": "census collection time",
+        "total_changes": 1,
+        "changes": [
+          {
+            "kind": "CefiroCapacityClusters",
+            "name": "capacity",
+            "data": {
+              "clusters": [
+                {
+                  "name": "prod",
+                  "namespace": "rook-ceph",
+                  "uid": "cluster-1"
+                }
+              ],
+              "collected_at": "census collection time",
+              "installation_uid": "installation-1"
+            }
+          }
+        ]
+      },
+      {
+        "scan_type": "full",
+        "scan_time": "scan start",
+        "total_changes": 25,
+        "changes": [
+          {
+            "kind": "Bucket",
+            "name": "bucket-1",
+            "resource_version": "20",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"kind\":\"Bucket\",\"metadata\":{\"name\":\"bucket-1\",\"resourceVersion\":\"20\",\"uid\":\"uid-bucket-1\"},\"spec\":{\"bucketClaim\":{\"name\":\"claim-1\",\"namespace\":\"app\"},\"bucketClassName\":\"ceph\"}}"
+          },
+          {
+            "kind": "CephBlockPool",
+            "namespace": "rook-ceph",
+            "name": "replicapool",
+            "resource_version": "12",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"kind\":\"CephBlockPool\",\"metadata\":{\"name\":\"replicapool\",\"namespace\":\"rook-ceph\",\"resourceVersion\":\"12\",\"uid\":\"uid-replicapool\"},\"spec\":{\"replicated\":{\"size\":3}},\"status\":{\"phase\":\"Ready\"}}"
+          },
+          {
+            "kind": "CephBucketNotification",
+            "namespace": "app",
+            "name": "n1",
+            "resource_version": "20",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"kind\":\"CephBucketNotification\",\"metadata\":{\"name\":\"n1\",\"namespace\":\"app\",\"resourceVersion\":\"20\",\"uid\":\"uid-n1\"},\"spec\":{\"events\":[\"s3:ObjectCreated:*\"],\"topic\":\"t1\"}}"
+          },
+          {
+            "kind": "CephBucketTopic",
+            "namespace": "app",
+            "name": "t1",
+            "resource_version": "20",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"kind\":\"CephBucketTopic\",\"metadata\":{\"name\":\"t1\",\"namespace\":\"app\",\"resourceVersion\":\"20\",\"uid\":\"uid-t1\"},\"spec\":{\"endpoint\":{\"amqp\":{\"ackLevel\":\"broker\",\"uri\":\"amqp://broker.app.svc:5672/vhost\"},\"http\":{\"sendCloudEvents\":false,\"uri\":\"http://webhook.app.svc:8080/events\"},\"kafka\":{\"uri\":\"kafka://kafka.app.svc:9092\",\"userSecretRef\":{\"key\":\"user\",\"name\":\"kafka-user\"}}},\"objectStoreName\":\"my-store\",\"objectStoreNamespace\":\"rook-ceph\"}}"
+          },
+          {
+            "kind": "CephCluster",
+            "namespace": "rook-ceph",
+            "name": "prod",
+            "resource_version": "11",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":true},\"kind\":\"CephCluster\",\"metadata\":{\"annotations\":{\"meta.helm.sh/release-name\":\"rook-ceph-cluster\"},\"generation\":3,\"name\":\"prod\",\"namespace\":\"rook-ceph\",\"resourceVersion\":\"11\",\"uid\":\"cluster-1\"},\"spec\":{\"cephVersion\":{\"image\":\"quay.io/ceph/ceph:v19.2.3\"}},\"status\":{\"phase\":\"Ready\"}}"
+          },
+          {
+            "kind": "CephFilesystem",
+            "namespace": "rook-ceph",
+            "name": "myfs",
+            "resource_version": "13",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"kind\":\"CephFilesystem\",\"metadata\":{\"name\":\"myfs\",\"namespace\":\"rook-ceph\",\"resourceVersion\":\"13\",\"uid\":\"uid-myfs\"}}"
+          },
+          {
+            "kind": "CephObjectStore",
+            "namespace": "rook-ceph",
+            "name": "my-store",
+            "resource_version": "13",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"kind\":\"CephObjectStore\",\"metadata\":{\"name\":\"my-store\",\"namespace\":\"rook-ceph\",\"resourceVersion\":\"13\",\"uid\":\"uid-my-store\"},\"spec\":{\"gateway\":{\"instances\":1,\"port\":80}},\"status\":{\"phase\":\"Ready\"}}"
+          },
+          {
+            "kind": "CephObjectStoreUser",
+            "namespace": "app",
+            "name": "u1",
+            "resource_version": "20",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"kind\":\"CephObjectStoreUser\",\"metadata\":{\"name\":\"u1\",\"namespace\":\"app\",\"resourceVersion\":\"20\",\"uid\":\"uid-u1\"},\"spec\":{\"clusterNamespace\":\"rook-ceph\",\"store\":\"my-store\"},\"status\":{\"info\":{\"secretName\":\"rook-ceph-object-user-my-store-u1\"},\"phase\":\"Ready\"}}"
+          },
+          {
+            "kind": "ConfigMap",
+            "namespace": "rook-ceph",
+            "name": "rook-ceph-operator-config",
+            "resource_version": "23",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"data\":{\"ROOK_CSI_ENABLE_RBD\":\"true\"},\"kind\":\"ConfigMap\",\"metadata\":{\"name\":\"rook-ceph-operator-config\",\"namespace\":\"rook-ceph\",\"resourceVersion\":\"23\",\"uid\":\"uid-rook-ceph-operator-config\"}}"
+          },
+          {
+            "kind": "DaemonSet",
+            "namespace": "rook-ceph",
+            "name": "csi-rbdplugin",
+            "resource_version": "21",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"kind\":\"DaemonSet\",\"metadata\":{\"generation\":1,\"name\":\"csi-rbdplugin\",\"namespace\":\"rook-ceph\",\"resourceVersion\":\"21\",\"uid\":\"uid-csi-rbdplugin\"},\"status\":{\"desiredNumberScheduled\":3,\"numberReady\":2,\"observedGeneration\":1}}"
+          },
+          {
+            "kind": "Deployment",
+            "namespace": "rook-ceph",
+            "name": "rook-ceph-mgr-a",
+            "resource_version": "21",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"kind\":\"Deployment\",\"metadata\":{\"generation\":1,\"name\":\"rook-ceph-mgr-a\",\"namespace\":\"rook-ceph\",\"resourceVersion\":\"21\",\"uid\":\"uid-rook-ceph-mgr-a\"},\"spec\":{\"replicas\":1},\"status\":{\"observedGeneration\":1,\"readyReplicas\":1}}"
+          },
+          {
+            "kind": "Deployment",
+            "namespace": "rook-ceph",
+            "name": "rook-ceph-operator",
+            "resource_version": "21",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"kind\":\"Deployment\",\"metadata\":{\"generation\":1,\"labels\":{\"operator\":\"rook\"},\"name\":\"rook-ceph-operator\",\"namespace\":\"rook-ceph\",\"resourceVersion\":\"21\",\"uid\":\"uid-rook-ceph-operator\"},\"spec\":{\"replicas\":1},\"status\":{\"observedGeneration\":1,\"readyReplicas\":1}}"
+          },
+          {
+            "kind": "ObjectBucket",
+            "name": "obc-app-backups",
+            "resource_version": "19",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"apiVersion\":\"objectbucket.io/v1alpha1\",\"kind\":\"ObjectBucket\",\"metadata\":{\"name\":\"obc-app-backups\",\"resourceVersion\":\"19\",\"uid\":\"uid-obc-app-backups\"},\"spec\":{\"endpoint\":{\"bucketHost\":\"minio.apps.svc\",\"bucketName\":\"backups\"},\"storageClassName\":\"minio-bucket\"}}"
+          },
+          {
+            "kind": "ObjectBucket",
+            "name": "obc-app-photos",
+            "resource_version": "19",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"apiVersion\":\"objectbucket.io/v1alpha1\",\"kind\":\"ObjectBucket\",\"metadata\":{\"name\":\"obc-app-photos\",\"resourceVersion\":\"19\",\"uid\":\"uid-obc-app-photos\"},\"spec\":{\"endpoint\":{\"bucketHost\":\"rook-ceph-rgw-my-store.rook-ceph.svc\",\"bucketName\":\"photos\"},\"storageClassName\":\"ceph-bucket\"}}"
+          },
+          {
+            "kind": "ObjectBucketClaim",
+            "namespace": "app",
+            "name": "backups",
+            "resource_version": "19",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"kind\":\"ObjectBucketClaim\",\"metadata\":{\"name\":\"backups\",\"namespace\":\"app\",\"resourceVersion\":\"19\",\"uid\":\"uid-backups\"},\"spec\":{\"storageClassName\":\"minio-bucket\"}}"
+          },
+          {
+            "kind": "ObjectBucketClaim",
+            "namespace": "app",
+            "name": "photos",
+            "resource_version": "19",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"kind\":\"ObjectBucketClaim\",\"metadata\":{\"name\":\"photos\",\"namespace\":\"app\",\"resourceVersion\":\"19\",\"uid\":\"uid-photos\"},\"spec\":{\"storageClassName\":\"ceph-bucket\"}}"
+          },
+          {
+            "kind": "PersistentVolumeClaim",
+            "namespace": "app",
+            "name": "data",
+            "resource_version": "19",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"kind\":\"PersistentVolumeClaim\",\"metadata\":{\"name\":\"data\",\"namespace\":\"app\",\"resourceVersion\":\"19\",\"uid\":\"uid-data\"},\"spec\":{\"storageClassName\":\"ceph-rbd\"}}"
+          },
+          {
+            "kind": "Pod",
+            "namespace": "rook-ceph",
+            "name": "rook-ceph-mon-a",
+            "resource_version": "22",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"kind\":\"Pod\",\"metadata\":{\"name\":\"rook-ceph-mon-a\",\"namespace\":\"rook-ceph\",\"resourceVersion\":\"22\",\"uid\":\"uid-rook-ceph-mon-a\"},\"status\":{\"phase\":\"Running\"}}"
+          },
+          {
+            "kind": "RookOperator",
+            "namespace": "rook-ceph",
+            "name": "rook-ceph-operator",
+            "resource_version": "21",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"kind\":\"Deployment\",\"metadata\":{\"generation\":1,\"labels\":{\"operator\":\"rook\"},\"name\":\"rook-ceph-operator\",\"namespace\":\"rook-ceph\",\"resourceVersion\":\"21\",\"uid\":\"uid-rook-ceph-operator\"},\"spec\":{\"replicas\":1},\"status\":{\"observedGeneration\":1,\"readyReplicas\":1}}"
+          },
+          {
+            "kind": "StorageClass",
+            "name": "ceph-bucket",
+            "resource_version": "14",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"kind\":\"StorageClass\",\"metadata\":{\"name\":\"ceph-bucket\",\"resourceVersion\":\"14\",\"uid\":\"uid-ceph-bucket\"},\"provisioner\":\"rook-ceph.ceph.rook.io/bucket\"}"
+          },
+          {
+            "kind": "StorageClass",
+            "name": "ceph-rbd",
+            "resource_version": "14",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"kind\":\"StorageClass\",\"metadata\":{\"name\":\"ceph-rbd\",\"resourceVersion\":\"14\",\"uid\":\"uid-ceph-rbd\"},\"parameters\":{\"clusterID\":\"rook-ceph\"},\"provisioner\":\"rook-ceph.rbd.csi.ceph.com\"}"
+          },
+          {
+            "kind": "StorageClass",
+            "name": "local-path",
+            "resource_version": "14",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"kind\":\"StorageClass\",\"metadata\":{\"name\":\"local-path\",\"resourceVersion\":\"14\",\"uid\":\"uid-local-path\"},\"provisioner\":\"rancher.io/local-path\"}"
+          },
+          {
+            "kind": "VolumeSnapshotClass",
+            "name": "ceph-snap",
+            "resource_version": "15",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"driver\":\"rook-ceph.rbd.csi.ceph.com\",\"kind\":\"VolumeSnapshotClass\",\"metadata\":{\"name\":\"ceph-snap\",\"resourceVersion\":\"15\",\"uid\":\"uid-ceph-snap\"}}"
+          },
+          {
+            "kind": "VolumeSnapshotClass",
+            "name": "ebs-snap",
+            "resource_version": "15",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"driver\":\"ebs.csi.aws.com\",\"kind\":\"VolumeSnapshotClass\",\"metadata\":{\"name\":\"ebs-snap\",\"resourceVersion\":\"15\",\"uid\":\"uid-ebs-snap\"}}"
+          },
+          {
+            "kind": "VolumeSnapshotContent",
+            "name": "snapcontent-1",
+            "resource_version": "17",
+            "change_type": "UPDATED",
+            "raw_json": "{\"_cefiro\":{\"helm_managed\":false},\"kind\":\"VolumeSnapshotContent\",\"metadata\":{\"name\":\"snapcontent-1\",\"resourceVersion\":\"17\",\"uid\":\"uid-snapcontent-1\"},\"status\":{\"snapshotHandle\":\"0001-rook-ceph-csi-snap-1\"}}"
+          }
+        ]
+      }
+    ],
+    "rook_namespaces": [
+      "rook-ceph"
+    ],
+    "storage_allowlist": {
+      "app": [
+        "CephBucketNotification/n1",
+        "CephBucketTopic/t1",
+        "CephObjectStoreUser/u1",
+        "ObjectBucketClaim/photos",
+        "PersistentVolumeClaim/data"
+      ]
+    },
+    "storage_classes": {
+      "BucketStorageClass/ceph-bucket": true,
+      "BucketStorageClass/ceph-rbd": false,
+      "BucketStorageClass/local-path": false,
+      "StorageClass/ceph-bucket": false,
+      "StorageClass/ceph-rbd": true,
+      "StorageClass/local-path": false,
+      "VolumeSnapshotClass/ceph-snap": true,
+      "VolumeSnapshotClass/ebs-snap": false
+    },
+    "listings": {
+      "/ConfigMap ns= label= field=metadata.name=rook-ceph-operator-config": "42",
+      "/Node ns= label= field=": "42",
+      "/PersistentVolumeClaim ns= label= field=": "42",
+      "/Pod ns=rook-ceph label= field=": "42",
+      "apps/DaemonSet ns=rook-ceph label= field=": "42",
+      "apps/Deployment ns= label= field=": "42",
+      "apps/Deployment ns=ceph-csi label= field=": "42",
+      "apps/Deployment ns=rook-ceph label= field=": "42",
+      "ceph.rook.io/CephBlockPool ns= label= field=": "42",
+      "ceph.rook.io/CephBlockPoolRadosNamespace ns= label= field=": "42",
+      "ceph.rook.io/CephBucketNotification ns= label= field=": "42",
+      "ceph.rook.io/CephBucketTopic ns= label= field=": "42",
+      "ceph.rook.io/CephCOSIDriver ns= label= field=": "42",
+      "ceph.rook.io/CephClient ns= label= field=": "42",
+      "ceph.rook.io/CephCluster ns= label= field=": "42",
+      "ceph.rook.io/CephFilesystem ns= label= field=": "42",
+      "ceph.rook.io/CephFilesystemMirror ns= label= field=": "42",
+      "ceph.rook.io/CephFilesystemSubVolumeGroup ns= label= field=": "42",
+      "ceph.rook.io/CephObjectRealm ns= label= field=": "42",
+      "ceph.rook.io/CephObjectStore ns= label= field=": "42",
+      "ceph.rook.io/CephObjectStoreAccount ns= label= field=": "42",
+      "ceph.rook.io/CephObjectStoreUser ns= label= field=": "42",
+      "ceph.rook.io/CephObjectZone ns= label= field=": "42",
+      "ceph.rook.io/CephObjectZoneGroup ns= label= field=": "42",
+      "ceph.rook.io/CephRBDMirror ns= label= field=": "42",
+      "csi.ceph.io/ClientProfileMapping ns= label= field=": "42",
+      "csiaddons.openshift.io/CSIAddonsNode ns= label= field=": "42",
+      "csiaddons.openshift.io/NetworkFence ns= label= field=": "42",
+      "objectbucket.io/ObjectBucket ns= label= field=": "42",
+      "objectbucket.io/ObjectBucketClaim ns= label= field=": "42",
+      "objectstorage.k8s.io/Bucket ns= label= field=": "42",
+      "objectstorage.k8s.io/BucketAccess ns= label= field=": "42",
+      "objectstorage.k8s.io/BucketAccessClass ns= label= field=": "42",
+      "objectstorage.k8s.io/BucketClaim ns= label= field=": "42",
+      "objectstorage.k8s.io/BucketClass ns= label= field=": "42",
+      "replication.storage.openshift.io/VolumeReplication ns= label= field=": "42",
+      "replication.storage.openshift.io/VolumeReplicationClass ns= label= field=": "42",
+      "snapshot.storage.k8s.io/VolumeSnapshotClass ns= label= field=": "42",
+      "snapshot.storage.k8s.io/VolumeSnapshotContent ns= label= field=": "42",
+      "storage.k8s.io/StorageClass ns= label= field=": "42"
+    },
+    "source_failures": {
+      "VolumeSnapshot": 1,
+      "csi client profiles": 1,
+      "csi drivers": 1
+    }
+  }
+}

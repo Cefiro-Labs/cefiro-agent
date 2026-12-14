@@ -1,0 +1,29 @@
+{{- /*
+The Ceph namespaces of a fresh cluster (cephNamespaces.create; spec:
+docs/specs/agent-connection.md criterion 95). cefiro.io/ceph-namespace=true is
+the label Cefiro's operator wizards accept on an existing namespace
+(docs/specs/kubernetes-writes.md criterion 65): Helm stamps
+app.kubernetes.io/managed-by=Helm on every object it installs, over the
+chart's own value, so that label cannot carry the claim here. The Pod Security
+labels are the ones the operator bundles give the namespace they create
+(kubernetes-writes criterion 89). resource-policy keep: an uninstall, or a
+later upgrade with create=false, leaves the namespace and the Ceph cluster in
+it alone.
+*/ -}}
+{{- if .Values.cephNamespaces.create }}
+{{- range (include "cefiro-agent.createdCephNamespaces" . | fromJsonArray) }}
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: {{ . }}
+  labels:
+    app.kubernetes.io/managed-by: cefiro
+    cefiro.io/ceph-namespace: "true"
+    pod-security.kubernetes.io/enforce: privileged
+    pod-security.kubernetes.io/audit: privileged
+    pod-security.kubernetes.io/warn: privileged
+  annotations:
+    helm.sh/resource-policy: keep
+{{- end }}
+{{- end }}

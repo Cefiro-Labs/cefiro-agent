@@ -1,0 +1,82 @@
+cefiro-agent {{ .Chart.AppVersion }} installed in namespace {{ .Release.Namespace }}.
+
+Watch it register:
+  kubectl -n {{ .Release.Namespace }} rollout status deploy/{{ include "cefiro-agent.fullname" . }}
+  kubectl -n {{ .Release.Namespace }} logs -l app.kubernetes.io/name={{ include "cefiro-agent.name" . }} -f
+
+The agent is connected once BOTH gRPC streams (CommandStream and
+ReportChanges) are up; the Agents page in the UI shows the state.
+
+Streaming to: {{ .Values.api.httpScheme }}://{{ .Values.api.host }}:{{ .Values.api.httpPort }} (gRPC :{{ .Values.api.grpcPort }})
+{{- if or (eq .Values.api.httpScheme "http") (not .Values.api.grpcTlsEnabled) }}
+
+  WARNING: plaintext API transport (api.allowInsecureTransport=true). The
+  client secret, the OAuth2 bearer and every ChangeSet (ConfigMap data and
+  workload environment values read from this cluster) travel in the clear.
+  Development only.
+{{- end }}
+{{- if .Values.api.tlsInsecureSkipVerify }}
+
+  WARNING: api.tlsInsecureSkipVerify=true disables certificate verification,
+  so TLS no longer protects against a man in the middle. Lab use only.
+{{- end }}
+{{- if eq (upper (toString .Values.config.logLevel)) "DEBUG" }}
+
+  WARNING: logLevel=DEBUG dumps continuously and the agent reads Secrets.
+  Revert once you are done diagnosing.
+{{- end }}
+{{- if .Values.rbac.nodeProxy.enabled }}
+
+  NOTE: rbac.nodeProxy.enabled=true grants `get nodes/proxy` for the kubelet
+  fallback; it also authorizes kubelet exec/attach on every node. If the agent
+  logs no "falling back to the API-server proxy" warnings, set it to false.
+{{- end }}
+{{- if .Values.kubelet.insecureSkipVerify }}
+
+  WARNING: kubelet.insecureSkipVerify=true sends the kubelet-reader token to
+  kubelet endpoints without verifying them. Provide the kubelet CA bundle with
+  kubelet.caSecretName or kubelet.caConfigMapName instead.
+{{- end }}
+{{- if and (dig "enabled" true (default dict .Values.mountMaintenance)) (not (include "cefiro-agent.probePolicyEnabled" .)) }}
+
+  WARNING: mount maintenance is on without its probe admission policy
+  (mountMaintenance.admissionPolicy, Kubernetes 1.30+): the agent's account
+  can create ANY Pod, including privileged ones, in {{ .Release.Namespace }}.
+{{- end }}
+{{- if not .Values.networkPolicy.enabled }}
+
+  WARNING: networkPolicy.enabled=false: any pod in the cluster can reach the
+  agent's diagnostic port ({{ .Values.config.diagnosticPort }}: /info and stats) and metrics port
+  ({{ .Values.config.metricsPort }}). Once kubelet probes are known to pass on your CNI, set
+  networkPolicy.enabled=true and networkPolicy.metricsFrom to your scraper's
+  namespace (example in values.yaml).
+{{- end }}
+{{- if not (include "cefiro-agent.workloadWritePolicyEnabled" .) }}
+
+  WARNING: the workload write admission policy is off (rbac.workloadWritePolicy,
+  Kubernetes 1.30+): the agent's account can rewrite any Pod, Node or workload
+  template in the cluster, which reaches every node. The Role then also leaves
+  out the patch of the monitors' Secret rook-ceph-mon and ConfigMap
+  rook-ceph-mon-endpoints, so a cluster retirement leaves both in place.
+{{- end }}
+{{- if .Values.rbac.create }}
+
+RBAC: the agent reads every ConfigMap and Pod in the cluster and
+{{- if .Values.rbac.readAllSecrets }} EVERY Secret (rbac.readAllSecrets=true),
+{{- else }} the Secrets named in its role (rook-ceph-mon, the Rook CSI Secrets
+and rbac.extraSecretNames),
+{{- end }} and can delete/patch pods, PVCs, Deployments and storage objects
+cluster-wide.
+{{- if .Values.rbac.operatorInstall.enabled }}
+Operator installation RBAC is enabled (CRD/namespace/Deployment creation and
+RBAC writes with escalate+bind): the agent can grant itself any permission,
+so it is cluster-admin equivalent. Set rbac.operatorInstall.enabled=false if
+the operators are installed by other means.
+{{- end }}
+{{- if eq (include "cefiro-agent.rgwAdminOpsEnabled" .) "true" }}
+RGW admin operations are enabled (objectStorage.adminOps.enabled): the agent may
+`get` any Secret in this namespace (RBAC cannot match a name by prefix); its code
+reads only the Secret of a store's admin operations user. Set it to false to
+withhold the Role and the capability.
+{{- end }}
+{{- end }}

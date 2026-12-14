@@ -1,0 +1,630 @@
+syntax = "proto3";
+
+package v1;
+
+import "google/protobuf/struct.proto";
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1";
+
+service AgentCommand {
+  rpc CommandStream(stream CommandResult) returns (stream Command);
+  rpc ReportChanges(stream ChangeSet) returns (stream ChangeResponse);
+  // Continuous pod-log shipping (agent logtail). Unary on purpose: the
+  // response IS the ack — the agent advances its per-container watermark only
+  // after a successful reply, giving at-least-once delivery without a third
+  // long-lived stream. Errors travel as gRPC status codes (ResourceExhausted
+  // = per-agent ingest cap hit; the agent backs off and re-reads from the
+  // kubelet, so nothing is lost). PermissionDenied with the exact message
+  // agentwire.CapacityPolicyRejected answers an agent that sent
+  // agentwire.CapacityProtocolHeader when the subscription excludes the
+  // batch: nothing is stored, and the agent advances past it and pauses.
+  rpc ShipLogs(LogBatch) returns (ShipLogsAck);
+  // A correlated receipt for a completed command. Independent of the stream
+  // session; retries deliver the result only, never execute the command again.
+  rpc SubmitCommandResult(CommandResult) returns (CommandResultReceipt);
+}
+
+message CommandResultReceipt {
+  string delivery_id = 1;
+}
+
+message Command {
+  string id = 1;
+  // Optional W3C traceparent only; no baggage, headers or credentials.
+  // Older agents safely ignore this observability field.
+  string traceparent = 19;
+  // Set by the authenticated stream owner immediately before transport.
+  // New agents refuse Kubernetes writes without a synchronized policy.
+  string management_mode = 23;
+  int64 policy_revision = 24;
+  // Complete advanced policy, stamped by the stream owner. Legacy agents reject
+  // management_mode=advanced instead of silently executing mixed policies.
+  map<string, string> resource_management_modes = 25;
+  // Server-resolved operation scope for ancillary objects (never client input).
+  string management_resource_type = 26;
+  // Optional result receipt protocol. Empty for legacy/fire-and-forget work.
+  // Opaque routing identity, never an agent-supplied network destination.
+  string result_delivery_id = 28;
+  int64 result_deadline_unix_milli = 29;
+  // Remaining delivery budget. The receiver derives a local deadline so clock
+  // skew between a customer cluster and the API cannot expire fresh results.
+  int64 result_retry_budget_millis = 30;
+  // Field 4 (run_helm_command_request) was removed: Helm support has been
+  // dropped in favour of direct, helm-free manifest application via ApplyYaml.
+  reserved 4;
+  reserved "run_helm_command_request";
+  oneof payload {
+    // Generic editor commands carry an agent-side safety policy. Separate
+    // payloads make legacy agents reject rather than silently ignore the policy.
+    ApplyYamlRequest generic_apply_yaml_request = 16;
+    UpdateResourceRequest generic_update_resource_request = 17;
+    DeleteResourceRequest generic_delete_resource_request = 18;
+    ListResourcesRequest list_resources_request = 2;
+    // Dedicated bounded namespace projection; legacy agents reject this payload.
+    NamespaceOptionsRequest namespace_options_request = 21;
+    VolumeReclaimPolicyRequest volume_reclaim_policy_request = 22;
+    ApplyYamlRequest apply_yaml_request = 3;
+    // Separate command: legacy agents reject unknown payloads, so create-only
+    // can never silently degrade to an upsert during a rolling upgrade.
+    ApplyYamlRequest create_yaml_request = 13;
+    CapabilitiesRequest capabilities_request = 14;
+    // Separate payload prevents old agents silently ignoring page bounds.
+    ListResourcesRequest list_resource_page_request = 15;
+    SetScrapeConfigRequest set_scrape_config_request = 5;
+    DeleteResourceRequest delete_resource_request = 6;
+    // Legacy agents reject this unknown payload instead of ignoring UID guards.
+    GuardedDeleteResourceRequest delete_resource_if_uid_request = 20;
+    // NEW: Update resource via patch (json/merge/strategic)
+    UpdateResourceRequest update_resource_request = 8;
+    RestartResourceRequest restart_resource_request = 9;
+    // NEW: On-demand pod log retrieval (daemon log viewer)
+    GetLogsRequest get_logs_request = 7;
+    // NEW: Ping request for channel validation
+    PingRequest ping_request = 10;
+    // NEW: Shutdown notification to inform agents about API shutdown
+    ShutdownNotification shutdown_notification = 11;
+    // NEW: Native Ceph administrative command (RADOS mon/mgr command).
+    // Operation + args are validated against a strict agent-side allow-list.
+    CephAdminCommandRequest ceph_admin_command_request = 12;
+    // Separate payload: old agents reject maintenance instead of ignoring guards.
+    CephxMountMaintenanceRequest cephx_mount_maintenance_request = 27;
+    // Separate payload: old agents reject node maintenance instead of
+    // ignoring its guards (docs/specs/node-maintenance.md).
+    NodeMaintenanceRequest node_maintenance_request = 31;
+    // Separate payload: old agents reject mirroring peering instead of
+    // ignoring its guards (docs/specs/mirroring.md).
+    MirrorPeeringRequest mirror_peering_request = 32;
+    // Separate payload: old agents reject failover instead of ignoring its
+    // guards (docs/specs/mirroring-failover.md).
+    MirrorFailoverRequest mirror_failover_request = 33;
+    // Separate payload: old agents reject telemetry export instead of
+    // ignoring it (docs/specs/telemetry-export.md).
+    TelemetryExportRequest telemetry_export_request = 34;
+  }
+}
+
+message CapabilitiesRequest {}
+message CephxMountMaintenanceRequest {
+  string action = 1; // status | start | resume | step | cancel
+  string namespace = 2;
+  string cluster_name = 3;
+  string cluster_uid = 4;
+  int64 generation = 5;
+  string operation_id = 6;
+  string review_token = 7;
+  string expected_resource_version = 8;
+  bool maintenance_approved = 9;
+}
+message CephxMountMaintenanceResponse {
+  string json_output = 1;
+  string error = 2;
+  bool not_started = 3; // proven preflight rejection, no journal write attempted
+}
+// Node maintenance of one storage node (docs/specs/node-maintenance.md). The
+// API names the routed cluster; the agent reads everything else live.
+message NodeMaintenanceRequest {
+  string action = 1; // status | start | step | finish | resume | cancel
+  string namespace = 2; // the CephCluster's namespace
+  string cluster_name = 3;
+  string cluster_uid = 4;
+  string node = 5; // the node a status plans or a start maintains
+  string operation_id = 6;
+  string review_token = 7;
+  string expected_resource_version = 8;
+  bool maintenance_approved = 9;
+}
+message NodeMaintenanceResponse {
+  string json_output = 1; // a nodemaint.Status
+  string error = 2;
+  bool not_started = 3; // proven refusal before any write
+}
+// Mirroring peering of one RBD pool between two clusters of an organization
+// (docs/specs/mirroring.md). The bootstrap token travels only sealed, in
+// sealed_token, and the API records neither it nor the public key.
+message MirrorPeeringRequest {
+  string action = 1; // prepare | export | import | remove
+  string namespace = 2; // the CephCluster's namespace
+  string cluster_name = 3;
+  string cluster_uid = 4;
+  string expected_fsid = 5; // this cluster's FSID as the API stores it
+  string pool = 6;
+  string pairing_id = 7;
+  bytes recipient_public_key = 8; // export: the destination's public half
+  bytes sealed_token = 9; // import: the token sealed to the pairing's key
+  string source_fsid = 10; // export, import and remove
+  string destination_fsid = 11; // export and import
+  string pool_uid = 12; // import and remove: the destination pool's UID
+  string secret_uid = 13; // remove: the UID the pool's annotation recorded
+  // remove: also remove the source's tx-only peer, the registration of the
+  // reverse direction (the source reading from this pool). The API sets it only
+  // when the stored source pool no longer pulls from this cluster; absent, the
+  // agent leaves every tx-only peer alone.
+  bool remove_reverse_peer = 14;
+}
+message MirrorPeeringResponse {
+  string json_output = 1; // a mirroring.PeeringResult, never a token or a key
+  string error = 2;
+  bool not_started = 3; // proven refusal before any write
+  bytes public_key = 4; // prepare: the pairing's public half
+  bytes sealed_token = 5; // export: the token sealed to the recipient
+}
+// Failover and failback of one Kubernetes namespace's claims between two
+// paired clusters (docs/specs/mirroring-failover.md). The action's input is a
+// failover.Input in json_input; the agent reads everything else live and
+// writes only the objects criterion 36 of that spec names.
+message MirrorFailoverRequest {
+  string action = 1; // consumers | image_state | protect | unprotect | set_state | recover_claims | fence | unfence
+  string namespace = 2; // the group's Kubernetes namespace: its claims and replications
+  string ceph_namespace = 3; // the CephCluster's namespace
+  string cluster_name = 4;
+  string cluster_uid = 5;
+  string expected_fsid = 6; // this cluster's FSID as the API stores it
+  string peer_fsid = 7; // the other cluster of the group
+  string group = 8; // the value of the mirroring.cefiro.io/group label
+  string run_id = 9;
+  string json_input = 10; // a failover.Input
+}
+message MirrorFailoverResponse {
+  string json_output = 1; // a failover.Result
+  string error = 2;
+  bool not_started = 3; // proven refusal before any write
+}
+// Telemetry export (docs/specs/telemetry-export.md): the API sends the
+// agent's whole document of destinations, credentials included, and reads
+// each destination's state. The agent keeps the document in memory only.
+message TelemetryExportRequest {
+  string action = 1; // apply | status
+  string json_document = 2; // apply: a telemetryexport.Document
+  // apply: the agent's name in Cefiro, which the agent stamps as the
+  // cefiro_agent label on everything it exports. Outside the document, so
+  // the document's strict decoding is untouched; empty keeps the name the
+  // agent has (docs/specs/telemetry-export.md, D16).
+  string agent_name = 3;
+}
+message TelemetryExportResponse {
+  string json_output = 1; // a telemetryexport.Status, never a credential
+  string error = 2;
+}
+message CapabilitiesResponse {
+  repeated string capabilities = 1;
+  string management_mode = 2;
+  int64 policy_revision = 3;
+  // The agent's own namespace, named only by an agent that advertises
+  // rgw-admin-ops-v1 (docs/specs/rgw-admin-operations.md, criterion 5).
+  string agent_namespace = 4;
+}
+
+message ListResourcesRequest {
+  string group = 1;
+  string api_version = 2;
+  string kind = 3;
+  string namespace = 4;
+  string label_selector = 5;
+  int32 page_size = 6;
+  string continue_token = 7;
+  // An existence probe: only the object of this name (a metadata.name field
+  // selector), answered with its identity alone (apiVersion, kind,
+  // metadata.name and metadata.namespace). A Pod, ConfigMap or Event probe may
+  // name a namespace outside the agent's read scope, never a reserved one or
+  // every namespace. Older agents ignore it and list the whole namespace.
+  string exact_name = 8;
+}
+
+// UI option reads return only namespace identity, never full namespace objects.
+message NamespaceOptionsRequest {
+  int32 page_size = 1;
+  string continue_token = 2;
+  string exact_name = 3;
+}
+
+// Identity-bound informational read; this command never deletes a volume.
+message VolumeReclaimPolicyRequest {
+  string namespace = 1;
+  string claim_name = 2;
+  string expected_claim_uid = 3;
+}
+message VolumeReclaimPolicyResponse {
+  string state = 1; // bound | unbound
+  string policy = 2; // Delete | Retain | Recycle when bound
+  string claim_uid = 3;
+  string claim_resource_version = 4;
+  string volume_name = 5;
+  string volume_uid = 6;
+  string volume_resource_version = 7;
+  string error_code = 8;
+}
+
+// Who wrote a generic Kubernetes write, and so which scope bounds it
+// (docs/specs/kubernetes-writes.md, "Generic writes v2").
+enum WriteOrigin {
+  // The generic resource editor routes: the generic policy and the agent
+  // write scope. The default, so older APIs keep their meaning.
+  WRITE_ORIGIN_EDITOR = 0;
+  // A dedicated Cefiro feature (installs, wizards, dedicated routes): the
+  // feature inventory of the agent write scope, as the legacy payloads it
+  // replaces. Sent only to an agent advertising generic-writes-v2.
+  WRITE_ORIGIN_FEATURE = 1;
+}
+
+message ApplyYamlRequest {
+  string yaml = 1;
+  // generic-writes-v2: Kubernetes Create with no upsert fallback, as
+  // create_yaml_request. Only with origin FEATURE.
+  bool create_only = 2;
+  // generic-writes-v2; read only on the generic payload.
+  WriteOrigin origin = 3;
+}
+
+message SetScrapeConfigRequest {
+  string yaml_config = 1;
+}
+
+// NEW: Patch request sent to agent
+message UpdateResourceRequest {
+  string group = 1;
+  string api_version = 2;
+  string kind = 3;
+  string namespace = 4;
+  string name = 5;
+  string patch_data = 6;     // JSON Patch, Strategic Merge Patch, or Merge Patch data
+  string patch_type = 7;     // "json", "merge", "strategic"
+  bool dry_run = 8;          // when true: server-side dry-run only (k8s dryRun=All); nothing is persisted, the would-be object is returned for preview/diff
+  // generic-writes-v2; read only on the generic payload.
+  WriteOrigin origin = 9;
+}
+
+message DeleteResourceRequest {
+    string group = 1;
+    string api_version = 2;
+    string kind = 3;
+    string namespace = 4;
+    string name = 5;
+    // Force removal of an object stuck in Terminating: delete with
+    // gracePeriodSeconds=0 and clear any finalizers still holding it.
+    // Skips finalizer protections (pvc-protection, Rook dependency checks) —
+    // only sent after an explicit user opt-in in the delete dialog.
+    bool force = 6;
+    // generic-writes-v2, read only on the generic payload with origin
+    // FEATURE: a UID makes it the guarded delete of
+    // delete_resource_if_uid_request (the only delete that may force).
+    string expected_uid = 7;
+    string expected_resource_version = 8;
+    WriteOrigin origin = 9;
+}
+
+message GuardedDeleteResourceRequest {
+  DeleteResourceRequest resource = 1;
+  string expected_uid = 2;
+  string expected_resource_version = 3;
+}
+
+message RestartResourceRequest {
+  string group = 1;
+  string api_version = 2;
+  string kind = 3;
+  string namespace = 4;
+  string name = 5;
+}
+
+// NEW: Native Ceph administrative command, executed by the agent against the
+// RADOS cluster via librados mon/mgr commands. The `operation` is a logical
+// identifier (e.g. "osd_reweight", "pg_repair", "osd_set_flag") that the agent
+// resolves against a strict allow-list; `args` carries operation-specific
+// parameters whose keys/values are validated per-operation. Free-form Ceph
+// commands are NOT accepted.
+message CephAdminCommandRequest {
+  string namespace = 1;            // Ceph cluster namespace; selects the RADOS connection
+  string operation = 2;            // allow-listed logical operation identifier
+  map<string, string> args = 3;    // operation-specific, per-operation validated parameters
+  // FSID of the Ceph cluster the user reviewed. Required for irreversible
+  // operations (cephadmin.IsIrreversible): the agent compares it with the live
+  // cluster FSID and rejects with mutation_not_started on absence or mismatch.
+  // Agents advertise support with the "ceph-irreversible-guard-v1" capability.
+  string expected_fsid = 4;
+}
+
+// NEW: Result of a native Ceph administrative command.
+message CephAdminCommandResponse {
+  string json_output = 1;          // raw JSON returned by mon/mgr command, when any
+  string status = 2;               // human-readable status line returned by Ceph
+  string error = 3;                // non-empty when the operation failed
+}
+
+message CommandResult {
+  string command_id = 1;
+  string result_delivery_id = 22;
+  // The agent's own local deadline for the result, in the agent's clock; the
+  // API never reads it. Command.result_deadline_unix_milli is in the API's.
+  int64 result_deadline_unix_milli = 23;
+  // A failed single-resource mutation was rejected before any remote effect.
+  // Never set for timeouts, interrupted execution, or partial multi-step work.
+  bool mutation_not_started = 21;
+  // Field 5 (log_message, with its Log message) had no producer or reader.
+  reserved 5;
+  reserved "log_message";
+  // Field 6 (run_helm_command_response) was removed alongside Helm support.
+  reserved 6;
+  reserved "run_helm_command_response";
+  oneof payload {
+    ListResourcesResponse list_resources_response = 2;
+    ApplyYamlResponse apply_yaml_response = 3;
+    Heartbeat heartbeat = 4;
+    SetScrapeConfigResponse set_scrape_config_response = 7;
+    ErrorResponse error_response = 8;
+    ScrapedMetrics scraped_metrics = 9;
+    DeleteResourceResponse delete_resource_response = 10;
+    AgentStatus agent_status = 12;
+    // NEW: Response from update resource
+    UpdateResourceResponse update_resource_response = 13;
+    RestartResourceResponse restart_resource_response = 14;
+    // NEW: Pong response for channel validation
+    PongResponse pong_response = 15;
+    // NEW: Acknowledgment for shutdown notification
+    ShutdownAcknowledgment shutdown_acknowledgment = 16;
+    // NEW: On-demand pod log retrieval response
+    GetLogsResponse get_logs_response = 11;
+    // NEW: Result of a native Ceph administrative command.
+    CephAdminCommandResponse ceph_admin_command_response = 17;
+    CapabilitiesResponse capabilities_response = 18;
+    VolumeReclaimPolicyResponse volume_reclaim_policy_response = 19;
+    CephxMountMaintenanceResponse cephx_mount_maintenance_response = 20;
+    NodeMaintenanceResponse node_maintenance_response = 24;
+    MirrorPeeringResponse mirror_peering_response = 25;
+    MirrorFailoverResponse mirror_failover_response = 26;
+    TelemetryExportResponse telemetry_export_response = 27;
+  }
+}
+
+message ListResourcesResponse {
+  string json_output = 1;
+  string error = 2;
+  string continue_token = 3;
+  string resource_version = 4;
+  // Structured failures are authoritative; error remains populated for older APIs.
+  ResourceQueryError error_detail = 5;
+}
+
+message ResourceQueryError {
+  enum Code {
+    QUERY_FAILED = 0;
+    RESOURCE_KIND_UNAVAILABLE = 1;
+    // The Kubernetes API refused the list to the agent's account (its RBAC).
+    RESOURCE_ACCESS_FORBIDDEN = 2;
+  }
+  Code code = 1;
+  string group = 2;
+  string version = 3;
+  string kind = 4;
+}
+
+message ApplyYamlResponse {
+  string json_output = 1;
+  string error = 2;
+}
+
+message SetScrapeConfigResponse {
+  string message = 1;
+}
+
+message DeleteResourceResponse {
+  string message = 1;
+  string error = 2;
+  // True when the object still exists after the delete call returned — i.e. it
+  // entered Terminating (held by a finalizer / Rook dependency check) rather than
+  // being removed. Lets the API avoid optimistically pruning a row that the next
+  // scan would just re-report, which makes the resource flicker out and back in.
+  bool still_exists = 3;
+  // Atomic UID/resourceVersion precondition rejected a stale target.
+  bool precondition_failed = 4;
+}
+
+// NEW: Update response mirrors other simple responses
+message UpdateResourceResponse {
+  string json_output = 1;
+  string error = 2;
+}
+
+message RestartResourceResponse {
+  string message = 1;
+  string error = 2;
+}
+
+// NEW: On-demand pod log retrieval (daemon log viewer).
+message GetLogsRequest {
+  string namespace = 1;
+  string pod_name = 2;
+  string container = 3;   // optional; empty selects the pod's first/default container
+  int64 tail_lines = 4;   // optional; 0 lets the agent apply a sane default cap
+  bool previous = 5;      // logs from the previously terminated container instance
+  bool timestamps = 6;    // prefix each line with an RFC3339 timestamp
+  // optional RFC3339 timestamp: only lines at or after its second (Kubernetes
+  // sinceTime). Agents that honour it announce logs-since-time-v1; older ones
+  // ignore it.
+  string since_time = 7;
+}
+
+message GetLogsResponse {
+  string logs = 1;
+  string error = 2;
+  bool truncated = 3;     // true when the output was capped to tail_lines
+}
+
+message ErrorResponse {
+  string error = 1;
+  // Typed refusal: "KIND_NOT_INSTALLED" with the kind's group and Kind when the
+  // agent confirmed the CRD absent before any request. Empty for untyped errors.
+  string code = 2;
+  string group = 3;
+  string kind = 4;
+}
+
+message Heartbeat {
+  int64 timestamp = 1;
+}
+
+message ScrapedMetrics {
+  repeated TimeSeries timeseries = 1;
+}
+
+// One pod-log line captured by the agent's logtail poller. line must be valid
+// UTF-8 (proto3 string): the agent sanitizes on read, same lesson as
+// GetLogsResponse.
+message LogEntry {
+  string namespace = 1;
+  string pod = 2;
+  string container = 3;
+  int64 timestamp_nanos = 4; // kubelet RFC3339Nano timestamp, unix nanos
+  string line = 5;           // log line without the kubelet timestamp prefix
+}
+
+message LogBatch {
+  repeated LogEntry entries = 1;
+}
+
+message ShipLogsAck {}
+
+message TimeSeries {
+  repeated Label labels = 1;
+  repeated Sample samples = 2;
+}
+
+message Label {
+  string name = 1;
+  string value = 2;
+}
+
+message Sample {
+  double value = 1;
+  int64 timestamp = 2;
+}
+
+message AgentStatus {
+  string agent_version = 1;
+  string k8s_version = 2;
+  google.protobuf.Struct metadata = 3;
+  google.protobuf.Timestamp timestamp = 4;
+}
+
+// Messages for incremental change communication
+// Fragmented transfers are negotiated with report-v2. A fragment never
+// reaches resource processors until the entire validated ChangeSet is assembled.
+message ChangeFragment {
+  string transfer_id = 1;
+  uint32 index = 2;
+  uint32 count = 3;
+  uint64 total_bytes = 4;
+  bytes sha256 = 5;
+  bytes payload = 6;
+}
+
+message ChangeSet {
+  repeated ResourceChange added = 1;
+  repeated ResourceChange updated = 2;
+  repeated ResourceChange deleted = 3;
+  ChangeMetadata metadata = 4;
+  ChangeFragment fragment = 5;
+}
+
+message ResourceChange {
+  // Exact JSON document; additive report-v2 transport. Authoritative when present.
+  bytes raw_json = 5;
+  ResourceIdentifier identifier = 1;
+  string resource_version = 2;
+  google.protobuf.Struct data = 3;
+  string change_type = 4; // agentwire.Change*: "ADDED", "UPDATED" or "DELETED"
+}
+
+message ResourceIdentifier {
+  string kind = 1;
+  string name = 2;
+  string namespace = 3;
+}
+
+message ChangeMetadata {
+  google.protobuf.Timestamp scan_time = 1;
+  string scan_type = 2; // agentwire.Scan*: "full", "event", "command", "capacity", "session:hello" or "rados:" + the collector's scan type
+  int32 total_changes = 3;
+  int32 sequence_num = 4; // Sequence number for this batch (1-indexed)
+  int32 total_batches = 5; // Total number of batches in this scan (0 if unknown)
+  bool is_final_batch = 6; // True if this is the last batch of a full scan
+  string message_id = 7; // Unique ID for deduplication (UUID)
+  // RADOS reports only: milliseconds from the collection to this send, on the
+  // agent's monotonic clock. The API stores receipt time minus this age as
+  // the observation instant, so no agent clock offset reaches it; without it
+  // (older agents, outbox replays) scan_time is used, capped at receipt.
+  optional uint64 observation_age_millis = 8;
+  // Full-scan trailer only: the kinds this scan confirmed absent. Presence of
+  // the message says the agent reports; an empty list means none is missing.
+  KindAvailability kind_availability = 9;
+}
+
+// KindAvailability lists the kinds whose CRD a full scan confirmed absent.
+message KindAvailability {
+  repeated GroupKind confirmed_absent = 1;
+  // apiVersion/Kind -> membership filter of the names in a completed, unfiltered
+  // cluster-wide collection. Empty bytes attest an empty collection. A missing
+  // key, saturated filter or unknown encoding cannot prove a name absent.
+  map<string, bytes> collection_membership_v1 = 2;
+
+}
+
+message GroupKind {
+  string group = 1;
+  string kind = 2;
+}
+
+message ChangeResponse {
+  string status = 1; // agentwire.Status*: "ack", "rejected", "policy_rejected" or "capabilities"
+  string message = 2;
+  // Field 3 (processed_time) was set by the API and read by no agent.
+  reserved 3;
+  reserved "processed_time";
+  string message_id = 4;
+  repeated string capabilities = 5;
+}
+
+// NEW: Ping/Pong messages for channel validation
+message PingRequest {
+  int64 timestamp = 1;
+  string validation_id = 2; // Optional unique ID for tracking
+}
+
+message PongResponse {
+  int64 timestamp = 1;
+  string validation_id = 2; // Echo back the validation ID if provided
+  string agent_id = 3; // Agent identifier for verification
+}
+
+// NEW: Shutdown notification message
+message ShutdownNotification {
+  string reason = 1; // Reason for shutdown (e.g., "maintenance", "restart", "upgrade")
+  int32 grace_period_seconds = 2; // How long agents have to gracefully restart
+  string message = 3; // Optional human-readable message
+}
+
+// NEW: Acknowledgment for shutdown notification
+message ShutdownAcknowledgment {
+  string status = 1; // "acknowledged", "restarting"
+  string message = 2; // Optional message from agent
+}

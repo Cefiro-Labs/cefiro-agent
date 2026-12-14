@@ -1,0 +1,342 @@
+{
+  "Bucket": [
+    3,
+    0
+  ],
+  "BucketAccess": [
+    3,
+    0
+  ],
+  "BucketAccessClass": [
+    3,
+    0
+  ],
+  "BucketClaim": [
+    3,
+    0
+  ],
+  "BucketClass": [
+    3,
+    0
+  ],
+  "CSIAddonsNode": [
+    3,
+    0
+  ],
+  "CSIDriver": [
+    3,
+    0
+  ],
+  "CSIOperator": [
+    3,
+    0
+  ],
+  "CSIOperatorConfig": [
+    3,
+    0
+  ],
+  "CefiroCapacityClusters": [
+    16,
+    0
+  ],
+  "CephBlockPool": [
+    3,
+    0
+  ],
+  "CephBlockPoolRadosNamespace": [
+    3,
+    0
+  ],
+  "CephBucketNotification": [
+    3,
+    0
+  ],
+  "CephBucketTopic": [
+    3,
+    0
+  ],
+  "CephCOSIDriver": [
+    3,
+    0
+  ],
+  "CephClient": [
+    3,
+    0
+  ],
+  "CephCluster": [
+    3,
+    0
+  ],
+  "CephConnection": [
+    3,
+    0
+  ],
+  "CephFilesystem": [
+    3,
+    0
+  ],
+  "CephFilesystemMirror": [
+    3,
+    0
+  ],
+  "CephFilesystemSubVolumeGroup": [
+    3,
+    0
+  ],
+  "CephMdsMetadata": [
+    8,
+    1
+  ],
+  "CephMgr": [
+    0,
+    0
+  ],
+  "CephMgrMetadata": [
+    8,
+    1
+  ],
+  "CephMon": [
+    0,
+    0
+  ],
+  "CephMonMetadata": [
+    8,
+    1
+  ],
+  "CephObjectRealm": [
+    3,
+    0
+  ],
+  "CephObjectStore": [
+    3,
+    0
+  ],
+  "CephObjectStoreAccount": [
+    3,
+    0
+  ],
+  "CephObjectStoreUser": [
+    3,
+    0
+  ],
+  "CephObjectZone": [
+    3,
+    0
+  ],
+  "CephObjectZoneGroup": [
+    3,
+    0
+  ],
+  "CephOsd": [
+    0,
+    0
+  ],
+  "CephOsdMetadata": [
+    8,
+    1
+  ],
+  "CephRBDMirror": [
+    3,
+    0
+  ],
+  "ClientProfile": [
+    3,
+    0
+  ],
+  "ClientProfileMapping": [
+    3,
+    0
+  ],
+  "ConfigMap": [
+    3,
+    0
+  ],
+  "DaemonSet": [
+    3,
+    0
+  ],
+  "Deployment": [
+    3,
+    0
+  ],
+  "KubernetesEvent": [
+    4,
+    1
+  ],
+  "Namespace": [
+    0,
+    0
+  ],
+  "NetworkFence": [
+    3,
+    0
+  ],
+  "Node": [
+    3,
+    0
+  ],
+  "ObjectBucket": [
+    3,
+    0
+  ],
+  "ObjectBucketClaim": [
+    3,
+    0
+  ],
+  "PersistentVolumeClaim": [
+    3,
+    0
+  ],
+  "Pod": [
+    3,
+    0
+  ],
+  "RookOperator": [
+    3,
+    0
+  ],
+  "StorageClass": [
+    3,
+    0
+  ],
+  "VolumeGroupSnapshot": [
+    3,
+    0
+  ],
+  "VolumeGroupSnapshotClass": [
+    3,
+    0
+  ],
+  "VolumeGroupSnapshotContent": [
+    3,
+    0
+  ],
+  "VolumeReplication": [
+    3,
+    0
+  ],
+  "VolumeReplicationClass": [
+    3,
+    0
+  ],
+  "VolumeSnapshot": [
+    3,
+    0
+  ],
+  "VolumeSnapshotClass": [
+    3,
+    0
+  ],
+  "VolumeSnapshotContent": [
+    3,
+    0
+  ],
+  "balancer_status": [
+    8,
+    1
+  ],
+  "ceph_capacity_inventory": [
+    8,
+    1
+  ],
+  "ceph_cluster_status": [
+    8,
+    1
+  ],
+  "ceph_crush_map_dump": [
+    8,
+    1
+  ],
+  "ceph_crush_rule_dump": [
+    8,
+    1
+  ],
+  "ceph_device_health": [
+    8,
+    1
+  ],
+  "ceph_df_dump": [
+    8,
+    1
+  ],
+  "ceph_fs_dump": [
+    8,
+    1
+  ],
+  "ceph_fs_subvolume_groups": [
+    8,
+    1
+  ],
+  "ceph_health_detail": [
+    8,
+    1
+  ],
+  "ceph_mds_stat": [
+    0,
+    0
+  ],
+  "ceph_mgr_dump": [
+    8,
+    1
+  ],
+  "ceph_mirroring": [
+    8,
+    1
+  ],
+  "ceph_mon_dump": [
+    8,
+    1
+  ],
+  "ceph_osd_df": [
+    8,
+    1
+  ],
+  "ceph_osd_dump": [
+    8,
+    1
+  ],
+  "ceph_pg_inventory": [
+    8,
+    1
+  ],
+  "ceph_pg_stat": [
+    8,
+    1
+  ],
+  "ceph_pool_autoscale_status": [
+    8,
+    1
+  ],
+  "ceph_pool_dump": [
+    8,
+    1
+  ],
+  "ceph_pool_io_stats": [
+    8,
+    1
+  ],
+  "ceph_rbd_inventory": [
+    8,
+    1
+  ],
+  "ceph_rbd_namespaces": [
+    8,
+    1
+  ],
+  "ceph_service_dump": [
+    8,
+    1
+  ],
+  "ceph_snapshot_inventory": [
+    8,
+    1
+  ],
+  "pg_dump_stuck": [
+    8,
+    1
+  ],
+  "progress_events": [
+    8,
+    1
+  ]
+}

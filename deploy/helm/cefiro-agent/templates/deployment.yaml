@@ -1,0 +1,224 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "cefiro-agent.fullname" . }}
+  labels:
+    {{- include "cefiro-agent.labels" . | nindent 4 }}
+  {{- with .Values.deploymentAnnotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  replicas: 1
+  # Recreate, never RollingUpdate: the API rejects a second agent registering
+  # with the same client_id (single-instance enforcement), so an overlapping
+  # new pod would fail to register while the old one is still connected.
+  # Recreate only keeps the two processes from overlapping. The new pod is
+  # normally admitted at once: the old one's ordered shutdown half-closes its
+  # streams, and the API then expires its identity lease. After a kill or a
+  # lost connection, or with a command result outstanding, it waits what is
+  # left of that lease (90s at most).
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      {{- include "cefiro-agent.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      annotations:
+        cefiro.io/chart-version: {{ .Chart.Version | quote }}
+        # Roll the pod when the config changes — an env-only change would
+        # otherwise leave the running agent on the old values. Credentials
+        # roll on their reference and credentials.revision, never on a hash of
+        # the secret: pod metadata is readable far more widely than Secrets.
+        checksum/credentials-ref: {{ list (include "cefiro-agent.secretName" .) (.Values.credentials.existingSecret | default .Values.credentials.clientId) .Values.credentials.revision | toJson | sha256sum }}
+        cefiro.io/tls-revision: {{ .Values.api.tlsSecretRevision | quote }}
+        cefiro.io/credentials-revision: {{ .Values.credentials.revision | quote }}
+        checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
+        {{- if and (eq (include "cefiro-agent.rgwAdminOpsEnabled" .) "true") (dig "adminOps" "caBundle" "" (default dict .Values.objectStorage)) }}
+        {{- /* The agent reads the bundle once at start: a changed bundle rolls the pod. Public data, so a hash of it is safe. */}}
+        checksum/rgw-ca: {{ include (print $.Template.BasePath "/rgw-ca.yaml") . | sha256sum }}
+        {{- end }}
+        {{- with .Values.podAnnotations }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+      labels:
+        {{- include "cefiro-agent.selectorLabels" . | nindent 8 }}
+        {{- /* Stable whatever nameOverride says: the API's agent-self scrape keeps the pod by it. Not a selector label. */}}
+        app.kubernetes.io/component: cefiro-agent
+        {{- with .Values.podLabels }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+    spec:
+      # The chart binds this account through its ClusterRoleBinding template.
+      serviceAccountName: {{ include "cefiro-agent.serviceAccountName" . }} # NOSONAR
+      terminationGracePeriodSeconds: {{ .Values.terminationGracePeriodSeconds }}
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.priorityClassName }}
+      priorityClassName: {{ . }}
+      {{- end }}
+      securityContext:
+        fsGroup: 65532
+      {{- $kubeletCA := include "cefiro-agent.kubeletCASource" . }}
+      {{- $apiCA := include "cefiro-agent.apiCASource" . }}
+      {{- $rgwCA := and (eq (include "cefiro-agent.rgwAdminOpsEnabled" .) "true") (dig "adminOps" "caBundle" "" (default dict .Values.objectStorage)) }}
+      volumes:
+        {{- if .Values.api.tlsSecretName }}
+        - name: api-tls
+          secret:
+            secretName: {{ .Values.api.tlsSecretName | quote }}
+            defaultMode: 0440
+        {{- end }}
+        {{- if $apiCA }}
+        # The API's private CA (public data), under one fixed file name.
+        - name: api-ca
+          {{- if eq $apiCA "secret" }}
+          secret:
+            secretName: {{ .Values.api.caSecretName | quote }}
+          {{- else }}
+          configMap:
+            name: {{ .Values.api.caConfigMapName | quote }}
+          {{- end }}
+            defaultMode: 0444
+            items:
+              - key: {{ .Values.api.caKey | default "ca.crt" | quote }}
+                path: ca.crt
+        {{- end }}
+        {{- if $kubeletCA }}
+        # The kubelet serving CA (public data), under one fixed file name.
+        - name: kubelet-ca
+          {{- if eq $kubeletCA "secret" }}
+          secret:
+            secretName: {{ .Values.kubelet.caSecretName | quote }}
+          {{- else }}
+          configMap:
+            name: {{ .Values.kubelet.caConfigMapName | quote }}
+          {{- end }}
+            defaultMode: 0444
+            items:
+              - key: {{ .Values.kubelet.caKey | default "ca.crt" | quote }}
+                path: ca.crt
+        {{- end }}
+        {{- if $rgwCA }}
+        # The CA bundle for the stores' gateway certificates (RGW admin operations).
+        - name: rgw-ca
+          configMap:
+            name: {{ include "cefiro-agent.fullname" . }}-rgw-ca
+            defaultMode: 0444
+        {{- end }}
+        # The kubelet reader's short-lived token, written by the agent
+        # (TokenRequest) and read for direct kubelet access. In memory only.
+        - name: kubelet-token
+          emptyDir:
+            medium: Memory
+            sizeLimit: 1Mi
+      containers:
+        - name: agent
+          image: {{ include "cefiro-agent.image" . }}
+          imagePullPolicy: {{ include "cefiro-agent.imagePullPolicy" . }}
+          # The agent writes why it exited to /dev/termination-log
+          # (docs/specs/agent-self-termination.md); a crash that wrote nothing
+          # falls back to the last log lines.
+          terminationMessagePolicy: FallbackToLogsOnError
+          volumeMounts:
+            {{- if .Values.api.tlsSecretName }}
+            - name: api-tls
+              mountPath: /etc/cefiro/api-tls
+              readOnly: true
+            {{- end }}
+            {{- if $apiCA }}
+            - name: api-ca
+              mountPath: /etc/cefiro/api-ca
+              readOnly: true
+            {{- end }}
+            {{- if $kubeletCA }}
+            - name: kubelet-ca
+              mountPath: {{ include "cefiro-agent.kubeletCADir" . }}
+              readOnly: true
+            {{- end }}
+            {{- if $rgwCA }}
+            - name: rgw-ca
+              mountPath: /etc/cefiro/rgw-ca
+              readOnly: true
+            {{- end }}
+            - name: kubelet-token
+              mountPath: {{ include "cefiro-agent.kubeletTokenDir" . }}
+          envFrom:
+            - configMapRef:
+                name: {{ include "cefiro-agent.fullname" . }}-config
+            - secretRef:
+                name: {{ include "cefiro-agent.secretName" . }}
+          env:
+            - name: AGENT_POD_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+            - name: AGENT_POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            {{- if not .Values.rbac.readAllSecrets }}
+            # The namespaces the Role of rbac.cephNamespaces covers (the chart's
+            # own, or the ones external RBAC grants with rbac.create=false): the
+            # pre-flight reviews the Secret reads there, not cluster-wide.
+            - name: AGENT_CEPH_NAMESPACES
+              value: {{ join "," .Values.rbac.cephNamespaces | quote }}
+            {{- end }}
+            {{- with include "cefiro-agent.goMemLimit" . }}
+            # The Go runtime collects harder near this soft limit instead of
+            # letting the heap grow into the cgroup OOM kill.
+            - name: GOMEMLIMIT
+              value: {{ . | quote }}
+            {{- end }}
+          {{- with .Values.extraEnv }}
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          ports:
+            - name: metrics
+              containerPort: {{ .Values.config.metricsPort }}
+            - name: diagnostic
+              containerPort: {{ .Values.config.diagnosticPort }}
+          # Startup liveness is served before preflight; readiness stays false
+          # until the operational diagnostic server validates dependencies.
+          startupProbe:
+            httpGet:
+              path: /health/live
+              port: diagnostic
+            {{- toYaml .Values.startupProbe | nindent 12 }}
+          livenessProbe:
+            httpGet:
+              path: /health/live
+              port: diagnostic
+            {{- toYaml .Values.livenessProbe | nindent 12 }}
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: diagnostic
+            {{- toYaml .Values.readinessProbe | nindent 12 }}
+          resources: # NOSONAR -- values.yaml defines bounded CPU and memory requests and limits.
+            {{- toYaml .Values.resources | nindent 12 }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 65532
+            runAsGroup: 65532
+            capabilities:
+              drop: ["ALL"]
+            seccompProfile:
+              type: RuntimeDefault
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}

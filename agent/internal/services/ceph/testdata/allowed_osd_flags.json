@@ -1,0 +1,12 @@
+[
+  "nobackfill",
+  "nodeep-scrub",
+  "nodown",
+  "noin",
+  "noout",
+  "norebalance",
+  "norecover",
+  "noscrub",
+  "noup",
+  "pause"
+]

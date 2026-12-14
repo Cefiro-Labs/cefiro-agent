@@ -1,0 +1,88 @@
+{{- if include "cefiro-agent.probePolicyEnabled" . }}
+{{- /*
+The agent's account may create Pods in the release namespace (mount
+maintenance probes), and that namespace allows privileged Pods. This policy
+admits a Pod CREATE by that account only in the exact shape of the probe the
+agent builds, from files/mount-probe-pod.yaml, and denies it in any other
+namespace. Spec: docs/specs/mount-maintenance.md#probe-admission-policy.
+The validation messages are mirrored, in order, by admissionRules in
+agent/internal/mountmaintenance/probe_admission_test.go.
+*/ -}}
+{{- $c := .Files.Get "files/mount-probe-pod.yaml" | fromYaml }}
+{{- $name := printf "%s-%s-mount-probe" (include "cefiro-agent.fullname" .) .Release.Namespace }}
+{{- $user := printf "system:serviceaccount:%s:%s" .Release.Namespace (include "cefiro-agent.serviceAccountName" .) }}
+{{- $repos := list }}
+{{- range (include "cefiro-agent.probeImageRepositories" . | fromJsonArray) }}{{ $repos = append $repos (squote .) }}{{ end }}
+{{- $caps := list }}
+{{- range $c.addedCapabilities }}{{ $caps = append $caps (squote .) }}{{ end }}
+{{- $command := list }}
+{{- range $c.command }}{{ $command = append $command (squote .) }}{{ end }}
+{{- $volumes := list }}
+{{- $mounts := list }}
+{{- $names := list }}
+{{- range $c.hostPathVolumes }}
+{{- $volumes = append $volumes (printf "(v.name == %s && has(v.hostPath) && v.hostPath.path == %s)" (squote .name) (squote .path)) }}
+{{- $mounts = append $mounts (printf "(m.name == %s && m.mountPath == %s && has(m.readOnly) && m.readOnly)" (squote .name) (squote .mountPath)) }}
+{{- $names = append $names (squote .name) }}
+{{- end }}
+{{- range $c.emptyDirVolumes }}
+{{- $volumes = append $volumes (printf "(v.name == %s && has(v.emptyDir))" (squote .name)) }}
+{{- $mounts = append $mounts (printf "(m.name == %s && m.mountPath == %s)" (squote .name) (squote .mountPath)) }}
+{{- $names = append $names (squote .name) }}
+{{- end }}
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: {{ $name }}
+  labels:
+    {{- include "cefiro-agent.labels" . | nindent 4 }}
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE"]
+        resources: ["pods"]
+  matchConditions:
+    - name: agent-service-account
+      expression: {{ printf "request.userInfo.username == %s" (squote $user) | quote }}
+  variables:
+    - name: c
+      expression: "object.spec.containers[0]"
+  validations:
+    - expression: {{ printf "request.namespace == %s" (squote .Release.Namespace) | quote }}
+      message: "the agent may create Pods only in its own namespace"
+    - expression: {{ printf "object.metadata.name.startsWith(%s)" (squote $c.namePrefix) | quote }}
+      message: "only mount-maintenance probe Pods: name prefix"
+    - expression: {{ printf "has(object.metadata.labels) && %s in object.metadata.labels" (squote $c.label) | quote }}
+      message: "only mount-maintenance probe Pods: probe label"
+    - expression: {{ printf "has(object.spec.nodeName) && object.spec.nodeName != '' && object.spec.restartPolicy == 'Never' && has(object.spec.activeDeadlineSeconds) && object.spec.activeDeadlineSeconds <= %d" (int $c.maxActiveDeadlineSeconds) | quote }}
+      message: "only mount-maintenance probe Pods: pinned to a node, never restarted, bounded deadline"
+    - expression: "size(object.spec.containers) == 1 && (!has(object.spec.initContainers) || size(object.spec.initContainers) == 0) && (!has(object.spec.ephemeralContainers) || size(object.spec.ephemeralContainers) == 0)"
+      message: "only mount-maintenance probe Pods: exactly one container, no init or ephemeral containers"
+    - expression: {{ printf "variables.c.name == %s && has(variables.c.command) && variables.c.command == [%s] && has(variables.c.args) && size(variables.c.args) == 2 && variables.c.args[0] == %s && variables.c.args[1] == string(object.metadata.name)" (squote $c.container) (join ", " $command) (squote $c.probeFlag) | quote }}
+      message: "only mount-maintenance probe Pods: the agent binary in probe mode for this Pod"
+    - expression: {{ printf "variables.c.image.matches('@sha256:[0-9a-f]{64}$') && [%s].exists(r, variables.c.image.startsWith(r + '@sha256:') && size(variables.c.image) == size(r) + 72)" (join ", " $repos) | quote }}
+      message: "only mount-maintenance probe Pods: an allowed agent image pinned by digest"
+    - expression: "(!has(variables.c.env) || size(variables.c.env) == 0) && (!has(variables.c.envFrom) || size(variables.c.envFrom) == 0) && !has(variables.c.lifecycle) && !has(variables.c.livenessProbe) && !has(variables.c.readinessProbe) && !has(variables.c.startupProbe) && (!has(variables.c.volumeDevices) || size(variables.c.volumeDevices) == 0)"
+      message: "only mount-maintenance probe Pods: no environment, lifecycle hooks, probes or devices"
+    - expression: {{ printf "has(object.spec.volumes) && size(object.spec.volumes) == %d && object.spec.volumes.all(v, %s) && [%s].all(n, object.spec.volumes.exists(v, v.name == n))" (len $volumes) (join " || " $volumes) (join ", " $names) | quote }}
+      message: "only mount-maintenance probe Pods: only the probe volumes"
+    - expression: {{ printf "has(variables.c.volumeMounts) && size(variables.c.volumeMounts) == %d && variables.c.volumeMounts.all(m, !has(m.subPath) && !has(m.subPathExpr) && (!has(m.mountPropagation) || m.mountPropagation == 'None') && (%s)) && [%s].all(n, variables.c.volumeMounts.exists(m, m.name == n))" (len $mounts) (join " || " $mounts) (join ", " $names) | quote }}
+      message: "only mount-maintenance probe Pods: only the probe mounts"
+    - expression: "has(object.spec.automountServiceAccountToken) && object.spec.automountServiceAccountToken == false && !(has(object.spec.hostNetwork) && object.spec.hostNetwork) && !(has(object.spec.hostPID) && object.spec.hostPID) && !(has(object.spec.hostIPC) && object.spec.hostIPC) && !(has(object.spec.securityContext) && has(object.spec.securityContext.sysctls) && size(object.spec.securityContext.sysctls) > 0) && (!has(object.spec.serviceAccountName) || object.spec.serviceAccountName == 'default')"
+      message: "only mount-maintenance probe Pods: no service-account token, host namespaces, sysctls or other account"
+    - expression: {{ printf "has(variables.c.securityContext) && !(has(variables.c.securityContext.privileged) && variables.c.securityContext.privileged) && has(variables.c.securityContext.allowPrivilegeEscalation) && !variables.c.securityContext.allowPrivilegeEscalation && has(variables.c.securityContext.capabilities) && has(variables.c.securityContext.capabilities.drop) && 'ALL' in variables.c.securityContext.capabilities.drop && (!has(variables.c.securityContext.capabilities.add) || variables.c.securityContext.capabilities.add.all(x, x in [%s]))" (join ", " $caps) | quote }}
+      message: "only mount-maintenance probe Pods: not privileged, every capability dropped but the probe's"
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: {{ $name }}
+  labels:
+    {{- include "cefiro-agent.labels" . | nindent 4 }}
+spec:
+  policyName: {{ $name }}
+  validationActions: [Deny]
+{{- end }}

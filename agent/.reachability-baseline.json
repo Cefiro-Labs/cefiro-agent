@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "agent/internal/discover/discoverers/eventbased/fullscan.go::ScannedKinds",
+      "category": "test-support",
+      "reason": "Test-support helper of the data scope and fake-cluster tests (the table of scanned kinds and the scanned class kind); called only from tests, so a production call would make this entry stale and fail this gate."
+    },
+    {
+      "id": "agent/internal/discover/discoverers/eventbased/fullscan.go::scannedClassKind",
+      "category": "test-support",
+      "reason": "Test-support helper of the data scope and fake-cluster tests (the table of scanned kinds and the scanned class kind); called only from tests, so a production call would make this entry stale and fail this gate."
+    },
+    {
+      "id": "agent/internal/k8s/k8stest/clientset.go::NewClientset",
+      "category": "test-support",
+      "reason": "Test double of the Kubernetes clientset over an in-process handler (k8s.ServerVersionWithin refuses client-go's fake discovery); imported only by the checker, health, k8s and cmd/server tests. A production call would make this entry stale and fail this gate."
+    },
+    {
+      "id": "agent/internal/k8s/k8stest/clientset.go::ServeVersion",
+      "category": "test-support",
+      "reason": "Test double of the Kubernetes clientset over an in-process handler (k8s.ServerVersionWithin refuses client-go's fake discovery); imported only by the checker, health, k8s and cmd/server tests. A production call would make this entry stale and fail this gate."
+    },
+    {
+      "id": "agent/internal/k8s/k8stest/clientset.go::inProcess.RoundTrip",
+      "category": "test-support",
+      "reason": "Test double of the Kubernetes clientset over an in-process handler (k8s.ServerVersionWithin refuses client-go's fake discovery); imported only by the checker, health, k8s and cmd/server tests. A production call would make this entry stale and fail this gate."
+    },
+    {
+      "id": "agent/internal/metrics/metricstest/metricstest.go::Default",
+      "category": "test-support",
+      "reason": "Test-support helper: metricstest reads the client_golang collectors the agent's tests build (a private registry or the default one); imported only by tests. A production call would make this entry stale and fail this gate."
+    },
+    {
+      "id": "agent/internal/metrics/metricstest/metricstest.go::Delta.Added",
+      "category": "test-support",
+      "reason": "Test-support helper: metricstest reads the client_golang collectors the agent's tests build (a private registry or the default one); imported only by tests. A production call would make this entry stale and fail this gate."
+    },
+    {
+      "id": "agent/internal/metrics/metricstest/metricstest.go::Gatherer.By",
+      "category": "test-support",
+      "reason": "Test-support helper: metricstest reads the client_golang collectors the agent's tests build (a private registry or the default one); imported only by tests. A production call would make this entry stale and fail this gate."
+    },
+    {
+      "id": "agent/internal/metrics/metricstest/metricstest.go::Gatherer.Counter",
+      "category": "test-support",
+      "reason": "Test-support helper: metricstest reads the client_golang collectors the agent's tests build (a private registry or the default one); imported only by tests. A production call would make this entry stale and fail this gate."
+    },
+    {
+      "id": "agent/internal/metrics/metricstest/metricstest.go::Gatherer.Gather",
+      "category": "test-support",
+      "reason": "Test-support helper: metricstest reads the client_golang collectors the agent's tests build (a private registry or the default one); imported only by tests. A production call would make this entry stale and fail this gate."
+    },
+    {
+      "id": "agent/internal/metrics/metricstest/metricstest.go::Gatherer.Gauge",
+      "category": "test-support",
+      "reason": "Test-support helper: metricstest reads the client_golang collectors the agent's tests build (a private registry or the default one); imported only by tests. A production call would make this entry stale and fail this gate."
+    },
+    {
+      "id": "agent/internal/metrics/metricstest/metricstest.go::Gatherer.Histogram",
+      "category": "test-support",
+      "reason": "Test-support helper: metricstest reads the client_golang collectors the agent's tests build (a private registry or the default one); imported only by tests. A production call would make this entry stale and fail this gate."
+    },
+    {
+      "id": "agent/internal/metrics/metricstest/metricstest.go::Gatherer.Series",
+      "category": "test-support",
+      "reason": "Test-support helper: metricstest reads the client_golang collectors the agent's tests build (a private registry or the default one); imported only by tests. A production call would make this entry stale and fail this gate."
+    },
+    {
+      "id": "agent/internal/metrics/metricstest/metricstest.go::Gatherer.Watch",
+      "category": "test-support",
+      "reason": "Test-support helper: metricstest reads the client_golang collectors the agent's tests build (a private registry or the default one); imported only by tests. A production call would make this entry stale and fail this gate."
+    },
+    {
+      "id": "agent/internal/metrics/metricstest/metricstest.go::New",
+      "category": "test-support",
+      "reason": "Test-support helper: metricstest reads the client_golang collectors the agent's tests build (a private registry or the default one); imported only by tests. A production call would make this entry stale and fail this gate."
+    },
+    {
+      "id": "agent/internal/metrics/metricstest/metricstest.go::includes",
+      "category": "test-support",
+      "reason": "Test-support helper: metricstest reads the client_golang collectors the agent's tests build (a private registry or the default one); imported only by tests. A production call would make this entry stale and fail this gate."
+    },
+    {
+      "id": "agent/internal/metrics/metricstest/metricstest.go::key",
+      "category": "test-support",
+      "reason": "Test-support helper: metricstest reads the client_golang collectors the agent's tests build (a private registry or the default one); imported only by tests. A production call would make this entry stale and fail this gate."
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+# Import boundaries, including the entrypoint and live probe. See docs/CODE_QUALITY.md.
+# Vendor restrictions are enforced by depguard in the shared .golangci.yml.
+version: 3
+workdir: .
+allow:
+  depOnAnyVendor: true
+  deepScan: false # Direct imports, not transitive types in function calls.
+  ignoreNotFoundComponents: false
+excludeFiles:
+  - '(^|/).*_test\.go$'
+components:
+  ceph-contract: { in: ["internal/cephcontract/**"] }
+  auth: { in: ["internal/auth/**"] }
+  background: { in: ["internal/utils/background/**"] }
+  # The capacity censuses: Rook, Ceph and billing placement rules on top of
+  # the kube read ports, kept out of the generic Kubernetes access package.
+  capacity: { in: ["internal/capacity/**"] }
+  # Which workloads belong to the Rook/Ceph stack: the one predicate logtail,
+  # discovery and on-demand log reads share (docs/specs/agent-data-scope.md).
+  cephstack: { in: ["internal/cephstack/**"] }
+  chanutil: { in: ["internal/chanutil/**"] }
+  checker: { in: ["internal/checker/**"] }
+  config: { in: ["internal/config/**"] }
+  discovery-core: { in: ["internal/discover/core/**"] }
+  discovery-watchers: { in: ["internal/discover/discoverers/**"] }
+  entrypoint: { in: ["cmd/server/**"] }
+  errors: { in: ["internal/errors/**"] }
+  grpcutil: { in: ["internal/grpcutil/**"] }
+  handlers: { in: ["internal/handlers/**"] }
+  health: { in: ["internal/health/**"] }
+  httpserver: { in: ["internal/httpserver/**"] }
+  instance: { in: ["internal/instance/**"] }
+  k8s: { in: ["internal/k8s/**"] }
+  kube: { in: ["internal/kube/**"] }
+  kubelet: { in: ["internal/kubelet/**"] }
+  liveprobe: { in: ["tests/liveprobe/**"] }
+  # Only the entrypoint composes the agent's lifecycle; nothing else may import it.
+  lifecycle: { in: ["internal/utils/lifecycle/**"] }
+  logging: { in: ["internal/logging/**"] }
+  # Telemetry export (docs/specs/telemetry-export.md): only the entrypoint wires the exporter in; the command
+  # stream and logtail reach it through the functions they are given.
+  export: { in: ["internal/export/**"] }
+  logtail: { in: ["internal/logtail/**"] }
+  metricbatch: { in: ["internal/metricbatch/**"] }
+  metrics: { in: ["internal/metrics/**"] }
+  monitoring: { in: ["internal/monitoring/**"] }
+  nodefs: { in: ["internal/nodefs/**"] }
+  mount-maintenance: { in: ["internal/mountmaintenance/**"] }
+  # Node maintenance (docs/specs/node-maintenance.md): client-go and the
+  # api/pkg contract only, no other agent package.
+  node-maintenance: { in: ["internal/nodemaintenance/**"] }
+  # Mirror peering (docs/specs/mirroring.md): client-go, the Ceph contract and the
+  # api/pkg contract only.
+  mirroring: { in: ["internal/mirroring/**"] }
+  # Mirror failover (docs/specs/mirroring-failover.md): client-go, the Ceph
+  # contract and the api/pkg contract only.
+  failover: { in: ["internal/failover/**"] }
+  ratelimit: { in: ["internal/ratelimit/**"] }
+  rgwadmin: { in: ["internal/rgwadmin/**"] }
+  retry: { in: ["internal/retry/**"] }
+  saas: { in: ["internal/saas/**"] }
+  scraper: { in: ["internal/scraper/**"] }
+  service-ceph: { in: ["internal/services/ceph"] }
+  # The go-ceph adapter. Only the entrypoint wires it in (NewAdminExecutor, NewCephStateCollector).
+  service-ceph-native: { in: ["internal/services/ceph/native/**"] }
+  service-commandstream: { in: ["internal/services/commandstream/**"] }
+  service-connection: { in: ["internal/services/connection/**"] }
+  service-reporting: { in: ["internal/services/reporting/**"] }
+  service-streamutil: { in: ["internal/services/streamutil/**"] }
+  # Workload performance (docs/specs/workload-performance.md): the sampler reads
+  # through the Ceph contract's read port and ships on the telemetry lane.
+  workloadperf: { in: ["internal/workloadperf/**"] }
+# Components omitted from deps are leaves: no imports of other project components.
+deps:
+  auth:
+    mayDependOn: ["auth", "background", "config", "logging", "metrics", "retry"]
+  capacity:
+    mayDependOn: ["kube"]
+  checker:
+    mayDependOn: ["auth", "checker", "config", "errors", "k8s", "kube", "logging"]
+  config:
+    mayDependOn: ["logging"] # logging.ParseLevel: one level vocabulary for the logger and the validator
+  discovery-core:
+    mayDependOn: ["metrics"] # cefiro_agent_data_dropped_total
+  background:
+    mayDependOn: ["metrics"] # cefiro_agent_panics_total (Recover)
+  discovery-watchers:
+    mayDependOn: ["background", "capacity", "cephstack", "chanutil", "config", "discovery-core", "discovery-watchers", "kube", "logging", "metrics", "retry"]
+  entrypoint:
+    anyProjectDeps: true # Composition root wires the component graph.
+  errors:
+    mayDependOn: ["metrics"] # cefiro_agent_panics_total (HandlePanic)
+  export:
+    mayDependOn: ["background", "metrics"] # Recover around each round; cefiro_agent_data_dropped_total
+  handlers:
+    mayDependOn: ["cephstack", "handlers", "kube", "logtail", "scraper"]
+  health:
+    mayDependOn: ["auth", "background", "config", "health", "k8s", "logging", "metrics", "saas"] # background.Recover logs a checker panic with its stack
+  httpserver:
+    mayDependOn: ["health", "httpserver", "logging", "monitoring", "ratelimit", "ceph-contract"]
+  k8s:
+    mayDependOn: ["config", "k8s", "metrics"]
+  kubelet:
+    mayDependOn: ["background", "kubelet", "retry"] # retry.Sleep paces the reader-token refresh
+  kube:
+    mayDependOn: ["background", "kube", "logging"]
+  lifecycle:
+    mayDependOn: ["background", "lifecycle", "logging", "metrics"]
+  logtail:
+    mayDependOn: ["background", "cephstack", "config", "logging", "logtail", "metrics"]
+  metrics:
+    mayDependOn: ["metrics"] # metricstest reads the collectors it builds
+  monitoring:
+    mayDependOn: ["background", "logging", "metrics", "monitoring"]
+  mount-maintenance:
+    mayDependOn: ["kube"] # kube.ForEachPage: the one paging protocol
+  mirroring:
+    mayDependOn: ["ceph-contract"] # the peering session port
+  failover:
+    mayDependOn: ["ceph-contract"] # the failover session port
+  nodefs:
+    mayDependOn: ["background", "metricbatch", "metrics"]
+  rgwadmin:
+    mayDependOn: ["kube", "metrics"] # live reads of the Rook kinds; the list worker panic counter
+  ratelimit:
+    mayDependOn: ["logging", "ratelimit"]
+  retry:
+    mayDependOn: ["errors", "metrics", "retry"]
+  saas:
+    mayDependOn: ["grpcutil", "instance", "saas"] # instance: the headers every RPC carries
+  scraper:
+    mayDependOn: ["background", "kubelet", "logging", "metricbatch", "metrics", "scraper"]
+  service-ceph:
+    mayDependOn: ["background", "capacity", "kube", "logging", "metrics", "retry", "ceph-contract", "service-ceph"]
+  service-ceph-native:
+    mayDependOn: ["ceph-contract", "logging", "metrics", "service-ceph-native"]
+  service-commandstream:
+    mayDependOn: ["background", "chanutil", "config", "errors", "handlers", "kube", "metrics", "retry", "scraper", "service-commandstream", "service-streamutil"]
+  service-connection:
+    mayDependOn: ["background", "config", "errors", "metrics", "service-connection"]
+  service-reporting:
+    mayDependOn: ["background", "chanutil", "config", "discovery-core", "discovery-watchers", "errors", "kube", "logging", "metrics", "retry", "ceph-contract", "service-reporting", "service-streamutil"]
+  service-streamutil:
+    mayDependOn: ["metrics", "retry", "service-streamutil"]
+  workloadperf:
+    mayDependOn: ["background", "ceph-contract", "metricbatch"]

@@ -1,0 +1,199 @@
+{
+  "blocked-plan": {
+    "digest": "59a631f1c32b7d0541dbf28526507b3ca265d101a0bd3abc218cef9f3483501c",
+    "phase": "blocked",
+    "can_start": false,
+    "blockers": [
+      "Workload apps/set-3-7 must be scheduled and Ready before starting",
+      "Disruption budget apps/set-0-second does not currently allow workload eviction",
+      "Pod apps/set-0-0 is selected by more than one PodDisruptionBudget (set-0-budget, set-0-second); Kubernetes cannot evict it",
+      "Pod apps/set-0-1 is selected by more than one PodDisruptionBudget (set-0-budget, set-0-second); Kubernetes cannot evict it",
+      "Workload apps/set-4-8 tolerates the node.kubernetes.io/unschedulable taint: a cordon cannot keep its replacement off the node, so it needs a separate maintenance plan",
+      "Ceph-CSI image quay.io/cephcsi/cephcsi@sha256:0123 reports no version tag; maintenance cannot verify CSI 3.17.1+"
+    ],
+    "nodes": [
+      "node pending: ",
+      "node-b pending: "
+    ],
+    "workloads": 2001
+  },
+  "complete-status": {
+    "digest": "046a95d94e21f14dc461fd3c5f6601b6a8f6a709b3a21b426f5e974408589358",
+    "phase": "blocked",
+    "can_start": false,
+    "blockers": [
+      "Node node carries the cefiro.io/cephx-mount-maintenance marker of maintenance operation f14e3b8f-0e6f-40d2-8f8a-78663d74761e: once that operation no longer runs, remove the annotation and restore the node's scheduling by hand (kubectl uncordon node if that operation cordoned it), then refresh the plan"
+    ],
+    "nodes": [
+      "node pending: ",
+      "node-b pending: "
+    ],
+    "workloads": 1994
+  },
+  "journal": "795d2ef5ac35edc9b59c0b351e1e8390d8c5a20503836c6214807c17c1647e6a",
+  "plan": {
+    "digest": "20f62e7916df7330c352f011db9494babb96b05fc836b4d80d2f6847534e84d9",
+    "phase": "ready",
+    "can_start": true,
+    "blockers": [],
+    "nodes": [
+      "node pending: ",
+      "node-b pending: "
+    ],
+    "workloads": 2001
+  },
+  "start": {
+    "digest": "a7e340f2fdd165b3ff8d344bc25e8373fb796c5d2a74cd42745bd3915e785339",
+    "phase": "preflight",
+    "can_start": false,
+    "blockers": [],
+    "nodes": [
+      "node pending: ",
+      "node-b pending: "
+    ],
+    "workloads": 2001
+  },
+  "status": {
+    "digest": "56e5993cd24d46ce625ad802a5181c48443f782b3c33428a3effb91fd7bc0770",
+    "phase": "renewing",
+    "can_start": false,
+    "blockers": [],
+    "nodes": [
+      "node draining: Waiting for CSI to release the workload volume",
+      "node-b pending: "
+    ],
+    "workloads": 2001
+  },
+  "step-01": {
+    "digest": "a7e340f2fdd165b3ff8d344bc25e8373fb796c5d2a74cd42745bd3915e785339",
+    "phase": "preflight",
+    "can_start": false,
+    "blockers": [],
+    "nodes": [
+      "node pending: ",
+      "node-b pending: "
+    ],
+    "workloads": 2001
+  },
+  "step-02": {
+    "digest": "a7e340f2fdd165b3ff8d344bc25e8373fb796c5d2a74cd42745bd3915e785339",
+    "phase": "preflight",
+    "can_start": false,
+    "blockers": [],
+    "nodes": [
+      "node pending: ",
+      "node-b pending: "
+    ],
+    "workloads": 2001
+  },
+  "step-03": {
+    "digest": "733663f9aad21a403234ad8ab12edd48efb70332023753e89e569e3520a79be0",
+    "phase": "renewing",
+    "can_start": false,
+    "blockers": [],
+    "nodes": [
+      "node pending: ",
+      "node-b pending: "
+    ],
+    "workloads": 2001
+  },
+  "step-04": {
+    "digest": "bf96b4fdf862b286f54c6c5550c06609dbfa94c412129a9bb004dc589a07daf9",
+    "phase": "renewing",
+    "can_start": false,
+    "blockers": [],
+    "nodes": [
+      "node cordoning: ",
+      "node-b pending: "
+    ],
+    "workloads": 2001
+  },
+  "step-05": {
+    "digest": "8ac7977e18a8cda3695e26fd050acd12507541bcae127bdb2e517a4795152b04",
+    "phase": "renewing",
+    "can_start": false,
+    "blockers": [],
+    "nodes": [
+      "node draining: ",
+      "node-b pending: "
+    ],
+    "workloads": 2001
+  },
+  "step-06": {
+    "digest": "56e5993cd24d46ce625ad802a5181c48443f782b3c33428a3effb91fd7bc0770",
+    "phase": "renewing",
+    "can_start": false,
+    "blockers": [],
+    "nodes": [
+      "node draining: Waiting for CSI to release the workload volume",
+      "node-b pending: "
+    ],
+    "workloads": 2001
+  },
+  "step-07": {
+    "digest": "56e5993cd24d46ce625ad802a5181c48443f782b3c33428a3effb91fd7bc0770",
+    "phase": "renewing",
+    "can_start": false,
+    "blockers": [],
+    "nodes": [
+      "node draining: Waiting for CSI to release the workload volume",
+      "node-b pending: "
+    ],
+    "workloads": 2001
+  },
+  "step-08": {
+    "digest": "56e5993cd24d46ce625ad802a5181c48443f782b3c33428a3effb91fd7bc0770",
+    "phase": "renewing",
+    "can_start": false,
+    "blockers": [],
+    "nodes": [
+      "node draining: Waiting for CSI to release the workload volume",
+      "node-b pending: "
+    ],
+    "workloads": 2001
+  },
+  "step-09": {
+    "digest": "56e5993cd24d46ce625ad802a5181c48443f782b3c33428a3effb91fd7bc0770",
+    "phase": "renewing",
+    "can_start": false,
+    "blockers": [],
+    "nodes": [
+      "node draining: Waiting for CSI to release the workload volume",
+      "node-b pending: "
+    ],
+    "workloads": 2001
+  },
+  "step-10": {
+    "digest": "56e5993cd24d46ce625ad802a5181c48443f782b3c33428a3effb91fd7bc0770",
+    "phase": "renewing",
+    "can_start": false,
+    "blockers": [],
+    "nodes": [
+      "node draining: Waiting for CSI to release the workload volume",
+      "node-b pending: "
+    ],
+    "workloads": 2001
+  },
+  "step-11": {
+    "digest": "56e5993cd24d46ce625ad802a5181c48443f782b3c33428a3effb91fd7bc0770",
+    "phase": "renewing",
+    "can_start": false,
+    "blockers": [],
+    "nodes": [
+      "node draining: Waiting for CSI to release the workload volume",
+      "node-b pending: "
+    ],
+    "workloads": 2001
+  },
+  "step-12": {
+    "digest": "56e5993cd24d46ce625ad802a5181c48443f782b3c33428a3effb91fd7bc0770",
+    "phase": "renewing",
+    "can_start": false,
+    "blockers": [],
+    "nodes": [
+      "node draining: Waiting for CSI to release the workload volume",
+      "node-b pending: "
+    ],
+    "workloads": 2001
+  }
+}

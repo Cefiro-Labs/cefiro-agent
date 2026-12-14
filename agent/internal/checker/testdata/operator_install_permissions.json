@@ -1,0 +1,32 @@
+[
+  {
+    "verb": "create",
+    "group": "apiextensions.k8s.io",
+    "resource": "customresourcedefinitions"
+  },
+  {
+    "verb": "create",
+    "group": "",
+    "resource": "namespaces"
+  },
+  {
+    "verb": "bind",
+    "group": "rbac.authorization.k8s.io",
+    "resource": "clusterroles"
+  },
+  {
+    "verb": "escalate",
+    "group": "rbac.authorization.k8s.io",
+    "resource": "clusterroles"
+  },
+  {
+    "verb": "create",
+    "group": "rbac.authorization.k8s.io",
+    "resource": "clusterrolebindings"
+  },
+  {
+    "verb": "create",
+    "group": "apps",
+    "resource": "deployments"
+  }
+]

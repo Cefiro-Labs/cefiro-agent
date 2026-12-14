@@ -1,0 +1,27 @@
+# The exact shape of the mount-maintenance probe pod the agent creates
+# (agent/internal/mountmaintenance/helper.go, probePod). The chart builds the
+# probe ValidatingAdmissionPolicy from this file. Keep the agent's copy,
+# agent/internal/mountmaintenance/testdata/probe-pod-contract.yaml, identical:
+# the agent's tests compare probePod with it, and
+# tests/unit/test_helm_agent_probe_policy.py compares the two files.
+# Spec: docs/specs/mount-maintenance.md#probe-admission-policy.
+namePrefix: cefiro-mount-
+label: cefiro.io/cephx-mount-probe
+container: probe
+command:
+  - /usr/local/bin/cefiro-agent
+probeFlag: --cephx-mount-probe
+maxActiveDeadlineSeconds: 90
+hostPathVolumes:
+  - name: proc
+    path: /proc
+    mountPath: /host-proc
+  - name: sys
+    path: /sys
+    mountPath: /host-sys
+emptyDirVolumes:
+  - name: debug
+    mountPath: /debugfs
+addedCapabilities:
+  - SYS_ADMIN
+  - SYS_PTRACE

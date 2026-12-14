@@ -1,0 +1,351 @@
+{
+  "Bucket": {
+    "sources": [
+      "scan",
+      "watch"
+    ],
+    "namespaces": "cluster-scoped"
+  },
+  "BucketAccess": {
+    "sources": [
+      "scan",
+      "watch"
+    ],
+    "namespaces": "every namespace"
+  },
+  "BucketAccessClass": {
+    "sources": [
+      "scan",
+      "watch"
+    ],
+    "namespaces": "cluster-scoped"
+  },
+  "BucketClaim": {
+    "sources": [
+      "scan",
+      "watch"
+    ],
+    "namespaces": "every namespace"
+  },
+  "BucketClass": {
+    "sources": [
+      "scan",
+      "watch"
+    ],
+    "namespaces": "cluster-scoped"
+  },
+  "CSIAddonsNode": {
+    "sources": [
+      "scan",
+      "watch"
+    ],
+    "namespaces": "every namespace"
+  },
+  "CSIDriver": {
+    "sources": [
+      "scan",
+      "watch"
+    ],
+    "namespaces": "every namespace"
+  },
+  "CSIOperator": {
+    "sources": [
+      "scan",
+      "watch"
+    ],
+    "namespaces": "tracked namespaces"
+  },
+  "CSIOperatorConfig": {
+    "sources": [
+      "scan",
+      "watch"
+    ],
+    "namespaces": "every namespace"
+  },
+  "CefiroCapacityClusters": {
+    "sources": [
+      "capacity"
+    ],
+    "namespaces": "cluster-scoped"
+  },
+  "CephBlockPool": {
+    "sources": [
+      "scan",
+      "watch"
+    ],
+    "namespaces": "every namespace"
+  },
+  "CephBlockPoolRadosNamespace": {
+    "sources": [
+      "scan",
+      "watch"
+    ],
+    "namespaces": "every namespace"
+  },
+  "CephBucketNotification": {
+    "sources": [
+      "scan",
+      "watch"
+    ],
+    "namespaces": "every namespace"
+  },
+  "CephBucketTopic": {
+    "sources": [
+      "scan",
+      "watch"
+    ],
+    "namespaces": "every namespace"
+  },
+  "CephCOSIDriver": {
+    "sources": [
+      "scan",
+      "watch"
+    ],
+    "namespaces": "every namespace"
+  },
+  "CephClient": {
+    "sources": [
+      "scan",
+      "watch"
+    ],
+    "namespaces": "every namespace"
+  },
+  "CephCluster": {
+    "sources": [
+      "scan",
+      "watch"
+    ],
+    "namespaces": "tracked namespaces"
+  },
+  "CephConnection": {
+    "sources": [
+      "scan",
+      "watch"
+    ],
+    "namespaces": "every namespace"
+  },
+  "CephFilesystem": {
+    "sources": [
+      "scan",
+      "watch"
+    ],
+    "namespaces": "every namespace"
+  },
+  "CephFilesystemMirror": {
+    "sources": [
+      "scan",
+      "watch"
+    ],
+    "namespaces": "every namespace"
+  },
+  "CephFilesystemSubVolumeGroup": {
+    "sources": [
+      "scan",
+      "watch"
+    ],
+    "namespaces": "every namespace"
+  },
+  "CephObjectRealm": {
+    "sources": [
+      "scan",
+      "watch"
+    ],
+    "namespaces": "every namespace"
+  },
+  "CephObjectStore": {
+    "sources": [
+      "scan",
+      "watch"
+    ],
+    "namespaces": "every namespace"
+  },
+  "CephObjectStoreAccount": {
+    "sources": [
+      "scan",
+      "watch"
+    ],
+    "namespaces": "every namespace"
+  },
+  "CephObjectStoreUser": {
+    "sources": [
+      "scan",
+      "watch"
+    ],
+    "namespaces": "every namespace"
+  },
+  "CephObjectZone": {
+    "sources": [
+      "scan",
+      "watch"
+    ],
+    "namespaces": "every namespace"
+  },
+  "CephObjectZoneGroup": {
+    "sources": [
+      "scan",
+      "watch"
+    ],
+    "namespaces": "every namespace"
+  },
+  "CephRBDMirror": {
+    "sources": [
+      "scan",
+      "watch"
+    ],
+    "namespaces": "every namespace"
+  },
+  "ClientProfile": {
+    "sources": [
+      "scan",
+      "watch"
+    ],
+    "namespaces": "every namespace"
+  },
+  "ClientProfileMapping": {
+    "sources": [
+      "scan",
+      "watch"
+    ],
+    "namespaces": "every namespace"
+  },
+  "ConfigMap": {
+    "sources": [
+      "scan",
+      "watch"
+    ],
+    "namespaces": "every namespace",
+    "selector": "metadata.name=rook-ceph-operator-config"
+  },
+  "DaemonSet": {
+    "sources": [
+      "scan",
+      "watch"
+    ],
+    "namespaces": "tracked namespaces"
+  },
+  "Deployment": {
+    "sources": [
+      "scan",
+      "watch"
+    ],
+    "namespaces": "tracked namespaces"
+  },
+  "KubernetesEvent": {
+    "sources": [
+      "events"
+    ],
+    "namespaces": "tracked namespaces; allowlisted objects elsewhere"
+  },
+  "NetworkFence": {
+    "sources": [
+      "scan",
+      "watch"
+    ],
+    "namespaces": "cluster-scoped"
+  },
+  "Node": {
+    "sources": [
+      "scan",
+      "watch"
+    ],
+    "namespaces": "cluster-scoped"
+  },
+  "ObjectBucket": {
+    "sources": [
+      "scan",
+      "watch"
+    ],
+    "namespaces": "cluster-scoped"
+  },
+  "ObjectBucketClaim": {
+    "sources": [
+      "scan",
+      "watch"
+    ],
+    "namespaces": "every namespace"
+  },
+  "PersistentVolumeClaim": {
+    "sources": [
+      "scan",
+      "watch"
+    ],
+    "namespaces": "every namespace"
+  },
+  "Pod": {
+    "sources": [
+      "scan",
+      "watch"
+    ],
+    "namespaces": "tracked namespaces"
+  },
+  "RookOperator": {
+    "sources": [
+      "scan",
+      "watch"
+    ],
+    "namespaces": "tracked namespaces"
+  },
+  "StorageClass": {
+    "sources": [
+      "scan",
+      "watch"
+    ],
+    "namespaces": "cluster-scoped"
+  },
+  "VolumeGroupSnapshot": {
+    "sources": [
+      "scan",
+      "watch"
+    ],
+    "namespaces": "every namespace"
+  },
+  "VolumeGroupSnapshotClass": {
+    "sources": [
+      "scan",
+      "watch"
+    ],
+    "namespaces": "cluster-scoped"
+  },
+  "VolumeGroupSnapshotContent": {
+    "sources": [
+      "scan",
+      "watch"
+    ],
+    "namespaces": "cluster-scoped"
+  },
+  "VolumeReplication": {
+    "sources": [
+      "scan",
+      "watch"
+    ],
+    "namespaces": "every namespace"
+  },
+  "VolumeReplicationClass": {
+    "sources": [
+      "scan",
+      "watch"
+    ],
+    "namespaces": "cluster-scoped"
+  },
+  "VolumeSnapshot": {
+    "sources": [
+      "scan",
+      "watch"
+    ],
+    "namespaces": "every namespace"
+  },
+  "VolumeSnapshotClass": {
+    "sources": [
+      "scan",
+      "watch"
+    ],
+    "namespaces": "cluster-scoped"
+  },
+  "VolumeSnapshotContent": {
+    "sources": [
+      "scan",
+      "watch"
+    ],
+    "namespaces": "cluster-scoped"
+  }
+}

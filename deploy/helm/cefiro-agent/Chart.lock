@@ -1,0 +1,6 @@
+dependencies:
+- name: cefiro-common
+  repository: file://../cefiro-common
+  version: 0.1.0
+digest: sha256:a89a055e713aabb58200be4798a8439c421df0432a88c6ed4bed72089679646a
+generated: "2026-09-30T23:49:57.528532462Z"
