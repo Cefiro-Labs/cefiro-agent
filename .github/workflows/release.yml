@@ -43,7 +43,8 @@ jobs:
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ steps.resolve.outputs.tag }}
+          ref: refs/tags/${{ steps.resolve.outputs.tag }}
+          fetch-depth: 0
 
       - name: Extract and validate CHANGELOG entry
         env:
@@ -74,36 +75,32 @@ jobs:
           out.write_text(body + "\n", encoding="utf-8")
           PY
 
-      - name: Wait for signed OCI image digest on GHCR
+      - uses: azure/setup-helm@9bc31f4ebc9c6b171d7bfbaa5d006ae7abdb4310 # v5.0.1
+        with:
+          version: v4.3.0
+      - name: Check the published chart against the release receipt
         id: oci
         env:
           RELEASE_TAG: ${{ steps.resolve.outputs.tag }}
         run: |
           set -euo pipefail
-          digest=""
-          for attempt in $(seq 1 150); do
-            token="$(curl -fsSL "https://ghcr.io/token?scope=repository:cefiro-labs/cefiro-agent:pull" | python3 -c 'import json,sys; print(json.load(sys.stdin)["token"])')"
-            headers="$(curl -fsSI \
-              -H "Authorization: Bearer ${token}" \
-              -H "Accept: application/vnd.oci.image.index.v1+json, application/vnd.docker.distribution.manifest.list.v2+json, application/vnd.oci.image.manifest.v1+json" \
-              "https://ghcr.io/v2/cefiro-labs/cefiro-agent/manifests/${RELEASE_TAG}" 2>/dev/null || true)"
-            digest="$(printf '%s\n' "$headers" | awk 'tolower($1) == "docker-content-digest:" {print $2}' | tr -d '\r\n')"
-            if printf '%s\n' "$digest" | grep -Eq '^sha256:[0-9a-f]{64}$'; then
-              echo "Found ghcr.io/cefiro-labs/cefiro-agent:${RELEASE_TAG} -> ${digest}"
-              printf 'digest=%s\n' "$digest" >> "$GITHUB_OUTPUT"
-              exit 0
-            fi
-            echo "Attempt ${attempt}/150: ghcr.io/cefiro-labs/cefiro-agent:${RELEASE_TAG} not published yet; waiting 30s..."
-            sleep 30
-          done
-          echo "::error::Timed out waiting for ghcr.io/cefiro-labs/cefiro-agent:${RELEASE_TAG}. Re-run this workflow once upstream publication completes."
-          exit 1
+          annotation="$(git tag -l "$RELEASE_TAG" --format='%(contents)')"
+          chart="$(sed -n 's/^Chart-Version: //p' <<<"$annotation")"
+          digest="$(sed -n 's/^Image-Digest: //p' <<<"$annotation")"
+          [[ "$chart" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ && "$digest" =~ ^sha256:[0-9a-f]{64}$ ]] || {
+            echo "::error::Missing or invalid agent chart receipt on $RELEASE_TAG"
+            exit 1
+          }
+          metadata="$(helm show chart oci://ghcr.io/cefiro-labs/charts/cefiro-agent --version "$chart")"
+          grep -Eq "^[[:space:]]+cefiro.io/tested-image-digest: ['\"]?${digest}['\"]?$" <<<"$metadata"
+          printf 'digest=%s\nchart=%s\n' "$digest" "$chart" >> "$GITHUB_OUTPUT"
 
       - name: Build release notes
         env:
           RELEASE_TAG: ${{ steps.resolve.outputs.tag }}
           RELEASE_VERSION: ${{ steps.resolve.outputs.version }}
           IMAGE_DIGEST: ${{ steps.oci.outputs.digest }}
+          CHART_VERSION: ${{ steps.oci.outputs.chart }}
         run: |
           set -euo pipefail
           notes="$RUNNER_TEMP/release-notes.md"
@@ -118,7 +115,7 @@ jobs:
           \`\`\`bash
           helm upgrade --install cefiro-agent \\
             oci://ghcr.io/cefiro-labs/charts/cefiro-agent \\
-            --namespace cefiro-agent --create-namespace
+            --version "${CHART_VERSION}" --namespace cefiro-agent --create-namespace
           \`\`\`
 
           Verify the signed OCI image digest with Cosign:
