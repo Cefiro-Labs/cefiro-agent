@@ -202,6 +202,12 @@ RUN apt-get update \
     && apt-get upgrade -y \
     && apt-get install -y --no-install-recommends ca-certificates $(cat /usr/share/cefiro/native-packages.lock) \
     && rm -rf /var/lib/apt/lists/*
+# The fixed-UID agent needs no login or account editors (CVE-2026-150246).
+# Ubuntu marks login essential. libibverbs1 depends on adduser to create the
+# rdma group in postinst. Verify that step before purging the tools and keep
+# all package operations above this point: the final image is runtime-only.
+RUN getent group rdma >/dev/null \
+    && dpkg --purge --force-remove-essential --ignore-depends=adduser login passwd adduser
 COPY --from=compile /cefiro-agent /usr/local/bin/cefiro-agent
 # Fail the build for a missing ABI dependency, before shipping a crash-loop.
 RUN ldd /usr/local/bin/cefiro-agent > /tmp/agent-libraries \

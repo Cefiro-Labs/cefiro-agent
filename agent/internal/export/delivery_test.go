@@ -730,7 +730,11 @@ func TestHTTPJSONReachesAReceiverAsOneRecordPerEntry(t *testing.T) {
 				d.Labels.Add = map[string]string{"env": "lab", "message": "a label", "timestamp": "a label"}
 			}))
 			e.OfferLogs(offered)
-			require.Eventually(t, func() bool { records, _, _ := rc.got(); return len(records) >= n }, 5*time.Second, 5*time.Millisecond)
+			// The receiver records the last batch before the sender processes its response.
+			require.Eventually(t, func() bool {
+				s := stateOf(t, e, "h")
+				return s.Sent+s.Dropped == n
+			}, 5*time.Second, 5*time.Millisecond)
 			records, headers, violations := rc.got()
 			require.Empty(t, violations)
 			require.Len(t, records, n, "one record per entry")

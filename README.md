@@ -24,16 +24,28 @@ For vulnerability reporting guidelines, see [SECURITY.md](SECURITY.md). Full pro
 
 ## Installing with Helm
 
-Published chart archives include `cefiro-common` and pin immutable image tags:
+On a first install, open **Agents → Create agent** in Cefiro. Save the client
+ID and secret shown there as `AGENT_API_CLIENT_ID` and `AGENT_API_CLIENT_SECRET`
+in your shell. For a self-hosted installation, use the Helm command generated
+by the console so the agent connects to your installation's API host.
+
+Create the namespace if it does not exist. Create the Secret once, before
+installing the chart. Skip these steps on upgrades with existing credentials.
 
 ```bash
+kubectl create namespace cefiro-agent
 kubectl -n cefiro-agent create secret generic cefiro-agent-credentials \
-  --from-literal=AGENT_API_CLIENT_ID=<client-id> \
-  --from-literal=AGENT_API_CLIENT_SECRET=<client-secret>
+  --from-literal=AGENT_API_CLIENT_ID="${AGENT_API_CLIENT_ID:?Set the agent client ID}" \
+  --from-literal=AGENT_API_CLIENT_SECRET="${AGENT_API_CLIENT_SECRET:?Set the agent client secret}"
+```
 
+Published charts include `cefiro-common` and pin immutable images. For Cefiro
+Cloud, use the chart version from the console or the release notes.
+
+```bash
 helm upgrade --install cefiro-agent \
   oci://ghcr.io/cefiro-labs/charts/cefiro-agent \
-  --namespace cefiro-agent --create-namespace
+  --namespace cefiro-agent --version "${CHART_VERSION:?Set the chart version}"
 ```
 
 To render or install directly from this source checkout:
