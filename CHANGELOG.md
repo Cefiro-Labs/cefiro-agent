@@ -6,6 +6,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-17
+
+### Security
+
+- **Runtime-only image:** The final image no longer ships `login`, `passwd` or `adduser` (CVE-2026-150246). The agent runs with a fixed numeric UID (`65532`) and needs no account tools; the build checks that package setup finished before removing them.
+
+### Changed
+
+- **Installation instructions:** The README and the release notes explain how to create the `cefiro-agent` namespace and the `cefiro-agent-credentials` Secret on a first install, reuse them on upgrades, and use the console-generated command for self-hosted installations. `helm upgrade --install` now pins the chart version.
+- **Pinned releases:** Each GitHub Release is cut from an annotated tag that records the approved chart version and signed image digest. The release workflow checks that the published chart was tested against that digest, pins both in the installation and Cosign commands, and marks the release as the latest.
+- **License and project policy:** `LICENSE` is now the canonical Apache License 2.0 text, so GitHub and license scanners detect it as Apache-2.0 (it was reported as "Other"). The README shows the OpenSSF Best Practices passing badge, and `CONTRIBUTING.md` states that new functionality and fixes come with tests.
+
 ## [1.0.0] - 2026-12-14
 
 ### Added
@@ -22,5 +34,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Outbound-Only OAuth2 & Verified TLS Transport:** Mandatory verified HTTPS token requests (`OAuth2 client-credentials`) and TLS gRPC (`CommandStream`, `ReportChanges`, `ShipLogs`, `SubmitCommandResult`), with explicit `api.allowInsecureTransport=true` guardrails for local development only.
 - **Auditable Least-Privilege RBAC & Admission Policies:** Toggleable RBAC scopes (`rbac.operatorInstall.enabled`, `rbac.nodeProxy.enabled`, `rbac.readAllSecrets`, `mountMaintenance.enabled`, `nodeMaintenance.enabled`, `mirroring.peering.enabled`, `mirroring.failover.enabled`), static write-verb tests, and Kubernetes 1.30+ `ValidatingAdmissionPolicy` manifests (`rbac.workloadWritePolicy` and `mountMaintenance.admissionPolicy`).
 
-[Unreleased]: https://github.com/Cefiro-Labs/cefiro-agent/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/Cefiro-Labs/cefiro-agent/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/Cefiro-Labs/cefiro-agent/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/Cefiro-Labs/cefiro-agent/releases/tag/v1.0.0
