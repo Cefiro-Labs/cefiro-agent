@@ -12,8 +12,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/auth"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/services/connection"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/auth"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/services/connection"
 
 	"github.com/stretchr/testify/require"
 )

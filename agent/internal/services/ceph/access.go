@@ -3,8 +3,8 @@ package ceph
 import (
 	"slices"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/capacity"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/kube"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/capacity"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/kube"
 
 	"k8s.io/apimachinery/pkg/runtime/schema"
 )

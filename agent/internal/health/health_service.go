@@ -11,10 +11,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/config"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/logging"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/metrics"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/utils/background"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/config"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/logging"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/metrics"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/utils/background"
 )
 
 type HealthStatus string

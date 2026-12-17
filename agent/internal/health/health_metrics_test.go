@@ -10,8 +10,8 @@ import (
 	"testing/synctest"
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/config"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/metrics/metricstest"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/config"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/metrics/metricstest"
 
 	"github.com/stretchr/testify/require"
 )

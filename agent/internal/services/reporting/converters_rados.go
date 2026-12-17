@@ -6,12 +6,12 @@ import (
 	"fmt"
 	"strconv"
 
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/agentwire"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/resourcewire"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/agentwire"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/resourcewire"
 
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	v1 "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
+	v1 "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
 )
 
 // radosChangeSet is a RADOS set: upserts only. The collector never adds or

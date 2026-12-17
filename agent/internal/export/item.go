@@ -8,8 +8,8 @@ import (
 	"sort"
 	"strings"
 
-	pb "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/telemetryexport"
+	pb "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/telemetryexport"
 )
 
 // label is one name and value of an item, after the destination's transformation.

@@ -12,8 +12,8 @@ import (
 	"strings"
 	"time"
 
-	v1 "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/cephx"
+	v1 "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/cephx"
 	"github.com/google/uuid"
 	"golang.org/x/sync/semaphore"
 	corev1 "k8s.io/api/core/v1"

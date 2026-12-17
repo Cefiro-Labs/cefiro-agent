@@ -14,7 +14,7 @@ import (
 	"github.com/ceph/go-ceph/rados"
 	"github.com/ceph/go-ceph/rbd"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/cephcontract"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/cephcontract"
 )
 
 // snapshotImageNames lists the pool's CSI snapshot images (`csi-snap-*`),

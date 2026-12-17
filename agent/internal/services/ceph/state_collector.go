@@ -12,13 +12,13 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/capacity"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/kube"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/logging"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/metrics"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/agentwire"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/capacitywire"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/cephadmin"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/capacity"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/kube"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/logging"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/metrics"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/agentwire"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/capacitywire"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/cephadmin"
 )
 
 // Note: CephStateSnapshot and CephResourceChange are defined in state_types.go

@@ -1,6 +1,6 @@
 package ceph
 
-import "github.com/Cefiro-Labs/cefiro-agent/protocol/cephadmin"
+import "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/cephadmin"
 
 // radosOps are the canonical operations this package's RADOS executor runs:
 // the rgw_ operations belong to the HTTP executor class (agent/internal/rgwadmin).

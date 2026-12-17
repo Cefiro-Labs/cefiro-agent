@@ -4,6 +4,6 @@ description: Shared template helpers for the Cefiro charts (library chart; rende
 type: library
 version: 0.1.0
 kubeVersion: ">=1.25.0-0"
-home: https://github.com/Cefiro-Labs/cefiro-agent
+home: https://github.com/Cefiro-Labs/cefiro-storage-agent
 sources:
-  - https://github.com/Cefiro-Labs/cefiro-agent
+  - https://github.com/Cefiro-Labs/cefiro-storage-agent

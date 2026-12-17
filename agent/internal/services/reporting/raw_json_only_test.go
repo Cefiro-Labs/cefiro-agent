@@ -10,11 +10,11 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/discover/core"
-	v1 "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/changewire"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/pginventory"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/resourcewire"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/discover/core"
+	v1 "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/changewire"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/pginventory"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/resourcewire"
 
 	"github.com/stretchr/testify/require"
 	"google.golang.org/protobuf/proto"

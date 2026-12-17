@@ -34,6 +34,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Outbound-Only OAuth2 & Verified TLS Transport:** Mandatory verified HTTPS token requests (`OAuth2 client-credentials`) and TLS gRPC (`CommandStream`, `ReportChanges`, `ShipLogs`, `SubmitCommandResult`), with explicit `api.allowInsecureTransport=true` guardrails for local development only.
 - **Auditable Least-Privilege RBAC & Admission Policies:** Toggleable RBAC scopes (`rbac.operatorInstall.enabled`, `rbac.nodeProxy.enabled`, `rbac.readAllSecrets`, `mountMaintenance.enabled`, `nodeMaintenance.enabled`, `mirroring.peering.enabled`, `mirroring.failover.enabled`), static write-verb tests, and Kubernetes 1.30+ `ValidatingAdmissionPolicy` manifests (`rbac.workloadWritePolicy` and `mountMaintenance.admissionPolicy`).
 
-[Unreleased]: https://github.com/Cefiro-Labs/cefiro-agent/compare/v1.1.0...HEAD
-[1.1.0]: https://github.com/Cefiro-Labs/cefiro-agent/compare/v1.0.0...v1.1.0
-[1.0.0]: https://github.com/Cefiro-Labs/cefiro-agent/releases/tag/v1.0.0
+[Unreleased]: https://github.com/Cefiro-Labs/cefiro-storage-agent/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/Cefiro-Labs/cefiro-storage-agent/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/Cefiro-Labs/cefiro-storage-agent/releases/tag/v1.0.0

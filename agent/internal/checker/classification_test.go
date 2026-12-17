@@ -13,8 +13,8 @@ import (
 	"syscall"
 	"testing"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/config"
-	agenterrors "github.com/Cefiro-Labs/cefiro-agent/agent/internal/errors"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/config"
+	agenterrors "github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/errors"
 
 	"github.com/stretchr/testify/require"
 	authorizationv1 "k8s.io/api/authorization/v1"

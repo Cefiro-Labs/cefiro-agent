@@ -8,10 +8,10 @@ import (
 	"github.com/stretchr/testify/require"
 	"google.golang.org/grpc/metadata"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/discover/discoverers/eventbased"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/agentwire"
-	v1 "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/resourcepolicy"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/discover/discoverers/eventbased"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/agentwire"
+	v1 "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/resourcepolicy"
 )
 
 // docs/specs/rados-namespaces-and-subvolume-groups.md criterion 10: the agent

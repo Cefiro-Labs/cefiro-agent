@@ -9,8 +9,8 @@ import (
 	"testing"
 	"testing/synctest"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/kube"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/metrics/metricstest"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/kube"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/metrics/metricstest"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

@@ -1,10 +1,10 @@
 package commandstream
 
 import (
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/metrics/metricstest"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/services/streamutil"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/utils/background"
-	v1 "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/metrics/metricstest"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/services/streamutil"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/utils/background"
+	v1 "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
 	"context"
 	"errors"
 	"io"

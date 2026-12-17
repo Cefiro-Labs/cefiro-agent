@@ -11,8 +11,8 @@ import (
 	"k8s.io/apimachinery/pkg/runtime/schema"
 	"k8s.io/apimachinery/pkg/util/validation/field"
 
-	v1 "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/resourcepolicy"
+	v1 "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/resourcepolicy"
 )
 
 // docs/specs/partition-delegation.md, criterion 31, agent half in CI: the team's merge patch names the recorded UID

@@ -9,11 +9,11 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/config"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/discover/core"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/kube"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/logging"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/agentwire"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/config"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/discover/core"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/kube"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/logging"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/agentwire"
 
 	"github.com/prometheus/client_golang/prometheus"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"

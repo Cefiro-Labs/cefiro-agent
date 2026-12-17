@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/nodemaint"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/nodemaint"
 
 	"github.com/stretchr/testify/require"
 	corev1 "k8s.io/api/core/v1"

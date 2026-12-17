@@ -13,11 +13,11 @@ import (
 	"testing/synctest"
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/agentwire"
-	pb "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/agentwire"
+	pb "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/config"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/metrics/metricstest"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/config"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/metrics/metricstest"
 	"google.golang.org/grpc/metadata"
 
 	"github.com/stretchr/testify/assert"

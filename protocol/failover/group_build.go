@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/mirroring"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/mirroring"
 )
 
 // mirroringCapability is the capability of the mirroring read (mirroring.md).

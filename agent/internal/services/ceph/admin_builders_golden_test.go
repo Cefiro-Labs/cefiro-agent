@@ -12,7 +12,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/cephadmin"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/cephadmin"
 
 	"github.com/stretchr/testify/require"
 )

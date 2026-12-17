@@ -7,7 +7,7 @@ import (
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/kube"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/kube"
 )
 
 // absentLister answers every list with the kind's CRD being unknown, and confirms the absence or not.

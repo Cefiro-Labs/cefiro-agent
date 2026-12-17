@@ -20,7 +20,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/csiownership"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/csiownership"
 
 	"github.com/stretchr/testify/require"
 	apiextensionsfake "k8s.io/apiextensions-apiserver/pkg/client/clientset/clientset/fake"

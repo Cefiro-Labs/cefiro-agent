@@ -4,8 +4,8 @@ import (
 	"context"
 	"encoding/json"
 
-	v1 "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
-	wire "github.com/Cefiro-Labs/cefiro-agent/protocol/failover"
+	v1 "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
+	wire "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/failover"
 
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"

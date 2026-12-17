@@ -8,9 +8,9 @@ import (
 	"testing/synctest"
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/kube"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/services/commandstream"
-	v1 "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/kube"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/services/commandstream"
+	v1 "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
 
 	"github.com/stretchr/testify/require"
 	"google.golang.org/grpc"

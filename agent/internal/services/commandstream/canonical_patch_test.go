@@ -7,8 +7,8 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	v1 "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/resourcepolicy"
+	v1 "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/resourcepolicy"
 )
 
 // docs/specs/kubernetes-writes.md, criteria 49 and 50, on the agent: its

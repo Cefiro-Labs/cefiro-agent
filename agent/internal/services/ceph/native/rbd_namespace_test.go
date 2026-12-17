@@ -10,7 +10,7 @@ import (
 	"github.com/ceph/go-ceph/rbd"
 	"github.com/stretchr/testify/require"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/cephcontract"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/cephcontract"
 )
 
 // namespaceSeams fakes the pool open and the namespace seam, recording each

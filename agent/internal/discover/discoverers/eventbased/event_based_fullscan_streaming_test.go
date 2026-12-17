@@ -1,7 +1,7 @@
 package eventbased
 
 import (
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/discover/core"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/discover/core"
 	"context"
 	"fmt"
 	"io"
@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/config"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/config"
 
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 )

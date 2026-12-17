@@ -13,8 +13,8 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/kube"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/capacitywire"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/kube"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/capacitywire"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime/schema"

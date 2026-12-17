@@ -5,8 +5,8 @@ import (
 	"log/slog"
 	"testing"
 
-	v1 "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/cephadmin"
+	v1 "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/cephadmin"
 
 	"github.com/stretchr/testify/require"
 )

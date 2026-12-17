@@ -11,7 +11,7 @@ import (
 
 	"github.com/ceph/go-ceph/rados"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/cephcontract"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/cephcontract"
 )
 
 // rbdTrashPurge permanently removes trashed RBD images the way `rbd trash

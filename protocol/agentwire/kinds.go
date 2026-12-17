@@ -4,7 +4,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/capacitywire"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/capacitywire"
 )
 
 // KubernetesEventKind is the resource kind the agent reports core/v1 Events

@@ -9,7 +9,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/metrics"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/metrics"
 )
 
 // fs_subvolume_groups: the subvolume groups of every CephFS filesystem the

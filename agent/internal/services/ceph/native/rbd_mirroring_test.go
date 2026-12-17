@@ -8,7 +8,7 @@ import (
 	"github.com/ceph/go-ceph/rbd"
 	"github.com/stretchr/testify/require"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/cephcontract"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/cephcontract"
 )
 
 // Criterion 4 (mirroring): an image with no mirror status is not mirrored, and

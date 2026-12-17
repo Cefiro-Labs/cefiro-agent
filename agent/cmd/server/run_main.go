@@ -1,7 +1,7 @@
 package main
 
 import (
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/telemetry"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/telemetry"
 	"context"
 	"errors"
 	"io"
@@ -11,11 +11,11 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/auth"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/config"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/httpserver"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/k8s"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/logging"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/auth"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/config"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/httpserver"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/k8s"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/logging"
 
 	"k8s.io/client-go/kubernetes"
 	"k8s.io/client-go/rest"

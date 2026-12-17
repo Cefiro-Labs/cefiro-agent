@@ -10,7 +10,7 @@ import (
 
 	"github.com/ceph/go-ceph/rgw/admin"
 
-	api "github.com/Cefiro-Labs/cefiro-agent/protocol/rgwadmin"
+	api "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/rgwadmin"
 )
 
 // gatewayCodes maps go-ceph's exported error reasons to refusal codes (spec

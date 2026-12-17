@@ -4,8 +4,8 @@ import (
 	"context"
 	"encoding/json"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/cephcontract"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/metrics"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/cephcontract"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/metrics"
 )
 
 // rbd_namespaces: the RADOS namespaces of every RBD pool with librbd's pool

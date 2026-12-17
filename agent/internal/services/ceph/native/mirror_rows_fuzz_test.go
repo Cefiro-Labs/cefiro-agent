@@ -7,7 +7,7 @@ import (
 	"github.com/ceph/go-ceph/rbd"
 	"github.com/stretchr/testify/require"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/cephcontract"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/cephcontract"
 )
 
 // The native adapter's pure readers of what librbd hands back

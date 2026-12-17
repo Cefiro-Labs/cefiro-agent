@@ -5,7 +5,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/rgwadmin"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/rgwadmin"
 )
 
 func TestRemovalVerdict(t *testing.T) {

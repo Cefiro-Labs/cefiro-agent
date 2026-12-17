@@ -9,7 +9,7 @@ import (
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	api "github.com/Cefiro-Labs/cefiro-agent/protocol/rgwadmin"
+	api "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/rgwadmin"
 )
 
 // TestEveryRGWOperationHasOneExecutor: criterion 2 (the agent half). The

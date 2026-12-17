@@ -7,8 +7,8 @@ import (
 
 	"google.golang.org/protobuf/proto"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/metrics"
-	pb "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/metrics"
+	pb "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
 	"github.com/prometheus/prometheus/model/labels"
 	"github.com/prometheus/prometheus/storage"
 )

@@ -16,10 +16,10 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/cephcontract"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/cephcontract"
 
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/cephadmin"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/nodemaint"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/cephadmin"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/nodemaint"
 )
 
 const poolBooleanEnum = "enum:0|1"

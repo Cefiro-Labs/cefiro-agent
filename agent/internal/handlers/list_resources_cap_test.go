@@ -13,8 +13,8 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/kube"
-	pb "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/kube"
+	pb "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
 
 	"github.com/stretchr/testify/require"
 	apiextensionsfake "k8s.io/apiextensions-apiserver/pkg/client/clientset/clientset/fake"

@@ -4,7 +4,7 @@ Thank you for your interest in auditing and improving **Cefiro Agent**.
 
 ## Repository Mirror Model
 
-`https://github.com/Cefiro-Labs/cefiro-agent` is automatically synchronized from Cefiro Labs' upstream source repository so that the in-cluster agent, its wire protocol definitions, and its Helm chart remain open source and continuously auditable under the [Apache-2.0 license](LICENSE).
+`https://github.com/Cefiro-Labs/cefiro-storage-agent` is automatically synchronized from Cefiro Labs' upstream source repository so that the in-cluster agent, its wire protocol definitions, and its Helm chart remain open source and continuously auditable under the [Apache-2.0 license](LICENSE).
 
 ## Issues & Security Reports
 
@@ -22,7 +22,7 @@ Before submitting code changes, please run:
 
 ```bash
 cd protocol && go vet ./... && go test -count=1 ./...
-cd agent && CGO_ENABLED=0 pkgs=$(go list -e -f '{{.ImportPath}}{{range .Deps}} {{.}}{{end}}' ./... | awk -v n='github.com/Cefiro-Labs/cefiro-agent/agent/internal/services/ceph/native' '{for (i=1;i<=NF;i++) if ($i==n) next; print $1}') && go vet $pkgs && go test -short -count=1 $pkgs
+cd agent && CGO_ENABLED=0 pkgs=$(go list -e -f '{{.ImportPath}}{{range .Deps}} {{.}}{{end}}' ./... | awk -v n='github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/services/ceph/native' '{for (i=1;i<=NF;i++) if ($i==n) next; print $1}') && go vet $pkgs && go test -short -count=1 $pkgs
 helm dependency build deploy/helm/cefiro-agent
 helm lint deploy/helm/cefiro-agent
 ```

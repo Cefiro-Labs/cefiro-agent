@@ -8,10 +8,10 @@ import (
 	"google.golang.org/protobuf/types/known/structpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/discover/core"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/agentwire"
-	v1 "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/resourcewire"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/discover/core"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/agentwire"
+	v1 "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/resourcewire"
 )
 
 // ErrEmptyAfterConversion reports a non-empty batch whose resources were ALL

@@ -15,9 +15,9 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	agenterrors "github.com/Cefiro-Labs/cefiro-agent/agent/internal/errors"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/metrics"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/metrics/metricstest"
+	agenterrors "github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/errors"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/metrics"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/metrics/metricstest"
 )
 
 // panicSinks are the calls that count a recovered panic in

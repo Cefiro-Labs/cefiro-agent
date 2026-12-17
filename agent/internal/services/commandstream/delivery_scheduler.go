@@ -7,9 +7,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/retry"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/services/streamutil"
-	v1 "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/retry"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/services/streamutil"
+	v1 "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/proto"

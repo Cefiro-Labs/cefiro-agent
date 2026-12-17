@@ -6,10 +6,10 @@ import (
 	"slices"
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/chanutil"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/discover/core"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/metrics"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/agentwire"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/chanutil"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/discover/core"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/metrics"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/agentwire"
 
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime/schema"

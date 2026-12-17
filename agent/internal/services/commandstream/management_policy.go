@@ -1,8 +1,8 @@
 package commandstream
 
 import (
-	v1 "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/commandpolicy"
+	v1 "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/commandpolicy"
 	"context"
 	"fmt"
 	"log/slog"

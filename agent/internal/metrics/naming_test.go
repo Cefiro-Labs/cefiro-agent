@@ -25,10 +25,10 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/discover/core"
-	agenterrors "github.com/Cefiro-Labs/cefiro-agent/agent/internal/errors"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/metrics"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/scrapeconfig"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/discover/core"
+	agenterrors "github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/errors"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/metrics"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/scrapeconfig"
 )
 
 var promKinds = map[dto.MetricType]metrics.Kind{

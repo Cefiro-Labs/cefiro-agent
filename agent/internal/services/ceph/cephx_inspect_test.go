@@ -6,7 +6,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/cephx"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/cephx"
 
 	"github.com/stretchr/testify/require"
 )

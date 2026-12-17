@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/config"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/config"
 )
 
 // A full-scan source failure — whether a core kind or the Rook operator scan (a

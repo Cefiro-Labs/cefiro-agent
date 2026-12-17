@@ -10,10 +10,10 @@ import (
 	"testing/synctest"
 	"time"
 
-	v1 "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
+	v1 "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
 	"github.com/stretchr/testify/require"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/utils/background"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/utils/background"
 )
 
 func TestGenericDispatcherReachesOnlySelectedResourceOperations(t *testing.T) {

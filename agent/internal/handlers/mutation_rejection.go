@@ -3,8 +3,8 @@ package handlers
 import (
 	"errors"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/kube"
-	pb "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/kube"
+	pb "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
 	k8serrors "k8s.io/apimachinery/pkg/api/errors"
 )
 

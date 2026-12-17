@@ -8,11 +8,11 @@ import (
 	"testing"
 	"testing/synctest"
 
-	agenterrors "github.com/Cefiro-Labs/cefiro-agent/agent/internal/errors"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/handlers"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/kube"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/agentwire"
-	v1 "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
+	agenterrors "github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/errors"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/handlers"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/kube"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/agentwire"
+	v1 "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

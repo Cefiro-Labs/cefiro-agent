@@ -4,7 +4,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/discover/core"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/discover/core"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

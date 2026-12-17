@@ -8,8 +8,8 @@ import (
 
 	"github.com/ceph/go-ceph/rgw/admin"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/metrics"
-	api "github.com/Cefiro-Labs/cefiro-agent/protocol/rgwadmin"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/metrics"
+	api "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/rgwadmin"
 )
 
 const (

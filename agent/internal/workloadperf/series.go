@@ -5,8 +5,8 @@ import (
 	"slices"
 	"strings"
 
-	pb "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
-	wire "github.com/Cefiro-Labs/cefiro-agent/protocol/workloadperf"
+	pb "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
+	wire "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/workloadperf"
 
 	"github.com/prometheus/prometheus/model/value"
 )

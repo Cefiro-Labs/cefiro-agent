@@ -4,8 +4,8 @@ import (
 	"context"
 	"log/slog"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/services/ceph"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/utils/lifecycle"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/services/ceph"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/utils/lifecycle"
 )
 
 // newCephStack is the Ceph stack as one component group, in start order: the

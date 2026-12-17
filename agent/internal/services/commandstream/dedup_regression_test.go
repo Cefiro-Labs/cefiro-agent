@@ -1,7 +1,7 @@
 package commandstream
 
 import (
-	pb "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
+	pb "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
 	"context"
 	"fmt"
 	"google.golang.org/protobuf/proto"

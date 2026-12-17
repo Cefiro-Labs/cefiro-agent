@@ -17,8 +17,8 @@ import (
 	"k8s.io/client-go/rest"
 	"k8s.io/client-go/restmapper"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/logging"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/utils/background"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/logging"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/utils/background"
 )
 
 // Mapper provides a way to map GVKs to GVRs using the Discovery API.

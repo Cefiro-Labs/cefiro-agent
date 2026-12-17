@@ -6,7 +6,7 @@ import (
 
 	"github.com/ceph/go-ceph/rgw/admin"
 
-	api "github.com/Cefiro-Labs/cefiro-agent/protocol/rgwadmin"
+	api "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/rgwadmin"
 )
 
 // The projections below copy field by field from go-ceph's documents: nothing

@@ -12,8 +12,8 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/cephcontract"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/nodemaint"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/cephcontract"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/nodemaint"
 
 	"github.com/stretchr/testify/require"
 )

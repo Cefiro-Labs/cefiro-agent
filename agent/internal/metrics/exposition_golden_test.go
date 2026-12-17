@@ -13,9 +13,9 @@ import (
 	"github.com/prometheus/common/expfmt"
 	"github.com/stretchr/testify/require"
 
-	agenterrors "github.com/Cefiro-Labs/cefiro-agent/agent/internal/errors"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/metrics"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/specgolden"
+	agenterrors "github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/errors"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/metrics"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/specgolden"
 )
 
 // agentExposition is the text format /metrics serves for the families the

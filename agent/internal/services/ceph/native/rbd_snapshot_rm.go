@@ -12,7 +12,7 @@ import (
 
 	"github.com/ceph/go-ceph/rados"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/cephcontract"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/cephcontract"
 )
 
 // rbdSnapshotRemove deletes one CSI RBD snapshot. For kind "clone" it removes

@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/nodemaint"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/nodemaint"
 )
 
 type nodemaintFacts = nodemaint.CephFacts

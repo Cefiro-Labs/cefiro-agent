@@ -4,7 +4,7 @@ package metricbatch
 import (
 	"fmt"
 
-	pb "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
+	pb "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
 	"google.golang.org/protobuf/encoding/protowire"
 	"google.golang.org/protobuf/proto"
 )

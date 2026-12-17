@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/metrics"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/metrics"
 )
 
 // ErrorSeverity defines the severity level of an error

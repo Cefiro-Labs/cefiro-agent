@@ -1,8 +1,8 @@
 package reporting
 
 import (
-	pb "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/changewire"
+	pb "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/changewire"
 	"context"
 	"google.golang.org/protobuf/types/known/structpb"
 	"io"

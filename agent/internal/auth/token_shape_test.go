@@ -14,9 +14,9 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/config"
-	agenterrors "github.com/Cefiro-Labs/cefiro-agent/agent/internal/errors"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/agentwire"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/config"
+	agenterrors "github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/errors"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/agentwire"
 
 	"github.com/stretchr/testify/require"
 )

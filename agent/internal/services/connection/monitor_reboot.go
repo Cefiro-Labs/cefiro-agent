@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/errors"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/errors"
 )
 
 // monitorLoop is the main monitoring loop, until ctx (the run's, which Stop

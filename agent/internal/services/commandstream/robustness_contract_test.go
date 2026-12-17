@@ -1,7 +1,7 @@
 package commandstream
 
 import (
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/metrics/metricstest"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/metrics/metricstest"
 	"context"
 	"io"
 	"log/slog"
@@ -11,9 +11,9 @@ import (
 	"testing/synctest"
 	"time"
 
-	agenterrors "github.com/Cefiro-Labs/cefiro-agent/agent/internal/errors"
-	v1 "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/commandpolicy"
+	agenterrors "github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/errors"
+	v1 "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/commandpolicy"
 
 	"github.com/stretchr/testify/require"
 	"google.golang.org/protobuf/proto"

@@ -7,7 +7,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/metrics"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/metrics"
 )
 
 // The results of a connectivity reading: the `result` label of

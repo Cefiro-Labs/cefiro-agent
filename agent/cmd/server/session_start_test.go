@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/config"
-	v1 "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/config"
+	v1 "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
 
 	"github.com/stretchr/testify/require"
 	"google.golang.org/grpc"

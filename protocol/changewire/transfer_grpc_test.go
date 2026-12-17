@@ -1,8 +1,8 @@
 package changewire
 
 import (
-	v1 "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/resourcewire"
+	v1 "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/resourcewire"
 	"context"
 	"github.com/stretchr/testify/require"
 	"google.golang.org/grpc"

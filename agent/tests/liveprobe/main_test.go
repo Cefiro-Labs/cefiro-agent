@@ -7,8 +7,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	v1 "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/commandpolicy"
+	v1 "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/commandpolicy"
 )
 
 func TestControlRejectsBrowserAndRebindingRequests(t *testing.T) {

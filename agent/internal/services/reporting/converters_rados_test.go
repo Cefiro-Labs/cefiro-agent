@@ -6,10 +6,10 @@ import (
 	"log/slog"
 	"testing"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/discover/core"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/discover/core"
 
-	v1 "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/resourcewire"
+	v1 "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/resourcewire"
 
 	"github.com/stretchr/testify/require"
 )

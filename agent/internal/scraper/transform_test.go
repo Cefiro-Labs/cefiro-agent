@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/kubelet"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/scrapeconfig"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/kubelet"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/scrapeconfig"
 
 	"github.com/prometheus/client_golang/prometheus"
 	promconfig "github.com/prometheus/prometheus/config"

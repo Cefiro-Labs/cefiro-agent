@@ -16,8 +16,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/cephcontract"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/mirroring"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/cephcontract"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/mirroring"
 )
 
 // mirrorMock is a mock Ceph client that can read mirroring: raw namespace

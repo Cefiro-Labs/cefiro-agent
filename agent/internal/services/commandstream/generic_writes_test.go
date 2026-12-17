@@ -8,11 +8,11 @@ import (
 	"google.golang.org/grpc/metadata"
 	"google.golang.org/protobuf/proto"
 
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/agentwire"
-	v1 "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/resourcepolicy"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/agentwire"
+	v1 "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/resourcepolicy"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/metrics/metricstest"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/metrics/metricstest"
 )
 
 // Generic writes v2 (docs/specs/kubernetes-writes.md, criteria 44, 47, 48):

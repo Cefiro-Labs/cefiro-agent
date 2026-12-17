@@ -1,6 +1,6 @@
 package resourcepolicy
 
-import "github.com/Cefiro-Labs/cefiro-agent/protocol/agentwire"
+import "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/agentwire"
 
 // GroupKind names a custom resource kind by API group and Kind, the shape the
 // agents' kind availability is stored and exposed in.

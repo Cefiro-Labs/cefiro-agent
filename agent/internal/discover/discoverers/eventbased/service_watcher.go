@@ -6,10 +6,10 @@ import (
 	"log/slog"
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/discover/core"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/kube"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/retry"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/utils/background"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/discover/core"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/kube"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/retry"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/utils/background"
 
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime/schema"

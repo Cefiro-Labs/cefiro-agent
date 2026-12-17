@@ -46,10 +46,10 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/agentwire"
-	pb "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/agentwire"
+	pb "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/metrics"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/metrics"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/metadata"
 	"google.golang.org/grpc/status"
@@ -59,10 +59,10 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/client-go/kubernetes"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/cephstack"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/config"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/logging"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/utils/background"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/cephstack"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/config"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/logging"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/utils/background"
 )
 
 // maxLineBytes caps a single shipped log line. Anything longer is truncated:

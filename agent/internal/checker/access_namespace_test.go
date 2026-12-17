@@ -3,7 +3,7 @@ package checker
 import (
 	"testing"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/kube"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/kube"
 
 	"github.com/stretchr/testify/require"
 	authorizationv1 "k8s.io/api/authorization/v1"

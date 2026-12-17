@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"time"
 
-	agenterrors "github.com/Cefiro-Labs/cefiro-agent/agent/internal/errors"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/metrics"
+	agenterrors "github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/errors"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/metrics"
 )
 
 // Policy is one bounded or unbounded retry loop run by Do. Backoff gives the

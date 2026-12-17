@@ -1,6 +1,6 @@
 package handlers
 
-import pb "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
+import pb "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
 
 // ErrorResult builds a CommandResult carrying a generic ErrorResponse. Handlers
 // whose response type has no typed error field use this for validation and

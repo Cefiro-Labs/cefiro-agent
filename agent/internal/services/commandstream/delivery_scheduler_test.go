@@ -1,7 +1,7 @@
 package commandstream
 
 import (
-	v1 "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
+	v1 "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
 	"context"
 	"fmt"
 	"github.com/stretchr/testify/require"
@@ -14,7 +14,7 @@ import (
 	"testing/synctest"
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/utils/background"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/utils/background"
 )
 
 type selectiveDeliveryClient struct {

@@ -6,7 +6,7 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/agentwire"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/agentwire"
 )
 
 // The CephBucketTopic credential rule of the write scope: a topic endpoint

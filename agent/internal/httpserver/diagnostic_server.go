@@ -9,11 +9,11 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/cephcontract"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/health"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/logging"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/monitoring"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/ratelimit"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/cephcontract"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/health"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/logging"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/monitoring"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/ratelimit"
 )
 
 const (

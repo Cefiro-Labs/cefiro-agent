@@ -7,7 +7,7 @@ import (
 
 	"github.com/ceph/go-ceph/rgw/admin"
 
-	api "github.com/Cefiro-Labs/cefiro-agent/protocol/rgwadmin"
+	api "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/rgwadmin"
 )
 
 type operation func(ctx context.Context, s *session, args map[string]string) (api.Result, error)

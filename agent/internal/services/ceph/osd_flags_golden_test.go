@@ -5,7 +5,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/specgolden"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/specgolden"
 )
 
 // The cluster-wide OSD flags the agent lets an operator toggle, as a golden

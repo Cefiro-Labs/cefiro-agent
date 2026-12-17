@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/retry"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/retry"
 
 	"github.com/stretchr/testify/require"
 	"k8s.io/apimachinery/pkg/runtime/schema"

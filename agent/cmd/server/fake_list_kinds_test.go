@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/discover/discoverers/eventbased"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/discover/discoverers/eventbased"
 
 	"github.com/stretchr/testify/require"
 	"k8s.io/apimachinery/pkg/api/meta"

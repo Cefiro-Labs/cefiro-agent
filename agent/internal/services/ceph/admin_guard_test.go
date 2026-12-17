@@ -14,10 +14,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/cephcontract"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/handlers"
-	pb "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/cephadmin"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/cephcontract"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/handlers"
+	pb "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/cephadmin"
 
 	"github.com/stretchr/testify/require"
 )

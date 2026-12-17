@@ -2,11 +2,11 @@
 package commandpolicy
 
 import (
-	v1 "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/cephadmin"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/failover"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/mirroring"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/telemetryexport"
+	v1 "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/cephadmin"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/failover"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/mirroring"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/telemetryexport"
 )
 
 type Effect string

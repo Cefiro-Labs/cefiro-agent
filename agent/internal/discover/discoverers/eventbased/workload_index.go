@@ -1,14 +1,14 @@
 package eventbased
 
 import (
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/operatorcontainer"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/operatorcontainer"
 	"context"
 	"errors"
 	"fmt"
 	"strings"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/cephstack"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/kube"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/cephstack"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/kube"
 
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"

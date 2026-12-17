@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	api "github.com/Cefiro-Labs/cefiro-agent/protocol/rgwadmin"
+	api "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/rgwadmin"
 )
 
 // declared is the set of query parameters each request of the Catalog may

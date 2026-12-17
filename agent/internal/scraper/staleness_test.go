@@ -16,7 +16,7 @@ import (
 	"testing"
 	"time"
 
-	pb "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
+	pb "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
 
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/prometheus/common/model"

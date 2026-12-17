@@ -6,7 +6,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/capacitywire"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/capacitywire"
 )
 
 // computeDigest computes a SHA256 hash of the provided bytes.

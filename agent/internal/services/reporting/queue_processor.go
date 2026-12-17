@@ -1,9 +1,9 @@
 package reporting
 
 import (
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/agentwire"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/changewire"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/resourcewire"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/agentwire"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/changewire"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/resourcewire"
 	"context"
 	"errors"
 	"fmt"
@@ -14,12 +14,12 @@ import (
 
 	"google.golang.org/protobuf/proto"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/chanutil"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/config"
-	agenterrors "github.com/Cefiro-Labs/cefiro-agent/agent/internal/errors"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/metrics"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/services/streamutil"
-	v1 "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/chanutil"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/config"
+	agenterrors "github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/errors"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/metrics"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/services/streamutil"
+	v1 "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
 )
 
 // queueByteBudget bounds the bytes waiting in the in-memory queue: the

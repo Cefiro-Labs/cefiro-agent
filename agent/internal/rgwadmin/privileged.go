@@ -5,7 +5,7 @@ import (
 
 	"github.com/ceph/go-ceph/rgw/admin"
 
-	api "github.com/Cefiro-Labs/cefiro-agent/protocol/rgwadmin"
+	api "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/rgwadmin"
 )
 
 // target user as the executor read it just before a change.

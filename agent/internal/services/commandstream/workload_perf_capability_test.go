@@ -7,8 +7,8 @@ import (
 	"github.com/stretchr/testify/require"
 	"google.golang.org/grpc/metadata"
 
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/agentwire"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/workloadperf"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/agentwire"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/workloadperf"
 )
 
 // docs/specs/workload-performance.md criterion 10: every build runs the

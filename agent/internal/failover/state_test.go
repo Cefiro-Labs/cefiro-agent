@@ -4,14 +4,14 @@ import (
 	"encoding/json"
 	"testing"
 
-	wire "github.com/Cefiro-Labs/cefiro-agent/protocol/failover"
+	wire "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/failover"
 
 	"github.com/stretchr/testify/require"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime"
 	ktesting "k8s.io/client-go/testing"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/cephcontract"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/cephcontract"
 )
 
 // stateHarness is a side holding one claim and its replication in state, whose

@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	agenterrors "github.com/Cefiro-Labs/cefiro-agent/agent/internal/errors"
+	agenterrors "github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/errors"
 
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"

@@ -3,7 +3,7 @@ package core
 import (
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/resourcewire"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/resourcewire"
 )
 
 // ResourceIdentifier unique identifier for a resource

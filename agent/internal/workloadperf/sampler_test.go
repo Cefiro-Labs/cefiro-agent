@@ -6,10 +6,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/cephcontract"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/metricbatch"
-	pb "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
-	wire "github.com/Cefiro-Labs/cefiro-agent/protocol/workloadperf"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/cephcontract"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/metricbatch"
+	pb "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
+	wire "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/workloadperf"
 
 	"github.com/prometheus/prometheus/model/value"
 	"github.com/stretchr/testify/require"

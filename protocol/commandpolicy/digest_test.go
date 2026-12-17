@@ -4,7 +4,7 @@ import (
 	"testing"
 	"unicode/utf8"
 
-	v1 "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
+	v1 "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
 	"github.com/stretchr/testify/require"
 )
 

@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/rgwadmin"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/rgwadmin"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

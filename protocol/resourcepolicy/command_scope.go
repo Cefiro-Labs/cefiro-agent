@@ -9,11 +9,11 @@ import (
 
 	kyaml "k8s.io/apimachinery/pkg/util/yaml"
 
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/agentwire"
-	v1 "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/commandpolicy"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/failover"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/mirroring"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/agentwire"
+	v1 "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/commandpolicy"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/failover"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/mirroring"
 )
 
 // ErrOutsideCommandScope marks a Kubernetes write that no command may make,

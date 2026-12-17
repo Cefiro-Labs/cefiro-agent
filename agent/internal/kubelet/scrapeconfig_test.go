@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/scrapeconfig"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/scrapeconfig"
 
 	"github.com/prometheus/common/model"
 	promconfig "github.com/prometheus/prometheus/config"

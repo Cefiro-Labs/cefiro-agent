@@ -7,7 +7,7 @@ package eventbased
 import (
 	"strings"
 
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/failover"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/failover"
 
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime/schema"

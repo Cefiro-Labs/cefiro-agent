@@ -11,7 +11,7 @@ import (
 	"os"
 	"sync"
 
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/agentwire"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/agentwire"
 
 	"github.com/google/uuid"
 	"google.golang.org/grpc"

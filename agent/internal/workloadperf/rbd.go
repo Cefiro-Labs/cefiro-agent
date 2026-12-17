@@ -5,7 +5,7 @@ import (
 	"errors"
 	"strings"
 
-	wire "github.com/Cefiro-Labs/cefiro-agent/protocol/workloadperf"
+	wire "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/workloadperf"
 )
 
 // rbdSorts are the counters the agent asks rbd_support to sort its report by,

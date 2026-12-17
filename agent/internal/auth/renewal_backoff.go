@@ -1,8 +1,8 @@
 package auth
 
 import (
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/retry"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/agentwire"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/retry"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/agentwire"
 	"errors"
 	"fmt"
 	"golang.org/x/oauth2"

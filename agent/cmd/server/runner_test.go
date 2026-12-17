@@ -12,15 +12,15 @@ import (
 	"testing/synctest"
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/config"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/grpcutil"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/services/commandstream"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/services/connection"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/services/reporting"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/utils/lifecycle"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/config"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/grpcutil"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/services/commandstream"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/services/connection"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/services/reporting"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/utils/lifecycle"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/services/ceph"
-	v1 "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/services/ceph"
+	v1 "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

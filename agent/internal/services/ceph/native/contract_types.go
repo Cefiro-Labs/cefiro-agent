@@ -3,7 +3,7 @@
 // libraries. Everything else talks to a cephcontract.CephAdminClient.
 package native
 
-import "github.com/Cefiro-Labs/cefiro-agent/agent/internal/cephcontract"
+import "github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/cephcontract"
 
 // Aliases keep the adapter's signatures short.
 type (

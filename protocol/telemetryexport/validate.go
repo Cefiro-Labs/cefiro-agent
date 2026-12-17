@@ -11,7 +11,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/usererror"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/usererror"
 )
 
 // FieldError is a refusal of one field of a destination (criterion 10).

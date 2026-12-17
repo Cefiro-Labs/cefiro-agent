@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/specgolden"
-	wire "github.com/Cefiro-Labs/cefiro-agent/protocol/workloadperf"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/specgolden"
+	wire "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/workloadperf"
 )
 
 // docs/specs/workload-performance.md, criterion 4: the series one sample

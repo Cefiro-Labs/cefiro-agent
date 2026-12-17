@@ -11,7 +11,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/telemetryexport"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/telemetryexport"
 )
 
 // errTargetRefused is a dial to an address the exporter never connects to (criterion 33).

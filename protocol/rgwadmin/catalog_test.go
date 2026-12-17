@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/cephadmin"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/rgwadmin"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/cephadmin"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/rgwadmin"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

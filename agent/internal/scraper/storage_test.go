@@ -1,7 +1,7 @@
 package scraper
 
 import (
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/metricbatch"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/metricbatch"
 	"context"
 	"io"
 	"log/slog"
@@ -13,7 +13,7 @@ import (
 
 	"google.golang.org/protobuf/proto"
 
-	pb "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
+	pb "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
 
 	"github.com/prometheus/prometheus/model/labels"
 	"github.com/prometheus/prometheus/storage"

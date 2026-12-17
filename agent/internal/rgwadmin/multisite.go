@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	api "github.com/Cefiro-Labs/cefiro-agent/protocol/rgwadmin"
+	api "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/rgwadmin"
 )
 
 // The multisite read (docs/specs/rgw-admin-operations.md, multisite read; docs/specs/object-storage.md,

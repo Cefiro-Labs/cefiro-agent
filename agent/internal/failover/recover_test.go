@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	wire "github.com/Cefiro-Labs/cefiro-agent/protocol/failover"
+	wire "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/failover"
 
 	"github.com/stretchr/testify/require"
 	corev1 "k8s.io/api/core/v1"

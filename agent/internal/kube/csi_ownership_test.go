@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/csiownership"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/csiownership"
 	"github.com/stretchr/testify/require"
 	"k8s.io/apimachinery/pkg/api/meta"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"

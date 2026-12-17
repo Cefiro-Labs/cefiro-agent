@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/metrics/metricstest"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/metrics/metricstest"
 )
 
 // Point-in-time metrics must serve the LATEST recorded value (gauge

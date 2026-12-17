@@ -14,9 +14,9 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/cephcontract"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/cephcontract"
 
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/nodemaint"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/nodemaint"
 )
 
 // errnoEBUSY is what `osd|mon|mds ok-to-stop` answer, with the reason in the

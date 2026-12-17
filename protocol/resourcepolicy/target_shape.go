@@ -1,7 +1,7 @@
 package resourcepolicy
 
 import (
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/usererror"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/usererror"
 	"strings"
 
 	"k8s.io/apimachinery/pkg/util/validation"

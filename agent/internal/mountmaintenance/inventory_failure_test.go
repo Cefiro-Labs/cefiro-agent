@@ -5,7 +5,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/cephx"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/cephx"
 	"github.com/stretchr/testify/require"
 	corev1 "k8s.io/api/core/v1"
 	policyv1 "k8s.io/api/policy/v1"

@@ -5,10 +5,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/metricbatch"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/scraper"
-	v1 "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/telemetryexport"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/metricbatch"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/scraper"
+	v1 "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/telemetryexport"
 
 	"github.com/stretchr/testify/require"
 )

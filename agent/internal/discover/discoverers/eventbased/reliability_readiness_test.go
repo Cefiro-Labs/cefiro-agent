@@ -1,8 +1,8 @@
 package eventbased
 
 import (
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/config"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/discover/core"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/config"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/discover/core"
 	"context"
 	"github.com/stretchr/testify/require"
 	"io"

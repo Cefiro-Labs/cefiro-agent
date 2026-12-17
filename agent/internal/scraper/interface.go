@@ -3,7 +3,7 @@ package scraper
 import (
 	"context"
 
-	pb "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
+	pb "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
 )
 
 // ManagerInterface is what the command stream needs from the Prometheus scrape

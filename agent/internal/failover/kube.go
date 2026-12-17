@@ -5,8 +5,8 @@ import (
 	"errors"
 	"strings"
 
-	v1 "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
-	wire "github.com/Cefiro-Labs/cefiro-agent/protocol/failover"
+	v1 "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
+	wire "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/failover"
 
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	"k8s.io/apimachinery/pkg/api/meta"

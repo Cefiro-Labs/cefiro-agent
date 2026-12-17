@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/kubelet"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/kubelet"
 
 	"github.com/alecthomas/units"
 	"github.com/prometheus/common/model"

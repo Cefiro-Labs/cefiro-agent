@@ -3,14 +3,14 @@ package failover
 import (
 	"testing"
 
-	wire "github.com/Cefiro-Labs/cefiro-agent/protocol/failover"
+	wire "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/failover"
 
 	"github.com/stretchr/testify/require"
 	corev1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/cephcontract"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/cephcontract"
 )
 
 func daemonPod(name, app, ip string) *corev1.Pod {

@@ -9,15 +9,15 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/chanutil"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/config"
-	agenterrors "github.com/Cefiro-Labs/cefiro-agent/agent/internal/errors"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/handlers"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/kube"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/metrics"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/scraper"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/utils/background"
-	v1 "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/chanutil"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/config"
+	agenterrors "github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/errors"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/handlers"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/kube"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/metrics"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/scraper"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/utils/background"
+	v1 "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
 )
 
 // Service is the main coordinator for the command stream functionality

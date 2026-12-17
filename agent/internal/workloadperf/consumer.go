@@ -11,7 +11,7 @@ import (
 	"math"
 	"strings"
 
-	wire "github.com/Cefiro-Labs/cefiro-agent/protocol/workloadperf"
+	wire "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/workloadperf"
 )
 
 // Consumer is one RBD image or CephFS subvolume of one sample, with its rates.

@@ -14,8 +14,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/logging"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/metrics/metricstest"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/logging"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/metrics/metricstest"
 )
 
 // The structured logger renames slog's time field to "timestamp"; HandleError
@@ -140,7 +140,7 @@ func TestErrorHandler_HandleError(t *testing.T) {
 		// Two lines per frame ("func\n\tfile:line\n"), and the first frame is
 		// HandleError's caller.
 		assert.Equal(t, 2*maxStackDepth, strings.Count(stack, "\n"))
-		assert.True(t, strings.HasPrefix(stack, "github.com/Cefiro-Labs/cefiro-agent/agent/internal/errors.TestErrorHandler_HandleError."), stack)
+		assert.True(t, strings.HasPrefix(stack, "github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/errors.TestErrorHandler_HandleError."), stack)
 	})
 }
 

@@ -4,7 +4,7 @@ import (
 	"slices"
 	"sync"
 
-	v1 "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
+	v1 "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
 )
 
 // maxPoisonedScans bounds the broken scans remembered at once. Scans run one

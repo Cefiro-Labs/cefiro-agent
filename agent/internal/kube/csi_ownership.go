@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"slices"
 
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/csiownership"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/csiownership"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/types"

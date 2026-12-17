@@ -10,8 +10,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/cephcontract"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/mirroring"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/cephcontract"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/mirroring"
 )
 
 // The ceph_mirroring collection (docs/specs/mirroring.md, criteria 2 to 7):

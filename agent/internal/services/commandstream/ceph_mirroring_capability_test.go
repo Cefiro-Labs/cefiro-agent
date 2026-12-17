@@ -7,9 +7,9 @@ import (
 	"github.com/stretchr/testify/require"
 	"google.golang.org/grpc/metadata"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/discover/discoverers/eventbased"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/agentwire"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/mirroring"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/discover/discoverers/eventbased"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/agentwire"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/mirroring"
 )
 
 // docs/specs/mirroring.md criterion 7: the agent advertises ceph-mirroring-v1

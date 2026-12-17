@@ -18,8 +18,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/nodemaint"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/rgwadmin"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/nodemaint"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/rgwadmin"
 )
 
 const InvalidCrashRetentionMessage = "keep must be a positive whole number of days"

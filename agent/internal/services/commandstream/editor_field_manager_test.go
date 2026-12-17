@@ -18,9 +18,9 @@ import (
 	"k8s.io/client-go/kubernetes/scheme"
 	kt "k8s.io/client-go/testing"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/kube"
-	v1 "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/resourcepolicy"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/kube"
+	v1 "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/resourcepolicy"
 )
 
 // docs/specs/kubernetes-writes.md, criterion 52: the write's origin picks the

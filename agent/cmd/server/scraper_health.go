@@ -1,7 +1,7 @@
 package main
 
 import (
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/health"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/health"
 	"context"
 )
 

@@ -1,8 +1,8 @@
 package commandstream
 
 import (
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/services/streamutil"
-	v1 "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/services/streamutil"
+	v1 "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
 	"context"
 	"github.com/stretchr/testify/require"
 	"google.golang.org/grpc"

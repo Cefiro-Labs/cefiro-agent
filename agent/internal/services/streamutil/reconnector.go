@@ -9,9 +9,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/metrics"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/retry"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/agentwire"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/metrics"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/retry"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/agentwire"
 )
 
 // Reconnector serializes stream reconnection: at most one recovery loop in

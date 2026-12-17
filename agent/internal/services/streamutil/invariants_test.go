@@ -9,7 +9,7 @@ import (
 	"testing/synctest"
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/retry"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/retry"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

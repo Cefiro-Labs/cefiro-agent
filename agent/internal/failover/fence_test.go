@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	wire "github.com/Cefiro-Labs/cefiro-agent/protocol/failover"
+	wire "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/failover"
 
 	"github.com/stretchr/testify/require"
 	corev1 "k8s.io/api/core/v1"
@@ -14,7 +14,7 @@ import (
 	"k8s.io/apimachinery/pkg/types"
 	ktesting "k8s.io/client-go/testing"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/cephcontract"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/cephcontract"
 )
 
 func fenceInput() wire.Input { return wire.Input{Claims: []wire.ClaimInput{{Name: "data"}}} }

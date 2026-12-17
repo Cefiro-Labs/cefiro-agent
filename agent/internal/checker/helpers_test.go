@@ -6,7 +6,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/k8s/k8stest"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/k8s/k8stest"
 
 	authorizationv1 "k8s.io/api/authorization/v1"
 	"k8s.io/apimachinery/pkg/runtime"

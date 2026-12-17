@@ -1,11 +1,11 @@
-module github.com/Cefiro-Labs/cefiro-agent/agent
+module github.com/Cefiro-Labs/cefiro-storage-agent/agent
 
 go 1.26.0
 
 toolchain go1.27.5
 
 require (
-	github.com/Cefiro-Labs/cefiro-agent/protocol v0.0.0-00010101000000-000000000000
+	github.com/Cefiro-Labs/cefiro-storage-agent/protocol v0.0.0-00010101000000-000000000000
 	github.com/alecthomas/units v0.0.0-20240927000941-0f3dac36c52b
 	github.com/aws/aws-sdk-go-v2 v1.46.0
 	github.com/ceph/go-ceph v0.41.0
@@ -140,4 +140,4 @@ require (
 	sigs.k8s.io/yaml v1.6.0 // indirect
 )
 
-replace github.com/Cefiro-Labs/cefiro-agent/protocol => ../protocol
+replace github.com/Cefiro-Labs/cefiro-storage-agent/protocol => ../protocol

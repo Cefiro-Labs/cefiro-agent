@@ -19,9 +19,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/metricbatch"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/utils/background"
-	pb "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/metricbatch"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/utils/background"
+	pb "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
 
 	corev1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"

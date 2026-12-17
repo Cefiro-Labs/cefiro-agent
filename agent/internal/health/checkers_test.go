@@ -12,8 +12,8 @@ import (
 	"testing/synctest"
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/k8s/k8stest"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/saas"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/k8s/k8stest"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/saas"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

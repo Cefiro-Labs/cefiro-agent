@@ -6,14 +6,14 @@ import (
 	"testing"
 	"time"
 
-	v1 "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
-	wire "github.com/Cefiro-Labs/cefiro-agent/protocol/failover"
+	v1 "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
+	wire "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/failover"
 
 	"github.com/stretchr/testify/require"
 	corev1 "k8s.io/api/core/v1"
 	"k8s.io/apimachinery/pkg/runtime"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/cephcontract"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/cephcontract"
 )
 
 // Criterion 36: every refusal before a write sets not_started and writes

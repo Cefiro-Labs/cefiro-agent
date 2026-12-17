@@ -5,9 +5,9 @@ import (
 	"errors"
 	"log/slog"
 
-	pb "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/cephadmin"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/rgwadmin"
+	pb "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/cephadmin"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/rgwadmin"
 )
 
 // CephAdminExecutor runs an allow-listed native Ceph administrative command

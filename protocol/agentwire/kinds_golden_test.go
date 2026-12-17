@@ -3,7 +3,7 @@ package agentwire
 import (
 	"testing"
 
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/specgolden"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/specgolden"
 
 	"github.com/stretchr/testify/require"
 )

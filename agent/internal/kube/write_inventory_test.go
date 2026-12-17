@@ -41,12 +41,12 @@ type listedPackage struct {
 // operator-install probe's SelfSubjectAccessReviews, which persist nothing;
 // and the kubelet scraper's TokenRequest for its own ServiceAccount.
 var clientWriteAllowed = map[string]func(receiverPkg, verb string) bool{
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/kube":             func(string, string) bool { return true },
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/handlers":         func(string, string) bool { return true },
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/mountmaintenance": func(string, string) bool { return true },
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/kube":             func(string, string) bool { return true },
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/handlers":         func(string, string) bool { return true },
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/mountmaintenance": func(string, string) bool { return true },
 	// Node maintenance writes its journal ConfigMap (create, update), the
 	// node's cordon (patch) and the drain's evictions, and nothing else.
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/nodemaintenance": func(receiverPkg, verb string) bool {
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/nodemaintenance": func(receiverPkg, verb string) bool {
 		switch receiverPkg {
 		case "k8s.io/client-go/kubernetes/typed/core/v1":
 			return verb == "Create" || verb == "Update" || verb == "Patch"
@@ -58,7 +58,7 @@ var clientWriteAllowed = map[string]func(receiverPkg, verb string) bool{
 	// Mirror peering writes the peer Secret of a pairing (create, and delete by
 	// UID) and patches the destination pool (docs/specs/mirroring.md, criteria
 	// 24, 25 and 30), and nothing else.
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/mirroring": func(receiverPkg, verb string) bool {
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/mirroring": func(receiverPkg, verb string) bool {
 		switch receiverPkg {
 		case "k8s.io/client-go/kubernetes/typed/core/v1":
 			return verb == "Create" || verb == "Delete"
@@ -71,7 +71,7 @@ var clientWriteAllowed = map[string]func(receiverPkg, verb string) bool{
 	// profile mappings and fences of its own request, the PersistentVolume and
 	// claim of a recovery (docs/specs/mirroring-failover.md, criterion 36), and
 	// nothing else.
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/failover": func(receiverPkg, verb string) bool {
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/failover": func(receiverPkg, verb string) bool {
 		switch receiverPkg {
 		case "k8s.io/client-go/kubernetes/typed/core/v1":
 			return verb == "Create"
@@ -80,17 +80,17 @@ var clientWriteAllowed = map[string]func(receiverPkg, verb string) bool{
 		}
 		return false
 	},
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/checker": func(receiverPkg, verb string) bool {
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/checker": func(receiverPkg, verb string) bool {
 		return receiverPkg == "k8s.io/client-go/kubernetes/typed/authorization/v1" && verb == "Create"
 	},
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/kubelet": func(receiverPkg, verb string) bool {
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/kubelet": func(receiverPkg, verb string) bool {
 		return receiverPkg == "k8s.io/client-go/kubernetes/typed/core/v1" && verb == "CreateToken"
 	},
 }
 
 // cgoPackages need cgo to build: the go-ceph adapter and the entrypoint that
 // wires it. Only they may be checked partially, and only with cgo disabled.
-var cgoPackages = map[string]bool{"github.com/Cefiro-Labs/cefiro-agent/agent/internal/services/ceph/native": true, "github.com/Cefiro-Labs/cefiro-agent/agent/cmd/server": true}
+var cgoPackages = map[string]bool{"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/services/ceph/native": true, "github.com/Cefiro-Labs/cefiro-storage-agent/agent/cmd/server": true}
 
 // kubernetesClientPackage reports whether path holds a Kubernetes API client:
 // client-go's typed, generic, dynamic, metadata, scale and REST clients, any
@@ -211,7 +211,7 @@ func TestOnlyAllowedPackagesCallClientGoWriteVerbs(t *testing.T) {
 	checked := 0
 	for _, pkg := range pkgs {
 		files := append(slices.Clone(pkg.GoFiles), pkg.CgoFiles...)
-		if pkg.Module == nil || pkg.Module.Path != "github.com/Cefiro-Labs/cefiro-agent/agent" || len(files) == 0 {
+		if pkg.Module == nil || pkg.Module.Path != "github.com/Cefiro-Labs/cefiro-storage-agent/agent" || len(files) == 0 {
 			continue
 		}
 		var syntax []*ast.File

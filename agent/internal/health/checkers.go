@@ -10,9 +10,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/auth"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/k8s"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/saas"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/auth"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/k8s"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/saas"
 
 	"k8s.io/client-go/kubernetes"
 )

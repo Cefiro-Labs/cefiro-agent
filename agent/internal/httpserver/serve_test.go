@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/cephcontract"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/cephcontract"
 
 	dto "github.com/prometheus/client_model/go"
 	"github.com/stretchr/testify/assert"

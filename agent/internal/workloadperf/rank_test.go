@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"testing"
 
-	wire "github.com/Cefiro-Labs/cefiro-agent/protocol/workloadperf"
+	wire "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/workloadperf"
 
 	"github.com/stretchr/testify/require"
 )

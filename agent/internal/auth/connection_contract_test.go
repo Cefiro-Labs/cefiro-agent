@@ -13,8 +13,8 @@ import (
 	"testing/synctest"
 	"time"
 
-	agenterrors "github.com/Cefiro-Labs/cefiro-agent/agent/internal/errors"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/agentwire"
+	agenterrors "github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/errors"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/agentwire"
 
 	"github.com/stretchr/testify/require"
 	"golang.org/x/oauth2"

@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/retry"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/retry"
 )
 
 // managerDependencies are fixed when a manager is constructed. Each manager owns

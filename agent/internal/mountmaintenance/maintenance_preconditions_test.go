@@ -1,7 +1,7 @@
 package mountmaintenance
 
 import (
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/cephx"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/cephx"
 	"context"
 	"errors"
 	"github.com/stretchr/testify/require"

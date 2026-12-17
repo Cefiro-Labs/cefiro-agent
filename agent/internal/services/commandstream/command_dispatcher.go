@@ -1,16 +1,16 @@
 package commandstream
 
 import (
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/agentwire"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/cephadmin"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/cephx"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/commandpolicy"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/failover"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/mirroring"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/nodemaint"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/resourcepolicy"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/telemetry"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/workloadperf"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/agentwire"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/cephadmin"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/cephx"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/commandpolicy"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/failover"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/mirroring"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/nodemaint"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/resourcepolicy"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/telemetry"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/workloadperf"
 	"context"
 	"errors"
 	"fmt"
@@ -23,13 +23,13 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/handlers"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/kube"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/metrics"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/scraper"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/utils/background"
-	v1 "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/telemetryexport"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/handlers"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/kube"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/metrics"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/scraper"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/utils/background"
+	v1 "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/telemetryexport"
 )
 
 // CommandDispatcher routes each command to its handler, bounded by its

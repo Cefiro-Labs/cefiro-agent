@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/capacitywire"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/capacitywire"
 
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/require"

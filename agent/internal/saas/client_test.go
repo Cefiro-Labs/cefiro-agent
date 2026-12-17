@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/grpcutil"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/grpcutil"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

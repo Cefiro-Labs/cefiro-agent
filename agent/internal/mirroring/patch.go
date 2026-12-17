@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/mirroring"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/mirroring"
 
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 )

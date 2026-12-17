@@ -3,8 +3,8 @@ package agentwire
 import (
 	"slices"
 
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/capacitywire"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/mirroring"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/capacitywire"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/mirroring"
 )
 
 // RadosShape is how the agent's converter turns one collector payload into

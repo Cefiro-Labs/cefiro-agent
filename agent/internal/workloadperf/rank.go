@@ -4,7 +4,7 @@ import (
 	"cmp"
 	"slices"
 
-	wire "github.com/Cefiro-Labs/cefiro-agent/protocol/workloadperf"
+	wire "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/workloadperf"
 )
 
 // Rank keeps, of one source's candidates, the TopN highest by IOPS, by

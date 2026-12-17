@@ -1,7 +1,7 @@
 package resourcewire
 
 import (
-	v1 "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
+	v1 "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
 	"encoding/json"
 	"github.com/stretchr/testify/require"
 	"testing"

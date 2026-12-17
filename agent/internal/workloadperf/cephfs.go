@@ -5,7 +5,7 @@ import (
 	"path"
 	"strings"
 
-	wire "github.com/Cefiro-Labs/cefiro-agent/protocol/workloadperf"
+	wire "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/workloadperf"
 )
 
 // The CephFS commands: `fs ls` (a monitor command) says whether a filesystem

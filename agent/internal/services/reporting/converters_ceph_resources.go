@@ -2,11 +2,11 @@
 package reporting
 
 import (
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/resourcewire"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/resourcewire"
 	"encoding/json"
 	"fmt"
 
-	v1 "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
+	v1 "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
 )
 
 // buildRadosPoolChanges builds one ResourceChange per pool, named by its

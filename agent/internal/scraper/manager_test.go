@@ -1,7 +1,7 @@
 package scraper
 
 import (
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/metricbatch"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/metricbatch"
 	"context"
 	"errors"
 	"io"
@@ -11,7 +11,7 @@ import (
 	"testing/synctest"
 	"time"
 
-	pb "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
+	pb "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
 
 	promconfig "github.com/prometheus/prometheus/config"
 	"github.com/prometheus/prometheus/discovery"

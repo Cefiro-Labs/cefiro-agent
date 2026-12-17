@@ -6,7 +6,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/logging"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/logging"
 
 	authorizationv1 "k8s.io/api/authorization/v1"
 	authorizationv1client "k8s.io/client-go/kubernetes/typed/authorization/v1"

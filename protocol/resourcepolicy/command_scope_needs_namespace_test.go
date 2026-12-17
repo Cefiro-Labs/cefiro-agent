@@ -3,8 +3,8 @@ package resourcepolicy
 import (
 	"testing"
 
-	v1 "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/rgwadmin"
+	v1 "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/rgwadmin"
 )
 
 // docs/specs/kubernetes-writes.md, criterion 77: NeedsAgentNamespace names the

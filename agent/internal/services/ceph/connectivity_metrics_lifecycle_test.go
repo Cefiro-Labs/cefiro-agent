@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/metrics/metricstest"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/metrics/metricstest"
 )
 
 func assertCurrentNamespaceReadings(t *testing.T, g *metricstest.Gatherer, wantNamespace string) {

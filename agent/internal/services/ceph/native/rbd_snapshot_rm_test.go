@@ -10,7 +10,7 @@ import (
 	"github.com/ceph/go-ceph/rados"
 	"github.com/stretchr/testify/require"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/cephcontract"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/cephcontract"
 )
 
 // codedErr mimics go-ceph's errutil errors: matching happens through the

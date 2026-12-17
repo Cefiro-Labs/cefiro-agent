@@ -9,14 +9,14 @@ import (
 	"sync"
 	"unicode/utf8"
 
-	v1 "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
-	wire "github.com/Cefiro-Labs/cefiro-agent/protocol/failover"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/resourcepolicy"
+	v1 "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
+	wire "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/failover"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/resourcepolicy"
 
 	"k8s.io/client-go/dynamic"
 	"k8s.io/client-go/kubernetes"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/cephcontract"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/cephcontract"
 )
 
 // Ceph opens the connection of one request to the namespace's cluster: the Ceph

@@ -19,8 +19,8 @@ import (
 	"testing"
 	"time"
 
-	pb "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/telemetryexport"
+	pb "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/telemetryexport"
 
 	"github.com/stretchr/testify/require"
 )

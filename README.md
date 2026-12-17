@@ -64,7 +64,7 @@ Unit tests that do not link `librados` (`internal/services/ceph/native` and `cmd
 
 ```bash
 cd protocol && go vet ./... && go test -count=1 ./...
-cd agent && CGO_ENABLED=0 pkgs=$(go list -e -f '{{.ImportPath}}{{range .Deps}} {{.}}{{end}}' ./... | awk -v n='github.com/Cefiro-Labs/cefiro-agent/agent/internal/services/ceph/native' '{for (i=1;i<=NF;i++) if ($i==n) next; print $1}') && go vet $pkgs && go test -count=1 $pkgs
+cd agent && CGO_ENABLED=0 pkgs=$(go list -e -f '{{.ImportPath}}{{range .Deps}} {{.}}{{end}}' ./... | awk -v n='github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/services/ceph/native' '{for (i=1;i<=NF;i++) if ($i==n) next; print $1}') && go vet $pkgs && go test -count=1 $pkgs
 ```
 
 Full native Ceph (`-tags ceph`) tests—including `cmd/server` and `internal/services/ceph/native`—and runtime image builds run inside Docker using `Dockerfile`:
@@ -78,4 +78,4 @@ docker build --target runtime-ceph-debian -t cefiro-agent:local .
 
 ## Contributing and mirror notice
 
-`Cefiro-Labs/cefiro-agent` is automatically synchronized from Cefiro Labs' upstream source repository. See [CHANGELOG.md](CHANGELOG.md) for release history, [CONTRIBUTING.md](CONTRIBUTING.md) for how to report issues or propose changes, and [LICENSE](LICENSE) and [NOTICE](NOTICE) for licensing terms.
+`Cefiro-Labs/cefiro-storage-agent` is automatically synchronized from Cefiro Labs' upstream source repository. See [CHANGELOG.md](CHANGELOG.md) for release history, [CONTRIBUTING.md](CONTRIBUTING.md) for how to report issues or propose changes, and [LICENSE](LICENSE) and [NOTICE](NOTICE) for licensing terms.

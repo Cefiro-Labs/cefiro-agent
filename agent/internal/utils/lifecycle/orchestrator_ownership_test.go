@@ -12,8 +12,8 @@ import (
 	"testing/synctest"
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/httpserver"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/scraper"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/httpserver"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/scraper"
 
 	dto "github.com/prometheus/client_model/go"
 	"github.com/stretchr/testify/require"

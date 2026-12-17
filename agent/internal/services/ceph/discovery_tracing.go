@@ -3,7 +3,7 @@ package ceph
 import (
 	"context"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/cephcontract"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/cephcontract"
 )
 
 // This wrapper lives for one collection only. Never cache its context together

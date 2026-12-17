@@ -11,7 +11,7 @@ import (
 	"fmt"
 	"slices"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/cephcontract"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/cephcontract"
 )
 
 // removeCephFSSnapshot resolves the subvolume group holding the snapshot and

@@ -11,7 +11,7 @@ import (
 
 	"github.com/ceph/go-ceph/rados"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/cephcontract"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/cephcontract"
 )
 
 // rbdPoolInventory opens an IoContext on poolName and reads its pool-level RBD

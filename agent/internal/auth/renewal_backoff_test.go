@@ -1,7 +1,7 @@
 package auth
 
 import (
-	agenterrors "github.com/Cefiro-Labs/cefiro-agent/agent/internal/errors"
+	agenterrors "github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/errors"
 	"context"
 	"fmt"
 	"github.com/stretchr/testify/require"

@@ -6,8 +6,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/k8s"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/retry"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/k8s"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/retry"
 )
 
 const (

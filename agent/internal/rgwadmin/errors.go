@@ -3,7 +3,7 @@ package rgwadmin
 import (
 	"errors"
 
-	api "github.com/Cefiro-Labs/cefiro-agent/protocol/rgwadmin"
+	api "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/rgwadmin"
 )
 
 // Error is the only error the executor returns: a refusal code of the spec's

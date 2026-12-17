@@ -1,6 +1,6 @@
 package ceph
 
-import "github.com/Cefiro-Labs/cefiro-agent/agent/internal/cephcontract"
+import "github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/cephcontract"
 
 // Short names for the cephcontract types this package's code uses. The
 // native adapter keeps its own (native/contract_types.go); the aliases only

@@ -8,11 +8,11 @@ import (
 	"slices"
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/cephcontract"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/metricbatch"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/utils/background"
-	pb "github.com/Cefiro-Labs/cefiro-agent/protocol/api/v1"
-	wire "github.com/Cefiro-Labs/cefiro-agent/protocol/workloadperf"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/cephcontract"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/metricbatch"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/utils/background"
+	pb "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/api/v1"
+	wire "github.com/Cefiro-Labs/cefiro-storage-agent/protocol/workloadperf"
 )
 
 // NamespaceBudget bounds one Ceph namespace's sample (D6): the commands not

@@ -1,7 +1,7 @@
 package ceph
 
 import (
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/cephx"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/cephx"
 	"encoding/json"
 	"github.com/stretchr/testify/require"
 	"testing"

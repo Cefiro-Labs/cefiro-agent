@@ -6,7 +6,7 @@ import (
 	"log/slog"
 	"testing"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/config"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/config"
 
 	a "k8s.io/api/authorization/v1"
 )

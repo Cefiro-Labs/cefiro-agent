@@ -6,9 +6,9 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/chanutil"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/discover/core"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/utils/background"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/chanutil"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/discover/core"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/utils/background"
 )
 
 // runRecovered runs one loop iteration or one watch event, recovering a panic

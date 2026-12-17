@@ -8,9 +8,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/grpcutil"
-	"github.com/Cefiro-Labs/cefiro-agent/agent/internal/instance"
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/agentwire"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/grpcutil"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/instance"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/agentwire"
 
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/connectivity"

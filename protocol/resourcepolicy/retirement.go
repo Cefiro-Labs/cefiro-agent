@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/Cefiro-Labs/cefiro-agent/protocol/agentwire"
+	"github.com/Cefiro-Labs/cefiro-storage-agent/protocol/agentwire"
 )
 
 // The retirement of an unrecoverable Ceph cluster (docs/specs/cluster-retirement.md):
