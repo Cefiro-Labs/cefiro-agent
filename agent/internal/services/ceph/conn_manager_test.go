@@ -212,7 +212,7 @@ func (c *crdAbsentRM) WatchResources(ctx context.Context, gvk schema.GroupVersio
 }
 
 // cephManagerReadings are the manager's series as the agent exports them:
-// the open watches (cefiro_agent_ceph_watchers_active, summed over namespaces
+// the open watches (cefiro_storage_agent_ceph_watchers_active, summed over namespaces
 // and kinds), the parse errors by "kind/reason" and the material updates.
 type cephManagerReadings struct {
 	watchersActive int64
@@ -223,9 +223,9 @@ type cephManagerReadings struct {
 func readCephManagerMetrics(t *testing.T, g *metricstest.Gatherer) cephManagerReadings {
 	t.Helper()
 	got := cephManagerReadings{parseErrors: map[string]int64{}}
-	got.watchersActive = int64(g.Counter("cefiro_agent_ceph_watchers_active"))
-	got.connUpdates = int64(g.Counter("cefiro_agent_ceph_conninfo_updates_total"))
-	for _, s := range g.Series("cefiro_agent_ceph_parse_errors_total") {
+	got.watchersActive = int64(g.Counter("cefiro_storage_agent_ceph_watchers_active"))
+	got.connUpdates = int64(g.Counter("cefiro_storage_agent_ceph_conninfo_updates_total"))
+	for _, s := range g.Series("cefiro_storage_agent_ceph_parse_errors_total") {
 		got.parseErrors[s.Labels["kind"]+"/"+s.Labels["reason"]] += int64(s.Value)
 	}
 	return got

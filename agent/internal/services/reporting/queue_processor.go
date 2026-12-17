@@ -289,7 +289,7 @@ func (qp *QueueProcessor) processQueuedChangeSetRecovering(ctx context.Context, 
 		}
 		keepRunning = false
 		// Logged with its stack and counted in
-		// cefiro_agent_panics_total{component="reporting",operation="sendWorker"}
+		// cefiro_storage_agent_panics_total{component="reporting",operation="sendWorker"}
 		// (a nil handler too).
 		qp.errorHandler.HandlePanic(ctx, recovered, "reporting", "sendWorker")
 		qp.markCycleBroken(changeSet)

@@ -16,7 +16,7 @@ import (
 	"k8s.io/client-go/dynamic"
 )
 
-const fieldManager = "cefiro-agent"
+const fieldManager = "cefiro-storage-agent"
 
 var (
 	replicationGVR      = schema.GroupVersionResource{Group: wire.ReplicationGroup, Version: wire.ReplicationVersion, Resource: wire.VolumeReplicationResource}

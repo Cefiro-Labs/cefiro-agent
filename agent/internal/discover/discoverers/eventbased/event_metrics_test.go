@@ -45,7 +45,7 @@ func discoverSeries(t *testing.T, family string, labels map[string]string) float
 }
 
 func delivered(t *testing.T, source, changeType string) float64 {
-	return discoverSeries(t, "cefiro_agent_discover_events_total", map[string]string{"source": source, "type": changeType})
+	return discoverSeries(t, "cefiro_storage_agent_discover_events_total", map[string]string{"source": source, "type": changeType})
 }
 
 func rows(n int) []core.ResourceChange {
@@ -100,7 +100,7 @@ func TestEventsTotalCountsDeliveredRows(t *testing.T) {
 }
 
 func fullScans(t *testing.T, result string) float64 {
-	return discoverSeries(t, "cefiro_agent_discover_full_scan_seconds", map[string]string{"result": result})
+	return discoverSeries(t, "cefiro_storage_agent_discover_full_scan_seconds", map[string]string{"result": result})
 }
 
 // Spec: docs/specs/agent-metrics.md criterion 11. The initial scan, the

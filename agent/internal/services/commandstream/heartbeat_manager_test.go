@@ -162,7 +162,7 @@ func TestHeartbeatManager_RecordsMetrics(t *testing.T) {
 		synctest.Wait()
 		require.Equal(t, 2, sender.CallCount())
 
-		require.EqualValues(t, 1, g.Counter("cefiro_agent_connection_heartbeats_total"), "sent heartbeats")
-		require.EqualValues(t, 1, g.Counter("cefiro_agent_connection_heartbeat_failures_total"), "failed heartbeats")
+		require.EqualValues(t, 1, g.Counter("cefiro_storage_agent_connection_heartbeats_total"), "sent heartbeats")
+		require.EqualValues(t, 1, g.Counter("cefiro_storage_agent_connection_heartbeat_failures_total"), "failed heartbeats")
 	})
 }

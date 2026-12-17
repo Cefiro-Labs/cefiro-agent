@@ -142,7 +142,7 @@ func TestService_ReportRadosChangeWhenRunning(t *testing.T) {
 func TestService_ReportRadosChange_BuildError(t *testing.T) {
 	svc := testReportingService(t)
 	svc.running = true
-	drops := metricstest.Default(t).Watch("cefiro_agent_data_dropped_total")
+	drops := metricstest.Default(t).Watch("cefiro_storage_agent_data_dropped_total")
 	before := len(svc.queueProcessor.changesQueue)
 	svc.ReportRadosChange(cephcontract.CephResourceChange{
 		Resource:   "totally_unknown",

@@ -39,7 +39,7 @@ func agentExposition(t *testing.T) []byte {
 	var out bytes.Buffer
 	enc := expfmt.NewEncoder(&out, expfmt.NewFormat(expfmt.TypeTextPlain))
 	for _, f := range gathered {
-		if !strings.HasPrefix(f.GetName(), "cefiro_agent_") {
+		if !strings.HasPrefix(f.GetName(), "cefiro_storage_agent_") {
 			continue
 		}
 		for _, m := range f.GetMetric() {
@@ -74,7 +74,7 @@ func newExpositionSubjects(t *testing.T, reg *prometheus.Registry) (*metrics.Col
 }
 
 // Spec: docs/specs/agent-metrics.md criteria 1 and 2. The exact text of every
-// cefiro_agent_* family the collector and the error handler serve, one line per
+// cefiro_storage_agent_* family the collector and the error handler serve, one line per
 // entry, is testdata/exposition.json; a renamed family or label, another
 // histogram bucket or another help text fails here until the golden is
 // rewritten on purpose (specgolden's -update).

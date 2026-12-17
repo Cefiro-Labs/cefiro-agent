@@ -8,7 +8,7 @@ import (
 	"github.com/prometheus/client_golang/prometheus"
 )
 
-// Subsystems of cefiro_agent_data_dropped_total.
+// Subsystems of cefiro_storage_agent_data_dropped_total.
 const (
 	DropDiscover  = "discover"
 	DropReporting = "reporting"
@@ -44,7 +44,7 @@ const dropLogInterval = time.Minute
 
 var (
 	dataDropped = prometheus.NewCounterVec(prometheus.CounterOpts{
-		Name: "cefiro_agent_data_dropped_total",
+		Name: "cefiro_storage_agent_data_dropped_total",
 		Help: "Data the agent dropped instead of delivering (change sets, metric and log batches, command results, notifications), by subsystem and reason.",
 	}, []string{"subsystem", "reason"})
 
@@ -70,7 +70,7 @@ func boundDropLabels(subsystem, reason string) (string, string) {
 	return subsystem, dropOther
 }
 
-// DropCounter returns the series of cefiro_agent_data_dropped_total for
+// DropCounter returns the series of cefiro_storage_agent_data_dropped_total for
 // subsystem and reason, mapping undeclared values to "other".
 func DropCounter(subsystem, reason string) prometheus.Counter {
 	subsystem, reason = boundDropLabels(subsystem, reason)
@@ -85,7 +85,7 @@ func CountDrop(subsystem, reason string) {
 
 // dropLogSuffix ends the Warn LogDrop writes, so the reader knows the next
 // drops are not logged at Warn but are still counted.
-const dropLogSuffix = "; further drops are counted in cefiro_agent_data_dropped_total and warned at most once a minute"
+const dropLogSuffix = "; further drops are counted in cefiro_storage_agent_data_dropped_total and warned at most once a minute"
 
 // LogDrop counts one dropped item and logs msg with args: at Warn, with
 // dropLogSuffix, at most once per dropLogInterval for each subsystem and

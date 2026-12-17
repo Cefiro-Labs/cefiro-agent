@@ -94,7 +94,7 @@ func TestNodeCordonPatchesNameTheFieldManager(t *testing.T) {
 	for _, action := range k.Actions() {
 		if action.GetVerb() == "patch" && action.GetResource().Resource == "nodes" {
 			patches++
-			require.Equal(t, "cefiro-agent", action.(ktesting.PatchActionImpl).PatchOptions.FieldManager)
+			require.Equal(t, "cefiro-storage-agent", action.(ktesting.PatchActionImpl).PatchOptions.FieldManager)
 		}
 	}
 	require.Equal(t, 2, patches, "one cordon and one restore")

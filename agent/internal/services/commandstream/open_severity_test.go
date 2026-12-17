@@ -39,7 +39,7 @@ func TestCreateStreamExpectedDisconnectIsNotHighSeverity(t *testing.T) {
 		{"open fails internally", &mockAgentCommandClient{streamErr: status.Error(codes.Internal, "boom")}, 1},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			reader := metricstest.Default(t).Watch("cefiro_agent_errors_total")
+			reader := metricstest.Default(t).Watch("cefiro_storage_agent_errors_total")
 			eh := agenterrors.NewErrorHandler(discardLogger())
 			sm := NewStreamManager(discardLogger(), tc.client, eh, nil, newRunContext(context.Background()), time.Second, commandQueues{})
 
@@ -53,7 +53,7 @@ func TestCreateStreamExpectedDisconnectIsNotHighSeverity(t *testing.T) {
 }
 
 // streamManagerErrorsBySeverity is what the stream manager added to
-// cefiro_agent_errors_total, by severity.
+// cefiro_storage_agent_errors_total, by severity.
 func streamManagerErrorsBySeverity(t *testing.T, errs *metricstest.Delta) map[string]int64 {
 	t.Helper()
 	counts := map[string]int64{}

@@ -94,7 +94,7 @@ func TestDiagnosticServer_RootHandler(t *testing.T) {
 		require.Equal(t, "application/json", w.Header().Get("Content-Type"))
 		var response map[string]interface{}
 		require.NoError(t, json.Unmarshal(w.Body.Bytes(), &response))
-		assert.Equal(t, "Cefiro Agent Diagnostic Server", response["message"])
+		assert.Equal(t, "Cefiro Storage Agent Diagnostic Server", response["message"])
 		listed, ok := response["endpoints"].(map[string]interface{})
 		require.True(t, ok)
 		return listed
@@ -227,7 +227,7 @@ func TestDiagnosticServer_InfoHandler(t *testing.T) {
 	assert.Contains(t, response, "timestamp")
 	delete(response, "timestamp")
 	assert.Equal(t, map[string]interface{}{
-		"agent": map[string]interface{}{"name": "Cefiro Agent", "version": "test-version"},
+		"agent": map[string]interface{}{"name": "Cefiro Storage Agent", "version": "test-version"},
 	}, response)
 }
 

@@ -64,12 +64,12 @@ fixture.
 For ownership against a real Kubernetes API, independently run:
 
 ```sh
-LIVE_TEST_NAMESPACE=cefiro-agent-ensayo-example \
+LIVE_TEST_NAMESPACE=cefiro-storage-agent-ensayo-example \
 LIVE_KUBECONFIG=/absolute/path/to/authorized/kubeconfig \
   go test -race -tags=integration ./agent/internal/kube \
     -run TestLiveSSAOwnershipAndPreflight -count=1 -v
 ```
 
 This test skips without both explicit variables and rejects namespaces outside
-`cefiro-agent-ensayo-*`. It only creates disposable ConfigMaps and checks real
+`cefiro-storage-agent-ensayo-*`. It only creates disposable ConfigMaps and checks real
 SSA ownership, dry-run, conflict propagation, finalizers and owner references.

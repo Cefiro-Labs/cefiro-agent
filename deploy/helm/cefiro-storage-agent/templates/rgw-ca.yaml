@@ -1,4 +1,4 @@
-{{- $adminOps := eq (include "cefiro-agent.rgwAdminOpsEnabled" .) "true" -}}
+{{- $adminOps := eq (include "cefiro-storage-agent.rgwAdminOpsEnabled" .) "true" -}}
 {{- $bundle := dig "adminOps" "caBundle" "" (default dict .Values.objectStorage) -}}
 {{- if and $adminOps $bundle }}
 # The CA bundle the agent trusts for the stores' gateway certificates
@@ -6,9 +6,9 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: {{ include "cefiro-agent.fullname" . }}-rgw-ca
+  name: {{ include "cefiro-storage-agent.fullname" . }}-rgw-ca
   labels:
-    {{- include "cefiro-agent.labels" . | nindent 4 }}
+    {{- include "cefiro-storage-agent.labels" . | nindent 4 }}
 data:
   ca.crt: |
     {{- $bundle | nindent 4 }}

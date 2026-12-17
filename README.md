@@ -1,17 +1,17 @@
-# Cefiro Agent
+# Cefiro Storage Agent
 
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18289/badge)](https://www.bestpractices.dev/projects/18289)
 
-The open-source in-cluster Kubernetes and Ceph/Rook monitoring agent for [Cefiro](https://cefiro.io).
+The open-source in-cluster Kubernetes and Ceph/Rook monitoring agent for [Cefiro Storage](https://storage.cefiro.io).
 
-Cefiro Agent runs inside your Kubernetes cluster, discovers Rook/Ceph and storage resources, collects RADOS/RBD/CephFS state and node/kubelet metrics, and opens outbound OAuth2-authenticated TLS gRPC streams to the Cefiro control plane (SaaS or self-hosted). Publishing this codebase under the Apache-2.0 license makes every RBAC permission, outbound data payload, admission policy, and Ceph command handler independently auditable.
+Cefiro Storage Agent runs inside your Kubernetes cluster, discovers Rook/Ceph and storage resources, collects RADOS/RBD/CephFS state and node/kubelet metrics, and opens outbound OAuth2-authenticated TLS gRPC streams to the Cefiro control plane (SaaS or self-hosted). Publishing this codebase under the Apache-2.0 license makes every RBAC permission, outbound data payload, admission policy, and Ceph command handler independently auditable.
 
 ## Repository layout
 
 - `agent/` — Go binary (`cmd/server`) and internal discovery, Ceph RADOS/RGW, Kubernetes, kubelet scraper, telemetry exporter, and command-handling packages.
 - `protocol/` — Shared gRPC/Protobuf definitions (`api/v1`) and wire-contract packages exchanged between the agent and Cefiro control plane.
-- `deploy/helm/cefiro-agent/` — Helm chart for installing and configuring the agent in a Kubernetes cluster.
-- `deploy/helm/cefiro-common/` — Shared library chart vendored by `cefiro-agent`.
+- `deploy/helm/cefiro-storage-agent/` — Helm chart for installing and configuring the agent in a Kubernetes cluster.
+- `deploy/helm/cefiro-storage-common/` — Shared library chart vendored by `cefiro-storage-agent`.
 - `Dockerfile` — Multi-stage build with pinned Ceph (`librados` / `librbd`) runtime and native test stage.
 - `VERSION` — Upstream release baseline version.
 
@@ -19,10 +19,10 @@ Cefiro Agent runs inside your Kubernetes cluster, discovers Rook/Ceph and storag
 
 - **Outbound-only connectivity:** The agent initiates outbound HTTPS OAuth2 client-credentials token requests and bidirectional gRPC streams over verified TLS (`api.grpcTlsEnabled=true` by default). It never requires inbound cluster ingress.
 - **Scoped Kubernetes data:** What leaves the cluster is bounded by `agent/internal/discover/` and `agent/internal/cephstack/`. Kubernetes `Secret` objects are never serialized or reported over `ReportChanges`.
-- **Scoped writes and admission guardrails:** Write paths are enforced in code (`agent/internal/kube/write_inventory_test.go`), reflected in `deploy/helm/cefiro-agent/templates/rbac.yaml`, and optionally constrained on Kubernetes 1.30+ by `ValidatingAdmissionPolicy` (`rbac.workloadWritePolicy` and `mountMaintenance.admissionPolicy`).
+- **Scoped writes and admission guardrails:** Write paths are enforced in code (`agent/internal/kube/write_inventory_test.go`), reflected in `deploy/helm/cefiro-storage-agent/templates/rbac.yaml`, and optionally constrained on Kubernetes 1.30+ by `ValidatingAdmissionPolicy` (`rbac.workloadWritePolicy` and `mountMaintenance.admissionPolicy`).
 - **Ceph allowlist:** Native Ceph administrative operations are gated by an explicit allowlist in `agent/internal/services/ceph/` and `protocol/cephadmin/`.
 
-For vulnerability reporting guidelines, see [SECURITY.md](SECURITY.md). Full product and deployment documentation is at <https://cefiro.io/docs>.
+For vulnerability reporting guidelines, see [SECURITY.md](SECURITY.md). Full product and deployment documentation is at <https://storage.cefiro.io/docs>.
 
 ## Installing with Helm
 
@@ -35,27 +35,27 @@ Create the namespace if it does not exist. Create the Secret once, before
 installing the chart. Skip these steps on upgrades with existing credentials.
 
 ```bash
-kubectl create namespace cefiro-agent
-kubectl -n cefiro-agent create secret generic cefiro-agent-credentials \
+kubectl create namespace cefiro-storage-agent
+kubectl -n cefiro-storage-agent create secret generic cefiro-storage-agent-credentials \
   --from-literal=AGENT_API_CLIENT_ID="${AGENT_API_CLIENT_ID:?Set the agent client ID}" \
   --from-literal=AGENT_API_CLIENT_SECRET="${AGENT_API_CLIENT_SECRET:?Set the agent client secret}"
 ```
 
-Published charts include `cefiro-common` and pin immutable images. For Cefiro
+Published charts include `cefiro-storage-common` and pin immutable images. For Cefiro
 Cloud, use the chart version from the console or the release notes.
 
 ```bash
-helm upgrade --install cefiro-agent \
-  oci://ghcr.io/cefiro-labs/charts/cefiro-agent \
-  --namespace cefiro-agent --version "${CHART_VERSION:?Set the chart version}"
+helm upgrade --install cefiro-storage-agent \
+  oci://ghcr.io/cefiro-labs/charts/cefiro-storage-agent \
+  --namespace cefiro-storage-agent --version "${CHART_VERSION:?Set the chart version}"
 ```
 
 To render or install directly from this source checkout:
 
 ```bash
-helm dependency build deploy/helm/cefiro-agent
-helm lint deploy/helm/cefiro-agent
-helm template cefiro-agent deploy/helm/cefiro-agent --namespace cefiro-agent
+helm dependency build deploy/helm/cefiro-storage-agent
+helm lint deploy/helm/cefiro-storage-agent
+helm template cefiro-storage-agent deploy/helm/cefiro-storage-agent --namespace cefiro-storage-agent
 ```
 
 ## Running tests and building locally
@@ -70,10 +70,10 @@ cd agent && CGO_ENABLED=0 pkgs=$(go list -e -f '{{.ImportPath}}{{range .Deps}} {
 Full native Ceph (`-tags ceph`) tests—including `cmd/server` and `internal/services/ceph/native`—and runtime image builds run inside Docker using `Dockerfile`:
 
 ```bash
-docker build --target test -t cefiro-agent:test .
-docker run --rm cefiro-agent:test
+docker build --target test -t cefiro-storage-agent:test .
+docker run --rm cefiro-storage-agent:test
 
-docker build --target runtime-ceph-debian -t cefiro-agent:local .
+docker build --target runtime-ceph-debian -t cefiro-storage-agent:local .
 ```
 
 ## Contributing and mirror notice

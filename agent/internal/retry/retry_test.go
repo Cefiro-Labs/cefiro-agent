@@ -13,11 +13,11 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-// retryWaits reads how many waits cefiro_agent_retry_delay_seconds observed,
+// retryWaits reads how many waits cefiro_storage_agent_retry_delay_seconds observed,
 // summed over its operations: the retries begun.
 func retryWaits(t *testing.T, g *metricstest.Gatherer) uint64 {
 	t.Helper()
-	count, _ := g.Histogram("cefiro_agent_retry_delay_seconds")
+	count, _ := g.Histogram("cefiro_storage_agent_retry_delay_seconds")
 	return count
 }
 

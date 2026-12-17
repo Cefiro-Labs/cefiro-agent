@@ -108,7 +108,7 @@ func TestLegacyWritesAreCounted(t *testing.T) {
 		d.dispatch(context.Background(), generic)
 	}
 	counts := map[string]int64{}
-	for payload, n := range g.By("cefiro_agent_command_legacy_writes_total", "payload_type") {
+	for payload, n := range g.By("cefiro_storage_agent_command_legacy_writes_total", "payload_type") {
 		counts[payload] = int64(n)
 	}
 	require.Equal(t, map[string]int64{

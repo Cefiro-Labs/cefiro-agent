@@ -4,7 +4,7 @@ package mountmaintenance
 //
 // The chart's ValidatingAdmissionPolicy admits a Pod CREATE by the agent's
 // account only in the probe's exact shape, built from
-// deploy/helm/cefiro-agent/files/mount-probe-pod.yaml. This module's tests
+// deploy/helm/cefiro-storage-agent/files/mount-probe-pod.yaml. This module's tests
 // cannot read deploy/, so testdata/probe-pod-contract.yaml is a byte-identical
 // copy (tests/unit/test_helm_agent_probe_policy.py compares them, and also
 // compares admissionRules below with the rendered policy's messages, in order).
@@ -134,7 +134,7 @@ func admits(c probeContract, p *corev1.Pod, ns string, repos []string) []string 
 
 func agentProbe(t *testing.T) *corev1.Pod {
 	t.Helper()
-	digest := "ghcr.io/cefiro-labs/cefiro-agent@sha256:" + strings.Repeat("a", 64)
+	digest := "ghcr.io/cefiro-labs/cefiro-storage-agent@sha256:" + strings.Repeat("a", 64)
 	self := &corev1.Pod{Status: corev1.PodStatus{ContainerStatuses: []corev1.ContainerStatus{{Name: "agent", ImageID: "docker-pullable://" + digest}}}}
 	j := &journal{Status: cephx.MountMaintenance{OperationID: "operation"}, ProbeSerial: 1}
 	node := cephx.MountNode{Name: "worker-1", UID: "node-uid"}
@@ -146,7 +146,7 @@ func agentProbe(t *testing.T) *corev1.Pod {
 
 func TestProbePodMatchesTheAdmissionContract(t *testing.T) {
 	c := loadProbeContract(t)
-	repos := []string{"ghcr.io/cefiro-labs/cefiro-agent"}
+	repos := []string{"ghcr.io/cefiro-labs/cefiro-storage-agent"}
 	p := agentProbe(t)
 	require.Empty(t, admits(c, p, "agent-ns", repos), "the agent's own probe would be denied")
 
@@ -167,9 +167,9 @@ func TestProbePodMatchesTheAdmissionContract(t *testing.T) {
 		"other image": {func(p *corev1.Pod) {
 			p.Spec.Containers[0].Image = "evil.example/agent@sha256:" + strings.Repeat("b", 64)
 		}, "agent-ns", 6},
-		"tag not digest": {func(p *corev1.Pod) { p.Spec.Containers[0].Image = "ghcr.io/cefiro-labs/cefiro-agent:latest" }, "agent-ns", 6},
+		"tag not digest": {func(p *corev1.Pod) { p.Spec.Containers[0].Image = "ghcr.io/cefiro-labs/cefiro-storage-agent:latest" }, "agent-ns", 6},
 		"repository prefix": {func(p *corev1.Pod) {
-			p.Spec.Containers[0].Image = "ghcr.io/cefiro-labs/cefiro-agent-x@sha256:" + strings.Repeat("b", 64)
+			p.Spec.Containers[0].Image = "ghcr.io/cefiro-labs/cefiro-storage-agent-x@sha256:" + strings.Repeat("b", 64)
 		}, "agent-ns", 6},
 		"env":            {func(p *corev1.Pod) { p.Spec.Containers[0].Env = []corev1.EnvVar{{Name: "GODEBUG", Value: "x"}} }, "agent-ns", 7},
 		"postStart hook": {func(p *corev1.Pod) { p.Spec.Containers[0].Lifecycle = &corev1.Lifecycle{} }, "agent-ns", 7},
@@ -183,7 +183,7 @@ func TestProbePodMatchesTheAdmissionContract(t *testing.T) {
 		}, "agent-ns", 9},
 		"token":         {func(p *corev1.Pod) { p.Spec.AutomountServiceAccountToken = nil }, "agent-ns", 10},
 		"host network":  {func(p *corev1.Pod) { p.Spec.HostNetwork = true }, "agent-ns", 10},
-		"agent account": {func(p *corev1.Pod) { p.Spec.ServiceAccountName = "cefiro-agent" }, "agent-ns", 10},
+		"agent account": {func(p *corev1.Pod) { p.Spec.ServiceAccountName = "cefiro-storage-agent" }, "agent-ns", 10},
 		"privileged":    {func(p *corev1.Pod) { p.Spec.Containers[0].SecurityContext.Privileged = ptr.To(true) }, "agent-ns", 11},
 		"escalation":    {func(p *corev1.Pod) { p.Spec.Containers[0].SecurityContext.AllowPrivilegeEscalation = nil }, "agent-ns", 11},
 		"other capability": {func(p *corev1.Pod) {

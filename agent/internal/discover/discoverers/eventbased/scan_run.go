@@ -20,7 +20,7 @@ import (
 // scan that derives rows (the operators, the CSI CRs, the workloads).
 type scanSource struct {
 	// name labels its failures in
-	// cefiro_agent_discover_full_scan_source_failures_total.
+	// cefiro_storage_agent_discover_full_scan_source_failures_total.
 	name string
 	// gatesNamespaces says the source feeds the Rook namespace set, so it
 	// gates its publication: its failure keeps the published set instead of

@@ -17,7 +17,7 @@ import (
 
 // fieldManager names the agent on its Node patches, like every other patch the
 // agent sends.
-const fieldManager = "cefiro-agent"
+const fieldManager = "cefiro-storage-agent"
 
 const (
 	mirrorAnnotation    = "kubernetes.io/config.mirror"

@@ -218,7 +218,7 @@ func TestDisconnectedHealthStillPublishesReceiptState(t *testing.T) {
 	qp.awaitingSince.Store(&since)
 	s := &Service{queueProcessor: qp}
 	require.False(t, s.IsHealthy())
-	value, ok := g.Gauge("cefiro_agent_reporting_state", "state", "pending_since_unix_seconds")
+	value, ok := g.Gauge("cefiro_storage_agent_reporting_state", "state", "pending_since_unix_seconds")
 	require.True(t, ok, "disconnected service did not expose the awaited receipt")
 	require.EqualValues(t, since.Unix(), value)
 }

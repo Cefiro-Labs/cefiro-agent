@@ -43,7 +43,7 @@ func TestDefaultYAMLShape(t *testing.T) {
 		"node-resource":        false,
 		// agent-self is the one job that scrapes Cefiro rather than Ceph: six
 		// series off the agent's own :9090, kept by metric_relabel_configs. It
-		// exists because the drop counter (now cefiro_agent_data_dropped_total)
+		// exists because the drop counter (now cefiro_storage_agent_data_dropped_total)
 		// had no reader, so drop-oldest discarding discovered changes was
 		// invisible. Widening what it keeps is the thing to push back on, not
 		// the job itself.

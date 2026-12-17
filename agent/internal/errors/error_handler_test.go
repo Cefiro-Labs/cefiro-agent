@@ -80,7 +80,7 @@ func TestHandleErrorLogsDeadlineOnlyWhenSet(t *testing.T) {
 }
 
 // Spec: docs/specs/agent-metrics.md criterion 4. The severity and type
-// strings are the label values of cefiro_agent_errors_total; a value outside
+// strings are the label values of cefiro_storage_agent_errors_total; a value outside
 // the enumeration is labelled "unknown".
 func TestHandleErrorLabelValues(t *testing.T) {
 	g := metricstest.Default(t)
@@ -95,9 +95,9 @@ func TestHandleErrorLabelValues(t *testing.T) {
 		{SeverityCritical, ErrorTypeInternal, "critical", "internal"},
 		{ErrorSeverity(999), ErrorType(999), "unknown", "unknown"},
 	} {
-		before := g.Counter("cefiro_agent_errors_total", "component", "label_values", "operation", tc.sev, "type", tc.ty, "severity", tc.sev)
+		before := g.Counter("cefiro_storage_agent_errors_total", "component", "label_values", "operation", tc.sev, "type", tc.ty, "severity", tc.sev)
 		eh.HandleError(context.Background(), errors.New("x"), tc.severity, tc.typ, "label_values", tc.sev)
-		assert.Equal(t, before+1, g.Counter("cefiro_agent_errors_total", "component", "label_values", "operation", tc.sev, "type", tc.ty, "severity", tc.sev))
+		assert.Equal(t, before+1, g.Counter("cefiro_storage_agent_errors_total", "component", "label_values", "operation", tc.sev, "type", tc.ty, "severity", tc.sev))
 	}
 }
 
@@ -149,17 +149,17 @@ func TestErrorHandler_HandleError(t *testing.T) {
 func TestHandleErrorRecordsOneErrorSeries(t *testing.T) {
 	g := metricstest.Default(t)
 	labels := []string{"component", "one_series_test", "operation", "o", "type", ErrorTypeKubernetes.String(), "severity", SeverityHigh.String()}
-	before := g.Counter("cefiro_agent_errors_total", labels...)
-	panicsBefore := g.Counter("cefiro_agent_panics_total")
+	before := g.Counter("cefiro_storage_agent_errors_total", labels...)
+	panicsBefore := g.Counter("cefiro_storage_agent_panics_total")
 	eh := NewErrorHandler(slog.New(slog.NewTextHandler(io.Discard, nil)))
 
 	eh.HandleError(context.Background(), errors.New("denied"), SeverityHigh, ErrorTypeKubernetes, "one_series_test", "o")
 
-	series := g.Series("cefiro_agent_errors_total", "component", "one_series_test")
+	series := g.Series("cefiro_storage_agent_errors_total", "component", "one_series_test")
 	require.Len(t, series, 1, "one series for the one error")
 	assert.Equal(t, before+1, series[0].Value)
-	assert.Equal(t, before+1, g.Counter("cefiro_agent_errors_total", labels...), "type and severity are labels")
-	assert.Equal(t, panicsBefore, g.Counter("cefiro_agent_panics_total"), "an error is not a panic")
+	assert.Equal(t, before+1, g.Counter("cefiro_storage_agent_errors_total", labels...), "type and severity are labels")
+	assert.Equal(t, panicsBefore, g.Counter("cefiro_storage_agent_panics_total"), "an error is not a panic")
 }
 
 // panicNow is a named frame the recorded stack must contain.
@@ -167,7 +167,7 @@ func panicNow() { panic("handler exploded") }
 
 // Spec: docs/specs/agent-metrics.md criterion 10. A recovered panic is logged
 // once, with the stack of the panicking goroutine, and counted once, in
-// cefiro_agent_panics_total only: it used to add a cefiro_agent_errors_total
+// cefiro_storage_agent_panics_total only: it used to add a cefiro_storage_agent_errors_total
 // too, one event under two names. RecoverPanic is HandlePanic deferred
 // directly; it used to log every panic twice.
 func TestHandlePanicLogsOnceAndCounts(t *testing.T) {
@@ -175,8 +175,8 @@ func TestHandlePanicLogsOnceAndCounts(t *testing.T) {
 		t.Run(via, func(t *testing.T) {
 			var buf bytes.Buffer
 			g := metricstest.Default(t)
-			panicsBefore := g.Counter("cefiro_agent_panics_total", "component", "comp", "operation", "op")
-			errorsBefore := g.Counter("cefiro_agent_errors_total", "component", "comp", "operation", "op")
+			panicsBefore := g.Counter("cefiro_storage_agent_panics_total", "component", "comp", "operation", "op")
+			errorsBefore := g.Counter("cefiro_storage_agent_errors_total", "component", "comp", "operation", "op")
 			eh := NewErrorHandler(slog.New(slog.NewJSONHandler(&buf, nil)))
 			ctx := context.Background()
 
@@ -195,8 +195,8 @@ func TestHandlePanicLogsOnceAndCounts(t *testing.T) {
 			assert.Contains(t, lines[0], `"error":"panic: handler exploded"`)
 			assert.Contains(t, lines[0], "panicNow", "the stack is captured while the panicking frames are still on it")
 
-			assert.Equal(t, panicsBefore+1, g.Counter("cefiro_agent_panics_total", "component", "comp", "operation", "op"), "a panic is counted once, under its own family")
-			assert.Equal(t, errorsBefore, g.Counter("cefiro_agent_errors_total", "component", "comp", "operation", "op"), "and adds nothing to the error family")
+			assert.Equal(t, panicsBefore+1, g.Counter("cefiro_storage_agent_panics_total", "component", "comp", "operation", "op"), "a panic is counted once, under its own family")
+			assert.Equal(t, errorsBefore, g.Counter("cefiro_storage_agent_errors_total", "component", "comp", "operation", "op"), "and adds nothing to the error family")
 		})
 	}
 

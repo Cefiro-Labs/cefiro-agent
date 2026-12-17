@@ -20,7 +20,7 @@ import (
 // processor loop survives — otherwise a single malformed command would silently
 // disable all future command execution for the agent.
 func TestProcessCommandRecoversFromPanic(t *testing.T) {
-	panics := metricstest.Default(t).Watch("cefiro_agent_panics_total")
+	panics := metricstest.Default(t).Watch("cefiro_storage_agent_panics_total")
 	eh := agenterrors.NewErrorHandler(slog.Default())
 
 	cp := &CommandProcessor{

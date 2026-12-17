@@ -142,8 +142,8 @@ func histogramCount(t *testing.T, g *metricstest.Gatherer, name string) uint64 {
 func TestCommandMetrics_ProcessingIsIndependentOfTelemetryAndRetries(t *testing.T) {
 	collector, reader := metricstest.New(t)
 	synctest.Test(t, func(t *testing.T) {
-		cmds := func() uint64 { return histogramCount(t, reader, "cefiro_agent_command_duration_seconds") }
-		failed := func() int64 { return counterSum(t, reader, "cefiro_agent_connection_send_failures_total") }
+		cmds := func() uint64 { return histogramCount(t, reader, "cefiro_storage_agent_command_duration_seconds") }
+		failed := func() int64 { return counterSum(t, reader, "cefiro_storage_agent_connection_send_failures_total") }
 		sm := NewStreamManager(slog.Default(), &switchClient{}, nil, collector, newRunContext(context.Background()), time.Second, commandQueues{})
 		stream := &bidirectionalCommandStream{sendErr: io.EOF, failsLeft: 2}
 		installStream(t, sm, stream)

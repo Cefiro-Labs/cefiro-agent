@@ -522,7 +522,7 @@ func TestBucketTrafficRefusals(t *testing.T) {
 	})
 	t.Run("a claim owner longer than a native user id still reads its usage", func(t *testing.T) {
 		e := newEnv(t, withTrafficClock)
-		owner := "obc-cefiro-agent-ensayo-buckets-trial-0bc97356-a421-4552-989e-441eacc4afdb"
+		owner := "obc-cefiro-storage-agent-ensayo-buckets-trial-0bc97356-a421-4552-989e-441eacc4afdb"
 		e.rgw.buckets["photos"].Owner = owner
 		_, err := run(e, "photos")
 		require.NoError(t, err)

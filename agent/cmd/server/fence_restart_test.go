@@ -168,7 +168,7 @@ func TestLeakedFenceRestartExitsWithOwnReason(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			synctest.Test(t, func(t *testing.T) {
 				cfg := minimalTestConfig()
-				cfg.PodNamespace = "cefiro-agent"
+				cfg.PodNamespace = "cefiro-storage-agent"
 				api := newMemoryCommandAPI()
 				k8s := &wedgedDeletes{
 					CommandResourceManager: newFakeResourceManagerForCeph(t),

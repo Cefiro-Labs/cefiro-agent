@@ -143,10 +143,10 @@ scrape_configs:
       - role: pod
     relabel_configs:
       - source_labels: [__meta_kubernetes_pod_label_app]
-        regex: cefiro-agent
+        regex: cefiro-storage-agent
         action: keep
       # ponytail: 9090 is the deployed AGENT_METRICS_ADDRESS
-      # (deploy/k8s/agent/cefiro-agent.yaml). Calibrate if a deployment overrides it.
+      # (deploy/k8s/agent/cefiro-storage-agent.yaml). Calibrate if a deployment overrides it.
       - source_labels: [__meta_kubernetes_pod_ip]
         regex: (.+)
         target_label: __address__

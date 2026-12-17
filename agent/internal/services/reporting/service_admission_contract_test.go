@@ -29,7 +29,7 @@ func TestReportingPublicTriggersFollowServiceLifecycle(t *testing.T) {
 	require.NoError(t, svc.StopContext(context.Background()))
 	require.False(t, svc.NotifyResourcePatched(gvk, obj))
 	require.False(t, svc.TriggerFullScan())
-	drops := metricstest.Default(t).Watch("cefiro_agent_data_dropped_total")
+	drops := metricstest.Default(t).Watch("cefiro_storage_agent_data_dropped_total")
 	svc.ReportRadosChange(cephcontract.CephResourceChange{Resource: "cluster_status"})
 	require.EqualValues(t, 1, drops.Added("subsystem", "reporting", "reason", "not_running"), "a RADOS change after Stop is dropped and counted")
 	require.Empty(t, (&Service{}).TrackedScope())
@@ -59,7 +59,7 @@ func TestRadosChangeBeforeFirstRunIsQuietAndNotCounted(t *testing.T) {
 	var buf bytes.Buffer
 	svc := testReportingService(t)
 	svc.logger = slog.New(slog.NewTextHandler(&buf, &slog.HandlerOptions{Level: slog.LevelDebug}))
-	drops := metricstest.Default(t).Watch("cefiro_agent_data_dropped_total")
+	drops := metricstest.Default(t).Watch("cefiro_storage_agent_data_dropped_total")
 	change := cephcontract.CephResourceChange{Resource: "cluster_status", Namespace: "rook-ceph"}
 
 	svc.ReportRadosChange(change)

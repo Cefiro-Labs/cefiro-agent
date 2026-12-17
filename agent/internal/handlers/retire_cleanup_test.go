@@ -318,7 +318,7 @@ func TestListResourcesProbesOnlyTheMonitorSecret(t *testing.T) {
 	require.NotContains(t, metadata, "labels")
 	require.False(t, strings.Contains(res.GetJsonOutput(), "c2VjcmV0"))
 
-	for name, args := range map[string][2]string{"another name": {"rook-ceph", "rook-csi-rbd-node"}, "a system namespace": {"kube-system", "rook-ceph-mon"}, "the agent's namespace": {"cefiro-agent", "rook-ceph-mon"}} {
+	for name, args := range map[string][2]string{"another name": {"rook-ceph", "rook-csi-rbd-node"}, "a system namespace": {"kube-system", "rook-ceph-mon"}, "the agent's namespace": {"cefiro-storage-agent", "rook-ceph-mon"}} {
 		require.NotEmpty(t, probe(args[0], args[1]).GetError(), name)
 	}
 	whole := HandleListResources(context.Background(), "cmd", c, &pb.ListResourcesRequest{ApiVersion: "v1", Kind: "Secret", Namespace: "rook-ceph"}, readsIn("rook-ceph")).GetListResourcesResponse()

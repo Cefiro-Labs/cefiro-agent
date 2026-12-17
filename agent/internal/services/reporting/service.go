@@ -1,4 +1,4 @@
-// Package reporting provides a modular event-driven reporting service for the Cefiro agent.
+// Package reporting provides a modular event-driven reporting service for the Cefiro Storage agent.
 // This file contains the main Service struct that coordinates all sub-components.
 package reporting
 

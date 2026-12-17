@@ -1,4 +1,4 @@
-{{- if include "cefiro-agent.workloadWritePolicyEnabled" . }}
+{{- if include "cefiro-storage-agent.workloadWritePolicyEnabled" . }}
 {{- /*
 The base ClusterRole lets the agent patch Pods, Nodes, Deployments,
 StatefulSets and DaemonSets in any namespace, because the features that need
@@ -26,8 +26,8 @@ expression type-checks against the kinds it matches. The validation messages
 are mirrored, in this order, by workloadWriteRules in
 api/internal/handlers/http/ceph/workload_write_policy_test.go.
 */ -}}
-{{- $base := printf "%s-%s" (include "cefiro-agent.fullname" .) .Release.Namespace }}
-{{- $user := printf "request.userInfo.username == %s" (squote (include "cefiro-agent.serviceAccountUsername" .)) }}
+{{- $base := printf "%s-%s" (include "cefiro-storage-agent.fullname" .) .Release.Namespace }}
+{{- $user := printf "request.userInfo.username == %s" (squote (include "cefiro-storage-agent.serviceAccountUsername" .)) }}
 {{- $repos := list }}
 {{- range .Values.rbac.operatorImageRepositories }}{{ $repos = append $repos (squote .) }}{{ end }}
 {{- $s := "object.spec.template.spec" }}
@@ -37,7 +37,7 @@ kind: ValidatingAdmissionPolicy
 metadata:
   name: {{ $base }}-pod-writes
   labels:
-    {{- include "cefiro-agent.labels" . | nindent 4 }}
+    {{- include "cefiro-storage-agent.labels" . | nindent 4 }}
 spec:
   failurePolicy: Fail
   matchConstraints:
@@ -58,7 +58,7 @@ kind: ValidatingAdmissionPolicy
 metadata:
   name: {{ $base }}-node-writes
   labels:
-    {{- include "cefiro-agent.labels" . | nindent 4 }}
+    {{- include "cefiro-storage-agent.labels" . | nindent 4 }}
 spec:
   failurePolicy: Fail
   matchConstraints:
@@ -71,7 +71,7 @@ spec:
     - name: agent-service-account
       expression: {{ $user | quote }}
   validations:
-    - expression: {{ printf "%s && %s" (include "cefiro-agent.celSame" (list "object.metadata" "oldObject.metadata" "labels")) (include "cefiro-agent.celSame" (list "object.spec" "oldObject.spec" "taints")) | quote }}
+    - expression: {{ printf "%s && %s" (include "cefiro-storage-agent.celSame" (list "object.metadata" "oldObject.metadata" "labels")) (include "cefiro-storage-agent.celSame" (list "object.spec" "oldObject.spec" "taints")) | quote }}
       message: "the agent may only cordon a Node: labels and taints unchanged"
 ---
 apiVersion: admissionregistration.k8s.io/v1
@@ -79,7 +79,7 @@ kind: ValidatingAdmissionPolicy
 metadata:
   name: {{ $base }}-workload-writes
   labels:
-    {{- include "cefiro-agent.labels" . | nindent 4 }}
+    {{- include "cefiro-storage-agent.labels" . | nindent 4 }}
 spec:
   failurePolicy: Fail
   matchConstraints:
@@ -93,15 +93,15 @@ spec:
       expression: {{ $user | quote }}
   variables:
     - name: oldOperator
-      expression: {{ include "cefiro-agent.operatorDeploymentCEL" "oldObject" | quote }}
+      expression: {{ include "cefiro-storage-agent.operatorDeploymentCEL" "oldObject" | quote }}
     - name: newOperator
-      expression: {{ include "cefiro-agent.operatorDeploymentCEL" "object" | quote }}
+      expression: {{ include "cefiro-storage-agent.operatorDeploymentCEL" "object" | quote }}
     - name: installers
-      expression: {{ include "cefiro-agent.installerDeploymentsCEL" . | quote }}
+      expression: {{ include "cefiro-storage-agent.installerDeploymentsCEL" . | quote }}
     - name: oldInstaller
-      expression: {{ include "cefiro-agent.installerDeploymentCEL" (list . "oldObject") | quote }}
+      expression: {{ include "cefiro-storage-agent.installerDeploymentCEL" (list . "oldObject") | quote }}
     - name: newInstaller
-      expression: {{ include "cefiro-agent.installerDeploymentCEL" (list . "object") | quote }}
+      expression: {{ include "cefiro-storage-agent.installerDeploymentCEL" (list . "object") | quote }}
     - name: installerRepositories
       expression: "variables.installers.filter(i, has(oldObject.metadata.namespace) && i[0] == oldObject.metadata.namespace && i[1] == oldObject.metadata.name).map(i, i[3])"
   validations:
@@ -109,9 +109,9 @@ spec:
       message: "the agent may only restart a workload: pod template spec unchanged"
     - expression: "variables.oldOperator || !variables.newOperator"
       message: "the agent may not label a workload as a Rook or Ceph-CSI operator"
-    - expression: {{ printf "!variables.oldOperator || (%s)" (include "cefiro-agent.fixedPodSpecCEL" (list $s $o)) | quote }}
+    - expression: {{ printf "!variables.oldOperator || (%s)" (include "cefiro-storage-agent.fixedPodSpecCEL" (list $s $o)) | quote }}
       message: "operator Deployment: account, host namespaces, security context, volumes, init containers, scheduler, runtime class and DNS settings unchanged"
-    - expression: {{ printf "!variables.oldOperator || (size(%s.containers) == size(%s.containers) && %s.containers.all(c, %s.containers.exists(p, p.name == c.name && %s)))" $s $o $s $o (include "cefiro-agent.fixedContainerCEL" (list "command" "args" "volumeMounts" "securityContext")) | quote }}
+    - expression: {{ printf "!variables.oldOperator || (size(%s.containers) == size(%s.containers) && %s.containers.all(c, %s.containers.exists(p, p.name == c.name && %s)))" $s $o $s $o (include "cefiro-storage-agent.fixedContainerCEL" (list "command" "args" "volumeMounts" "securityContext")) | quote }}
       message: "operator Deployment: the same containers, commands, mounts, security context, lifecycle hooks and host ports"
     {{- /* A container keeps its image, moves to another tag or digest of the repository it runs, or moves to an allowed repository. */}}
     {{- $repo := "(p.image.split('@')[0].lastIndexOf(':') > p.image.split('@')[0].lastIndexOf('/') ? p.image.split('@')[0].substring(0, p.image.split('@')[0].lastIndexOf(':')) : p.image.split('@')[0])" }}
@@ -120,9 +120,9 @@ spec:
     {{- /* Cefiro's own installs (agent-connection criterion 96). Appended, so the earlier rules keep their places. */}}
     - expression: "variables.oldInstaller || !variables.newInstaller"
       message: "the agent may not label a workload as a Cefiro-installed controller"
-    - expression: {{ printf "!variables.oldInstaller || (%s)" (include "cefiro-agent.fixedPodSpecCEL" (list $s $o)) | quote }}
+    - expression: {{ printf "!variables.oldInstaller || (%s)" (include "cefiro-storage-agent.fixedPodSpecCEL" (list $s $o)) | quote }}
       message: "Cefiro-installed controller: account, host namespaces, security context, volumes, init containers, scheduler, runtime class and DNS settings unchanged"
-    - expression: {{ printf "!variables.oldInstaller || (size(%s.containers) == size(%s.containers) && %s.containers.all(c, %s.containers.exists(p, p.name == c.name && %s)))" $s $o $s $o (include "cefiro-agent.fixedContainerCEL" (list "command" "volumeMounts" "securityContext")) | quote }}
+    - expression: {{ printf "!variables.oldInstaller || (size(%s.containers) == size(%s.containers) && %s.containers.all(c, %s.containers.exists(p, p.name == c.name && %s)))" $s $o $s $o (include "cefiro-storage-agent.fixedContainerCEL" (list "command" "volumeMounts" "securityContext")) | quote }}
       message: "Cefiro-installed controller: the same containers, commands, mounts, security context, lifecycle hooks and host ports"
     - expression: {{ printf "!variables.oldInstaller || %s.containers.all(c, %s.containers.exists(p, p.name == c.name && p.image == c.image) || variables.installerRepositories.exists(r, c.image.startsWith(r + ':') || c.image.startsWith(r + '@')))" $s $o | quote }}
       message: "Cefiro-installed controller: images from the running image or the bundle's repository"
@@ -136,7 +136,7 @@ kind: ValidatingAdmissionPolicy
 metadata:
   name: {{ $base }}-{{ index . 0 }}
   labels:
-    {{- include "cefiro-agent.labels" $ | nindent 4 }}
+    {{- include "cefiro-storage-agent.labels" $ | nindent 4 }}
 spec:
   failurePolicy: Fail
   matchConstraints:
@@ -152,7 +152,7 @@ spec:
   validations:
     - expression: {{ $monFinalizers | quote }}
       message: "the agent may only remove the disaster-protection finalizer"
-    - expression: {{ $monSame := list }}{{ range index . 3 }}{{ $monSame = append $monSame (include "cefiro-agent.celSame" (list "object" "oldObject" .)) }}{{ end }}{{ range list "labels" "annotations" "ownerReferences" }}{{ $monSame = append $monSame (include "cefiro-agent.celSame" (list "object.metadata" "oldObject.metadata" .)) }}{{ end }}{{ join " && " $monSame | quote }}
+    - expression: {{ $monSame := list }}{{ range index . 3 }}{{ $monSame = append $monSame (include "cefiro-storage-agent.celSame" (list "object" "oldObject" .)) }}{{ end }}{{ range list "labels" "annotations" "ownerReferences" }}{{ $monSame = append $monSame (include "cefiro-storage-agent.celSame" (list "object.metadata" "oldObject.metadata" .)) }}{{ end }}{{ join " && " $monSame | quote }}
       message: {{ index . 4 | quote }}
 {{- end }}
 {{- range list "pod-writes" "node-writes" "workload-writes" "mon-secret-writes" "mon-configmap-writes" }}
@@ -162,7 +162,7 @@ kind: ValidatingAdmissionPolicyBinding
 metadata:
   name: {{ $base }}-{{ . }}
   labels:
-    {{- include "cefiro-agent.labels" $ | nindent 4 }}
+    {{- include "cefiro-storage-agent.labels" $ | nindent 4 }}
 spec:
   policyName: {{ $base }}-{{ . }}
   validationActions: [Deny]

@@ -76,7 +76,7 @@ func NewErrorHandler(logger *slog.Logger) *ErrorHandler {
 	return &ErrorHandler{logger: logger}
 }
 
-// HandleError logs err once and adds one to cefiro_agent_errors_total. One
+// HandleError logs err once and adds one to cefiro_storage_agent_errors_total. One
 // series per error: the family carries type and severity, so no second family
 // counts the same event. A nil err does nothing.
 func (eh *ErrorHandler) HandleError(ctx context.Context, err error, severity ErrorSeverity, errorType ErrorType, component, operation string) {
@@ -88,8 +88,8 @@ func (eh *ErrorHandler) HandleError(ctx context.Context, err error, severity Err
 }
 
 // HandlePanic records a recovered panic: one Error line "Panic recovered" with
-// the stack and one cefiro_agent_panics_total, the panic's only family (it adds
-// nothing to cefiro_agent_errors_total, so no panic is counted under two
+// the stack and one cefiro_storage_agent_panics_total, the panic's only family (it adds
+// nothing to cefiro_storage_agent_errors_total, so no panic is counted under two
 // names). It is the agent's one panic path where an ErrorHandler is at hand;
 // other packages call metrics.CountPanic. Call it from
 // the deferred function that called recover(): the stack is captured there, so

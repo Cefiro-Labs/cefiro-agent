@@ -269,7 +269,7 @@ func TestHeartbeatSenderRestartsAfterPanic(t *testing.T) {
 		hm := NewHeartbeatManager(discardLogger(), eh, nil, newRunContext(context.Background()), 10*time.Millisecond)
 		stream := &mockStreamSender{panics: 1}
 		hm.SetStreamManager(stream)
-		panics := metricstest.Default(t).Watch("cefiro_agent_panics_total")
+		panics := metricstest.Default(t).Watch("cefiro_storage_agent_panics_total")
 		hm.Start()
 		defer hm.Stop()
 		// First tick panics; the next two, on the usual cadence, send.

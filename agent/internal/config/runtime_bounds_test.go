@@ -190,7 +190,7 @@ func TestLoadConfigRefusesKubeletSkipVerifyUnlessAllowed(t *testing.T) {
 // older charts render, is accepted.
 func TestStateDirectoryIsRefusedAtStartup(t *testing.T) {
 	setTestCredentials(t)
-	for _, dir := range []string{"/var/lib/cefiro-agent", "state", " "} {
+	for _, dir := range []string{"/var/lib/cefiro-storage-agent", "state", " "} {
 		t.Setenv("AGENT_STATE_DIRECTORY", dir)
 		_, err := LoadConfig()
 		require.ErrorContains(t, err, "AGENT_STATE_DIRECTORY", "%q", dir)

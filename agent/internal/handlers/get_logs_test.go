@@ -159,7 +159,7 @@ func TestGetLogsRefusesNamespaceOutsideCephScope(t *testing.T) {
 		scope     LogScopeSource
 	}{
 		{"default", tracked},
-		{"cefiro-agent", tracked},
+		{"cefiro-storage-agent", tracked},
 		{"kube-system", tracked}, // a system namespace stays refused even when tracked
 		{"kube-public", tracked},
 		{"kube-node-lease", tracked},

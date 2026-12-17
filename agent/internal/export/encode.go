@@ -135,7 +135,7 @@ type (
 )
 
 // otlpScopeName names the producer in every OTLP request.
-const otlpScopeName = "cefiro-agent"
+const otlpScopeName = "cefiro-storage-agent"
 
 func otlpAttributes(labels []label, skip string) []otlpAttribute {
 	out := make([]otlpAttribute, 0, len(labels))

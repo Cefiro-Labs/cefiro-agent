@@ -119,7 +119,7 @@ func TestReclaimPolicyReadFollowsReadScope(t *testing.T) {
 		{"a namespace holding Ceph claims", "ns", readsIn("ns"), false},
 		{"another team's namespace", "payments", readsIn("ns"), true},
 		{"a system namespace, even when named", "kube-system", readsIn("kube-system"), true},
-		{"the agent's own namespace", "cefiro-agent", readsIn("cefiro-agent"), true},
+		{"the agent's own namespace", "cefiro-storage-agent", readsIn("cefiro-storage-agent"), true},
 		{"before the scope is known", "ns", ReadScope{}, true},
 	} {
 		t.Run(tc.name, func(t *testing.T) {

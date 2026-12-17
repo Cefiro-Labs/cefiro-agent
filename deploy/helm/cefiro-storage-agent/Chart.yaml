@@ -1,6 +1,6 @@
 apiVersion: v2
-name: cefiro-agent
-description: Cefiro agent — runs inside the customer's Kubernetes cluster, discovers Rook/Ceph resources and streams them to the Cefiro API over gRPC.
+name: cefiro-storage-agent
+description: Cefiro Storage agent — runs inside the customer's Kubernetes cluster, discovers Rook/Ceph resources and streams them to the Cefiro API over gRPC.
 type: application
 # version = chart version, appVersion = the Cefiro release it defaults to.
 version: 0.2.0
@@ -16,6 +16,6 @@ keywords:
 dependencies:
   # Shared helpers, vendored into charts/ by script/build-platform-chart.py
   # (--dependencies-only) and embedded in every packaged archive.
-  - name: cefiro-common
+  - name: cefiro-storage-common
     version: 0.1.0
-    repository: file://../cefiro-common
+    repository: file://../cefiro-storage-common

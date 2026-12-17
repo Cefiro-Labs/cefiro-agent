@@ -72,14 +72,14 @@ func runMainWithDependencies(deps *mainDependencies) int {
 		return exitOutcome{code: exitCodeFailure, reason: exitConfigInvalid, detail: err.Error()}.finish(tempLogger, deps.mainDefaultTerminationLogPath)
 	}
 
-	logger := logging.New(deps.mainLogOutput, cfg.LogLevel, "cefiro-agent", AppVersion)
+	logger := logging.New(deps.mainLogOutput, cfg.LogLevel, "cefiro-storage-agent", AppVersion)
 	slog.SetDefault(logger)
 	logging.RouteKlog(logger)
 	startupFailed := func(msg string, err error) int {
 		logger.Error(msg, "error", err)
 		return exitOutcome{code: exitCodeFailure, reason: exitStartupFailed, detail: msg + ": " + err.Error()}.finish(logger, cfg.TerminationLogPath)
 	}
-	shutdownTracing, err := telemetry.ConfigureTracing(ctx, "cefiro-agent", AppVersion+"@"+gitSHA)
+	shutdownTracing, err := telemetry.ConfigureTracing(ctx, "cefiro-storage-agent", AppVersion+"@"+gitSHA)
 	if err != nil {
 		return startupFailed("Failed to configure trace exporter", err)
 	}
@@ -94,7 +94,7 @@ func runMainWithDependencies(deps *mainDependencies) int {
 	// No "version" attr here: the structured logger binds it to EVERY record, so
 	// repeating it emitted a duplicate JSON key. git_sha is not a base attr and is
 	// the precise build identifier, so it stays.
-	logger.Info("Starting Cefiro Agent", "git_sha", gitSHA)
+	logger.Info("Starting Cefiro Storage Agent", "git_sha", gitSHA)
 	logger.Info("Logger configured", "logLevel", cfg.LogLevel)
 	// LoadConfig only accepts a plaintext or unverified API transport, or an
 	// unverified kubelet, with the explicit waiver.

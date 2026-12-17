@@ -144,7 +144,7 @@ func TestAMergePatchNamingAReplacedUIDIsRefusedAndWritesNothing(t *testing.T) {
 			assert.Equal(t, replaced.GetResourceVersion(), untouched.GetResourceVersion(), "the new object is not written")
 			assert.Equal(t, replaced.Object["spec"], untouched.Object["spec"])
 			for _, entry := range untouched.GetManagedFields() {
-				assert.NotEqual(t, "cefiro-agent", entry.Manager, "no field of the new object is owned by the agent")
+				assert.NotEqual(t, "cefiro-storage-agent", entry.Manager, "no field of the new object is owned by the agent")
 			}
 
 			applied := patch(string(replaced.GetUID()))

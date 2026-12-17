@@ -78,7 +78,7 @@ func TestKubeletRewrittenDefaultConfigAppliesToManagers(t *testing.T) {
 	logger := slog.New(slog.NewTextHandler(io.Discard, nil))
 	// With the kubelet reader's token file (kubelet spec criterion 36) and
 	// without it (older charts, with AGENT_K8S_KUBELET_USE_AGENT_TOKEN=true).
-	reader := kubelet.TokenOptions{ServiceAccount: "cefiro-agent-kubelet-reader", Namespace: "cefiro-agent", File: "/var/run/cefiro/kubelet-token/token"}
+	reader := kubelet.TokenOptions{ServiceAccount: "cefiro-storage-agent-kubelet-reader", Namespace: "cefiro-storage-agent", File: "/var/run/cefiro/kubelet-token/token"}
 	for _, tc := range []struct {
 		mode  kubelet.Mode
 		token kubelet.TokenOptions

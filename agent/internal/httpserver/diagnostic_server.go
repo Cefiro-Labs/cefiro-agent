@@ -275,7 +275,7 @@ func (ds *DiagnosticServer) infoHandler() http.HandlerFunc {
 		ds.respondJSON(w, map[string]interface{}{
 			"timestamp": time.Now(),
 			"agent": map[string]interface{}{
-				"name":    "Cefiro Agent",
+				"name":    "Cefiro Storage Agent",
 				"version": ds.opts.Version,
 			},
 		})
@@ -342,7 +342,7 @@ func (ds *DiagnosticServer) rootHandler() http.HandlerFunc {
 		}
 
 		ds.respondJSON(w, map[string]interface{}{
-			"message":   "Cefiro Agent Diagnostic Server",
+			"message":   "Cefiro Storage Agent Diagnostic Server",
 			"timestamp": time.Now(),
 			"endpoints": routes,
 		})

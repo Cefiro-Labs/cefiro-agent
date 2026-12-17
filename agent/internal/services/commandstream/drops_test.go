@@ -29,7 +29,7 @@ func requireCounted(t *testing.T, subsystem, reason string, drop func()) {
 	require.Equal(t, before+1, testutil.ToFloat64(counter), "%s/%s counted more than once", subsystem, reason)
 }
 
-// commandDrops reads every series of cefiro_agent_data_dropped_total of the
+// commandDrops reads every series of cefiro_storage_agent_data_dropped_total of the
 // command subsystem, by reason, from the registry the agent exports. Gather's
 // error is ignored: it still returns every family it could read, this one
 // included.
@@ -38,7 +38,7 @@ func commandDrops(t *testing.T) map[string]float64 {
 	families, _ := prometheus.DefaultGatherer.Gather()
 	drops := map[string]float64{}
 	for _, family := range families {
-		if family.GetName() != "cefiro_agent_data_dropped_total" {
+		if family.GetName() != "cefiro_storage_agent_data_dropped_total" {
 			continue
 		}
 		for _, m := range family.GetMetric() {

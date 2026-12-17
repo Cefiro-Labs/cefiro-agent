@@ -11,7 +11,7 @@ later upgrade with create=false, leaves the namespace and the Ceph cluster in
 it alone.
 */ -}}
 {{- if .Values.cephNamespaces.create }}
-{{- range (include "cefiro-agent.createdCephNamespaces" . | fromJsonArray) }}
+{{- range (include "cefiro-storage-agent.createdCephNamespaces" . | fromJsonArray) }}
 ---
 apiVersion: v1
 kind: Namespace

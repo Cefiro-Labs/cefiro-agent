@@ -239,7 +239,7 @@ func sourceFailures(t *testing.T, source string) float64 {
 	families, err := prometheus.DefaultGatherer.Gather()
 	require.NoError(t, err)
 	for _, mf := range families {
-		if mf.GetName() != "cefiro_agent_discover_full_scan_source_failures_total" {
+		if mf.GetName() != "cefiro_storage_agent_discover_full_scan_source_failures_total" {
 			continue
 		}
 		for _, m := range mf.GetMetric() {

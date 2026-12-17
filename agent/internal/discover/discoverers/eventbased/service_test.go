@@ -83,19 +83,19 @@ func TestStart_InitialScanListFailureIsPartialAndWorkersRun(t *testing.T) {
 	})
 }
 
-// discoverQueueDepth is cefiro_agent_discover_queue_depth as a scrape of the
+// discoverQueueDepth is cefiro_storage_agent_discover_queue_depth as a scrape of the
 // agent's registry reads it.
 func discoverQueueDepth(t *testing.T) float64 {
 	t.Helper()
 	mfs, err := prometheus.DefaultGatherer.Gather()
 	require.NoError(t, err)
 	for _, mf := range mfs {
-		if mf.GetName() == "cefiro_agent_discover_queue_depth" {
+		if mf.GetName() == "cefiro_storage_agent_discover_queue_depth" {
 			require.Len(t, mf.GetMetric(), 1)
 			return mf.GetMetric()[0].GetGauge().GetValue()
 		}
 	}
-	t.Fatal("cefiro_agent_discover_queue_depth is not registered")
+	t.Fatal("cefiro_storage_agent_discover_queue_depth is not registered")
 	return 0
 }
 

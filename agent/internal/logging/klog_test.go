@@ -16,7 +16,7 @@ import (
 // attributes, instead of klog's text lines on stderr.
 func TestRouteKlogWritesClientGoMessagesAsJSON(t *testing.T) {
 	var buf bytes.Buffer
-	RouteKlog(New(&buf, "INFO", "cefiro-agent", "1.2.3"))
+	RouteKlog(New(&buf, "INFO", "cefiro-storage-agent", "1.2.3"))
 	t.Cleanup(klog.ClearLogger)
 
 	klog.ErrorS(errors.New("watch closed"), "Failed to watch", "reflector", "pods")
@@ -27,7 +27,7 @@ func TestRouteKlogWritesClientGoMessagesAsJSON(t *testing.T) {
 	var record map[string]any
 	require.NoError(t, json.Unmarshal([]byte(line), &record), line)
 	require.Equal(t, "client-go", record["component"])
-	require.Equal(t, "cefiro-agent", record["service"])
+	require.Equal(t, "cefiro-storage-agent", record["service"])
 	require.Equal(t, "Failed to watch", record["msg"])
 	require.Equal(t, "ERROR", record["level"])
 	require.Equal(t, "pods", record["reflector"])

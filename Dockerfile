@@ -178,7 +178,7 @@ RUN --mount=type=cache,target=/root/.cache/go-build \
     CGO_ENABLED=1 GOOS=linux go build -trimpath -buildvcs=false \
     -ldflags="-w -s -X main.gitSHA=${GIT_SHA} -X main.AppVersion=${APP_VERSION} \
     -X main.CephLibRelease=${CEPH_LIB_RELEASE}" \
-    -tags "ceph" -o /cefiro-agent ./cmd/server
+    -tags "ceph" -o /cefiro-storage-agent ./cmd/server
 
 # The runtime installs the native packages itself. Copying only ldd output
 # loses dpkg ownership/version metadata and makes image vulnerability scans
@@ -208,12 +208,12 @@ RUN apt-get update \
 # all package operations above this point: the final image is runtime-only.
 RUN getent group rdma >/dev/null \
     && dpkg --purge --force-remove-essential --ignore-depends=adduser login passwd adduser
-COPY --from=compile /cefiro-agent /usr/local/bin/cefiro-agent
+COPY --from=compile /cefiro-storage-agent /usr/local/bin/cefiro-storage-agent
 # Fail the build for a missing ABI dependency, before shipping a crash-loop.
-RUN ldd /usr/local/bin/cefiro-agent > /tmp/agent-libraries \
+RUN ldd /usr/local/bin/cefiro-storage-agent > /tmp/agent-libraries \
     && ! grep -q 'not found' /tmp/agent-libraries \
     && rm /tmp/agent-libraries
 ENV SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
 USER 65532:65532
 STOPSIGNAL SIGTERM
-ENTRYPOINT ["/usr/local/bin/cefiro-agent"]
+ENTRYPOINT ["/usr/local/bin/cefiro-storage-agent"]

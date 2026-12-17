@@ -170,7 +170,7 @@ func credentialFile(t *testing.T, sc *promconfig.ScrapeConfig) string {
 // Kubelet spec criterion 36: kubelets see the kubelet reader's token; the API
 // server proxy keeps the service-account token.
 func TestRewriteDirectJobsCarryTheKubeletReaderToken(t *testing.T) {
-	reader := TokenOptions{ServiceAccount: "cefiro-agent-kubelet-reader", Namespace: "cefiro-agent", File: "/var/run/cefiro/kubelet-token/token"}
+	reader := TokenOptions{ServiceAccount: "cefiro-storage-agent-kubelet-reader", Namespace: "cefiro-storage-agent", File: "/var/run/cefiro/kubelet-token/token"}
 	kubeletJobs := map[string]bool{"kubelet-volume-stats": true, "node-resource": true}
 	for _, tc := range []struct {
 		mode    Mode
@@ -306,7 +306,7 @@ const uncredentialedProxyJob = `scrape_configs:
 // pushed without credentials (which may use http, any port of the node and
 // rewrite __scheme__).
 func TestRewriteNeverAddsTokenToUncredentialedJob(t *testing.T) {
-	reader := TokenOptions{ServiceAccount: "cefiro-agent-kubelet-reader", Namespace: "cefiro-agent", File: "/var/run/cefiro/kubelet-token/token"}
+	reader := TokenOptions{ServiceAccount: "cefiro-storage-agent-kubelet-reader", Namespace: "cefiro-storage-agent", File: "/var/run/cefiro/kubelet-token/token"}
 	for _, mode := range []Mode{ModeDirect, ModeAuto} {
 		cfg, err := promconfig.Load(uncredentialedProxyJob, slog.New(slog.DiscardHandler))
 		if err != nil {
@@ -408,7 +408,7 @@ func TestRewriteForcesSchemeAndAgentTLS(t *testing.T) {
 	// pushed, which validation refuses, and never becomes a direct job with
 	// the kubelet-reader token: the rewrite does not rely on the validator for
 	// the path either.
-	reader := TokenOptions{ServiceAccount: "cefiro-agent-kubelet-reader", Namespace: "cefiro-agent", File: "/var/run/cefiro/kubelet-token/token"}
+	reader := TokenOptions{ServiceAccount: "cefiro-storage-agent-kubelet-reader", Namespace: "cefiro-storage-agent", File: "/var/run/cefiro/kubelet-token/token"}
 	pods := strings.Replace(credentialedJobWithLooseTransport, "/proxy/metrics\n", "/proxy/pods\n", 1)
 	for _, mode := range []Mode{ModeDirect, ModeAuto} {
 		cfg, err := promconfig.Load(pods, slog.New(slog.DiscardHandler))

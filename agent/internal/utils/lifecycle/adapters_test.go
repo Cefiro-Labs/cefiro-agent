@@ -122,7 +122,7 @@ func TestLoopComponentJoinsRunBeforeCleanup(t *testing.T) {
 // panic is counted as lifecycle/<name>_run and becomes the stop's error, and
 // the cleanup still runs.
 func TestLoopComponentPanicBecomesStopError(t *testing.T) {
-	reader := metricstest.Default(t).Watch("cefiro_agent_panics_total")
+	reader := metricstest.Default(t).Watch("cefiro_storage_agent_panics_total")
 
 	var cleaned atomic.Bool
 	c := NewLoopComponent("scraper_manager", func(context.Context) error { panic("scrape failed") },

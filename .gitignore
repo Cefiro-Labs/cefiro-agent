@@ -7,8 +7,8 @@ coverage.*
 *.exe
 
 # Vendored Helm dependencies
-/deploy/helm/cefiro-agent/charts/
-deploy/helm/cefiro-agent/*.tgz
+/deploy/helm/cefiro-storage-agent/charts/
+deploy/helm/cefiro-storage-agent/*.tgz
 
 # Local credentials and overrides
 .env

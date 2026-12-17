@@ -41,7 +41,7 @@ func TestAgentWorkloadPoliciesUnderAKubeAPIServer(t *testing.T) {
 	admin, err := dynamic.NewForConfig(cfg)
 	require.NoError(t, err)
 	agentCfg := rest.CopyConfig(cfg)
-	agentCfg.Impersonate = rest.ImpersonationConfig{UserName: "system:serviceaccount:cefiro-agent:cefiro-agent", Groups: []string{"system:masters"}}
+	agentCfg.Impersonate = rest.ImpersonationConfig{UserName: "system:serviceaccount:cefiro-storage-agent:cefiro-storage-agent", Groups: []string{"system:masters"}}
 	agent, err := dynamic.NewForConfig(agentCfg)
 	require.NoError(t, err)
 

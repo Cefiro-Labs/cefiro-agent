@@ -241,10 +241,10 @@ func TestService_Ship_Success(t *testing.T) {
 	assert.Empty(t, client.metadata.Get("authorization"))
 }
 
-// A panicking tick is recovered and counted once in cefiro_agent_panics_total
+// A panicking tick is recovered and counted once in cefiro_storage_agent_panics_total
 // (logtail, tick), and the next tick still runs.
 func TestService_Run_RecoversPanickingTick(t *testing.T) {
-	panics := metricstest.Default(t).Watch("cefiro_agent_panics_total")
+	panics := metricstest.Default(t).Watch("cefiro_storage_agent_panics_total")
 
 	s := newTestService(t, nil, nil)
 	s.namespaces = func() []string { panic("boom") }

@@ -45,10 +45,10 @@ func runConnectionMetricsTransitionCase(t *testing.T, service string) {
 func readConnectionMetrics(t *testing.T, g *metricstest.Gatherer, service string) (map[string]int64, map[string]int64) {
 	t.Helper()
 	counters, gauges := map[string]int64{}, map[string]int64{}
-	for _, name := range []string{"cefiro_agent_connection_state_changes_total", "cefiro_agent_connection_send_failures_total"} {
+	for _, name := range []string{"cefiro_storage_agent_connection_state_changes_total", "cefiro_storage_agent_connection_send_failures_total"} {
 		counters[name] = int64(g.Counter(name))
 	}
-	for _, name := range []string{"cefiro_agent_connection_service_consecutive_failures", "cefiro_agent_connection_service_up"} {
+	for _, name := range []string{"cefiro_storage_agent_connection_service_consecutive_failures", "cefiro_storage_agent_connection_service_up"} {
 		if value, ok := g.Gauge(name, "service", service); ok {
 			gauges[name] = int64(value)
 		}
@@ -58,20 +58,20 @@ func readConnectionMetrics(t *testing.T, g *metricstest.Gatherer, service string
 
 func assertConnectionMetrics(t *testing.T, index int, check connectionMetricExpectation, counters, gauges map[string]int64) {
 	t.Helper()
-	if got := counters["cefiro_agent_connection_state_changes_total"]; got != check.transitions {
+	if got := counters["cefiro_storage_agent_connection_state_changes_total"]; got != check.transitions {
 		t.Errorf("observation %d: transitions=%d, want %d", index, got, check.transitions)
 	}
-	if got := counters["cefiro_agent_connection_send_failures_total"]; got != 0 {
+	if got := counters["cefiro_storage_agent_connection_send_failures_total"]; got != 0 {
 		t.Errorf("observation %d: send failures=%d without any send", index, got)
 	}
-	if got := gauges["cefiro_agent_connection_service_consecutive_failures"]; got != check.failures {
+	if got := gauges["cefiro_storage_agent_connection_service_consecutive_failures"]; got != check.failures {
 		t.Errorf("observation %d: failure ticks=%d, want %d", index, got, check.failures)
 	}
 	wantState := int64(0)
 	if check.connected {
 		wantState = 1
 	}
-	if got, ok := gauges["cefiro_agent_connection_service_up"]; !ok || got != wantState {
+	if got, ok := gauges["cefiro_storage_agent_connection_service_up"]; !ok || got != wantState {
 		t.Errorf("observation %d: state=%d present=%t, want %d", index, got, ok, wantState)
 	}
 }
@@ -84,14 +84,14 @@ func TestUnobservedStreamPublishesNoStateGauge(t *testing.T) {
 	monitor.SetServices(probe{healthy: true}, nil)
 	monitor.performHealthCheck(t.Context())
 
-	up, ok := g.Gauge("cefiro_agent_connection_service_up", "service", "command_stream")
+	up, ok := g.Gauge("cefiro_storage_agent_connection_service_up", "service", "command_stream")
 	if !ok || up != 1 {
 		t.Fatalf("command_stream service_up = %v (present %t), want 1", up, ok)
 	}
-	if _, ok := g.Gauge("cefiro_agent_connection_service_up", "service", "report_changes"); ok {
+	if _, ok := g.Gauge("cefiro_storage_agent_connection_service_up", "service", "report_changes"); ok {
 		t.Fatal("report_changes service_up is published for a stream never observed")
 	}
-	if _, ok := g.Gauge("cefiro_agent_connection_service_consecutive_failures", "service", "report_changes"); ok {
+	if _, ok := g.Gauge("cefiro_storage_agent_connection_service_consecutive_failures", "service", "report_changes"); ok {
 		t.Fatal("report_changes failure count is published for a stream never observed")
 	}
 }

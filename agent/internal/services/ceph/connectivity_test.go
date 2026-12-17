@@ -16,15 +16,15 @@ import (
 )
 
 // connectivitySeries reads, for one namespace,
-// cefiro_agent_ceph_connectivity_attempts_total by result and the number of
-// cefiro_agent_ceph_connectivity_latency_seconds observations.
+// cefiro_storage_agent_ceph_connectivity_attempts_total by result and the number of
+// cefiro_storage_agent_ceph_connectivity_latency_seconds observations.
 func connectivitySeries(t *testing.T, g *metricstest.Gatherer, namespace string) (attempts map[string]int64, latencies uint64) {
 	t.Helper()
 	attempts = map[string]int64{}
-	for result, n := range g.By("cefiro_agent_ceph_connectivity_attempts_total", "result", "namespace", namespace) {
+	for result, n := range g.By("cefiro_storage_agent_ceph_connectivity_attempts_total", "result", "namespace", namespace) {
 		attempts[result] = int64(n)
 	}
-	latencies, _ = g.Histogram("cefiro_agent_ceph_connectivity_latency_seconds", "namespace", namespace)
+	latencies, _ = g.Histogram("cefiro_storage_agent_ceph_connectivity_latency_seconds", "namespace", namespace)
 	return attempts, latencies
 }
 
@@ -88,7 +88,7 @@ func (h *connectivityHarness) rotate(ns string, mutate func(*CephConnInfo)) {
 // connectivity is what its collects find on the collector's cached
 // connection: each collect records one reading, which replaces the previous
 // one (a failure overwrites an earlier success), sets
-// cefiro_agent_ceph_connectivity_up and counts by result; a success observes
+// cefiro_storage_agent_ceph_connectivity_up and counts by result; a success observes
 // its first answered command's round trip. A collect whose caller went away
 // or that the stopped collector refused records nothing, and neither does a
 // collect of a namespace that is not monitored. The periodic pass reads a

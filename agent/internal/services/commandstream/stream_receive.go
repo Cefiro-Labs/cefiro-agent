@@ -155,7 +155,7 @@ func (sm *StreamManager) routeReceivedCommand(ctx context.Context, from received
 	command = received.cmd
 	sm.logger.Info("Received command from API", "command_id", command.Id, "payload_type", commandpolicy.PayloadType(command))
 	if ping := command.GetPingRequest(); ping != nil {
-		// Pings are liveness, not commands: cefiro_agent_command_duration_seconds excludes them.
+		// Pings are liveness, not commands: cefiro_storage_agent_command_duration_seconds excludes them.
 		return sm.queuePong(ctx, withResultDelivery(received, &v1.CommandResult{CommandId: command.Id, Payload: &v1.CommandResult_PongResponse{PongResponse: &v1.PongResponse{Timestamp: time.Now().Unix(), ValidationId: ping.ValidationId}}}))
 	}
 	if ctx.Err() != nil {

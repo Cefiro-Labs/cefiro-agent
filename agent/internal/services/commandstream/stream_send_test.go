@@ -132,7 +132,7 @@ func TestDeliveryAttemptPanicDoesNotStopTheLane(t *testing.T) {
 // result for an API that sends no delivery ID) used to be sent inline, outside
 // the delivery lane: a send it gave up on was neither retried past a
 // disconnect nor counted. The lane counts it in
-// cefiro_agent_data_dropped_total (agent-commands criterion 12).
+// cefiro_storage_agent_data_dropped_total (agent-commands criterion 12).
 func TestResultWithoutDeliveryIDCountedOnGiveUp(t *testing.T) {
 	for _, tc := range []struct {
 		name string

@@ -114,7 +114,7 @@ func mixedFailureReboot(t *testing.T, remoteErr error) (string, string) {
 	require.NotEmpty(t, reason, "the internal report stream failure did not restart the agent")
 
 	var labels []string
-	for _, series := range g.Series("cefiro_agent_connection_reboot_triggers_total") {
+	for _, series := range g.Series("cefiro_storage_agent_connection_reboot_triggers_total") {
 		labels = append(labels, series.Labels["reason"])
 	}
 	require.Len(t, labels, 1)

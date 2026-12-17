@@ -31,7 +31,7 @@ func (r *recordingScraper) Reapply() error                                      
 // scraped as pushed.
 func TestKubeletScraperWiringFollowsTheAccessMode(t *testing.T) {
 	logger := slog.New(slog.NewTextHandler(io.Discard, nil))
-	reader := kubelet.TokenOptions{ServiceAccount: "cefiro-agent-kubelet-reader", Namespace: "cefiro-agent", File: "/var/run/cefiro/kubelet-token/token"}
+	reader := kubelet.TokenOptions{ServiceAccount: "cefiro-storage-agent-kubelet-reader", Namespace: "cefiro-storage-agent", File: "/var/run/cefiro/kubelet-token/token"}
 	for _, tc := range []struct {
 		mode    kubelet.Mode
 		rewrite bool

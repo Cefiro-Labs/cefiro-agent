@@ -42,7 +42,7 @@ func TestCordonAndRestoreAreGuardedPatchesOfTheMarkerAndSchedulingOnly(t *testin
 	st = h.step(st) // cordoning
 	patches := h.nodePatches()
 	require.Len(t, patches, 1)
-	require.Equal(t, "cefiro-agent", patches[0].PatchOptions.FieldManager)
+	require.Equal(t, "cefiro-storage-agent", patches[0].PatchOptions.FieldManager)
 	ops := decodeOps(t, patches[0].Patch)
 	require.Equal(t, map[string]any{"op": "test", "path": "/metadata/uid", "value": "node-uid"}, ops[0])
 	require.Equal(t, map[string]any{"op": "test", "path": "/metadata/resourceVersion", "value": "1"}, ops[1])

@@ -46,7 +46,7 @@ func (c *FuncComponent) Stop(context.Context) error {
 // LoopComponent makes a loop a component: Start runs it in its own goroutine
 // on a child of the start context, and Stop cancels it, waits for it to
 // return and then runs the cleanup once. The loop returns when its context
-// ends. A panic in it is counted in cefiro_agent_panics_total as
+// ends. A panic in it is counted in cefiro_storage_agent_panics_total as
 // {component="lifecycle", operation="<name>_run"} and becomes Stop's error.
 type LoopComponent struct {
 	name    string

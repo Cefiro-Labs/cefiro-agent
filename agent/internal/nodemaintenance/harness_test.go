@@ -498,7 +498,7 @@ func (h *harness) daemonSetPod(ns, name string) *corev1.Pod {
 }
 
 func (h *harness) agentPod() *corev1.Pod {
-	return h.pod(agentNS, agentPod, withLabels("app", "cefiro-agent"))
+	return h.pod(agentNS, agentPod, withLabels("app", "cefiro-storage-agent"))
 }
 
 func (h *harness) pdb(ns, name string, selector map[string]string, allowed int32) {

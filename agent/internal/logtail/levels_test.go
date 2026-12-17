@@ -90,7 +90,7 @@ func TestReadForbiddenLogsWarn(t *testing.T) {
 	s.namespaces = func() []string { return []string{"rook-ceph", "rook-ceph-b"} }
 	now := time.Now()
 	s.clock = func() time.Time { return now }
-	forbidden := apierrors.NewForbidden(schema.GroupResource{Resource: "pods/log"}, "rook-ceph-mon-a", errors.New(`User "system:serviceaccount:cefiro-agent:cefiro-agent" cannot get resource "pods/log"`))
+	forbidden := apierrors.NewForbidden(schema.GroupResource{Resource: "pods/log"}, "rook-ceph-mon-a", errors.New(`User "system:serviceaccount:cefiro-storage-agent:cefiro-storage-agent" cannot get resource "pods/log"`))
 	failures := map[string]error{
 		"mon":           forbidden,
 		"log-collector": forbidden,

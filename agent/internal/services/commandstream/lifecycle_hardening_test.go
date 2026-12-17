@@ -56,7 +56,7 @@ func TestFenceWaitPastResultDeadlineNeverStartsWrite(t *testing.T) {
 	})
 }
 
-// abandonedMetric is a collector whose cefiro_agent_command_handlers_abandoned_total
+// abandonedMetric is a collector whose cefiro_storage_agent_command_handlers_abandoned_total
 // a test reads, by handler type, through abandoned.
 type abandonedMetric struct {
 	collector *metrics.Collector
@@ -72,14 +72,14 @@ func newAbandonedMetric(t *testing.T) abandonedMetric {
 func (m abandonedMetric) abandoned(t *testing.T) map[string]int64 {
 	t.Helper()
 	counts := map[string]int64{}
-	for handler, n := range m.g.By("cefiro_agent_command_handlers_abandoned_total", "type") {
+	for handler, n := range m.g.By("cefiro_storage_agent_command_handlers_abandoned_total", "type") {
 		counts[handler] = int64(n)
 	}
 	return counts
 }
 
 // A handler still running at the 3m bound is abandoned and counted in
-// cefiro_agent_command_handlers_abandoned_total under its command type; one
+// cefiro_storage_agent_command_handlers_abandoned_total under its command type; one
 // instant earlier nothing is counted (criteria 17 and 29).
 func TestAbandonedHandlerIsCountedInMetric(t *testing.T) {
 	metric := newAbandonedMetric(t)
@@ -106,7 +106,7 @@ func TestAbandonedHandlerIsCountedInMetric(t *testing.T) {
 
 // Stopping the agent cancels the handler context. That is not a handler that
 // outlived its bound: the answer says the agent is stopping and the outcome is
-// unknown, and cefiro_agent_command_handlers_abandoned_total is untouched
+// unknown, and cefiro_storage_agent_command_handlers_abandoned_total is untouched
 // (criterion 36).
 func TestStopIsNotCountedAsAbandonment(t *testing.T) {
 	metric := newAbandonedMetric(t)
@@ -351,7 +351,7 @@ func TestCommandMetricsLabelPayloadAndOutcome(t *testing.T) {
 
 	// The duration histogram's _count is the command count.
 	counts := map[string]uint64{}
-	for _, series := range g.Series("cefiro_agent_command_duration_seconds") {
+	for _, series := range g.Series("cefiro_storage_agent_command_duration_seconds") {
 		counts[series.Labels["payload_type"]+"/"+series.Labels["outcome"]] += series.Count
 	}
 	require.Equal(t, map[string]uint64{

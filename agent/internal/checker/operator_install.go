@@ -28,7 +28,7 @@ const (
 // operatorInstallPermission is one access the operator-install bundle needs.
 type operatorInstallPermission struct{ verb, group, resource string }
 
-// operatorInstallPermissions mirrors the cefiro-agent chart's optional
+// operatorInstallPermissions mirrors the cefiro-storage-agent chart's optional
 // operator-install ClusterRole (rbac.operatorInstall.enabled): the Rook and
 // ceph-csi bundles create a Namespace, CRDs and cluster RBAC granting
 // permissions the agent does not hold itself (escalate + bind).

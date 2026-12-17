@@ -49,9 +49,9 @@ jobs:
           version: v4.3.0
       - name: Validate Helm chart
         run: |
-          helm dependency build deploy/helm/cefiro-agent
-          helm lint deploy/helm/cefiro-agent
-          helm template cefiro-agent deploy/helm/cefiro-agent --namespace cefiro-agent > /dev/null
+          helm dependency build deploy/helm/cefiro-storage-agent
+          helm lint deploy/helm/cefiro-storage-agent
+          helm template cefiro-storage-agent deploy/helm/cefiro-storage-agent --namespace cefiro-storage-agent > /dev/null
 
   docker-native:
     runs-on: ubuntu-24.04
@@ -66,9 +66,9 @@ jobs:
           context: .
           target: test
           load: true
-          tags: cefiro-agent:ci-test
+          tags: cefiro-storage-agent:ci-test
       - name: Run native Ceph tests
-        run: docker run --rm cefiro-agent:ci-test
+        run: docker run --rm cefiro-storage-agent:ci-test
       - name: Build runtime image
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
@@ -76,4 +76,4 @@ jobs:
           target: runtime-ceph-debian
           platforms: linux/amd64
           load: true
-          tags: cefiro-agent:ci-runtime
+          tags: cefiro-storage-agent:ci-runtime

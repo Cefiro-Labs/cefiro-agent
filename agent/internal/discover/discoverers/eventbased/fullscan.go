@@ -141,7 +141,7 @@ var scannedKinds = []schema.GroupVersionKind{
 func ScannedKinds() []schema.GroupVersionKind { return slices.Clone(scannedKinds) }
 
 // The scan sources that report the ceph-csi-operator CRs (csiKinds), as
-// cefiro_agent_discover_full_scan_source_failures_total counts them.
+// cefiro_storage_agent_discover_full_scan_source_failures_total counts them.
 const (
 	csiProfilesSource = "csi client profiles"
 	csiDriversSource  = "csi drivers"

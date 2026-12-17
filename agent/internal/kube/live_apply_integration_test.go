@@ -31,7 +31,7 @@ func TestLiveSSAOwnershipAndPreflight(t *testing.T) {
 	if ns == "" || path == "" {
 		t.Skip("explicit live test namespace and kubeconfig required")
 	}
-	require.True(t, strings.HasPrefix(ns, "cefiro-agent-ensayo-"), "refusing a non-ensayo namespace")
+	require.True(t, strings.HasPrefix(ns, "cefiro-storage-agent-ensayo-"), "refusing a non-ensayo namespace")
 	cfg, err := clientcmd.BuildConfigFromFlags("", path)
 	require.NoError(t, err)
 	client, err := dynamic.NewForConfig(cfg)

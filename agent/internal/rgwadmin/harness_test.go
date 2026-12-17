@@ -38,7 +38,7 @@ var quietLog = log.New(io.Discard, "", 0)
 const (
 	testStore    = "my-store"
 	testStoreNS  = "rook-ceph"
-	testAgentNS  = "cefiro-agent"
+	testAgentNS  = "cefiro-storage-agent"
 	testStoreUID = "0b4e3a52-7c1d-4f0e-9a43-5d2f8a1b6c77"
 	canaryPrefix = "CANARY-SECRET-"
 	adminAccess  = "ADMINACCESSKEY0001"

@@ -50,26 +50,26 @@ func histogramSeries(t *testing.T, reg *prometheus.Registry, family string, labe
 }
 
 // ObserveEventSend adds one sample, under its type and result, to
-// cefiro_agent_discover_event_send_seconds.
+// cefiro_storage_agent_discover_event_send_seconds.
 func TestEventSendLatencyHistogram(t *testing.T) {
 	resetMetrics()
 	reg := prometheus.NewRegistry()
 	EnsureMetricsRegistered(reg)
 	ObserveEventSend("added", "ok", 0.01)
-	h := histogramSeries(t, reg, "cefiro_agent_discover_event_send_seconds", map[string]string{"type": "added", "result": "ok"})
+	h := histogramSeries(t, reg, "cefiro_storage_agent_discover_event_send_seconds", map[string]string{"type": "added", "result": "ok"})
 	if h.GetSampleCount() != 1 || h.GetSampleSum() != 0.01 {
 		t.Fatalf("event send histogram: count %d sum %v, want one sample of 0.01", h.GetSampleCount(), h.GetSampleSum())
 	}
 }
 
 // ObserveFullScan adds one sample, under its result, to
-// cefiro_agent_discover_full_scan_seconds.
+// cefiro_storage_agent_discover_full_scan_seconds.
 func TestFullScanDurationHistogram(t *testing.T) {
 	resetMetrics()
 	reg := prometheus.NewRegistry()
 	EnsureMetricsRegistered(reg)
 	ObserveFullScan("ok", 0.2)
-	h := histogramSeries(t, reg, "cefiro_agent_discover_full_scan_seconds", map[string]string{"result": "ok"})
+	h := histogramSeries(t, reg, "cefiro_storage_agent_discover_full_scan_seconds", map[string]string{"result": "ok"})
 	if h.GetSampleCount() != 1 || h.GetSampleSum() != 0.2 {
 		t.Fatalf("full scan histogram: count %d sum %v, want one sample of 0.2", h.GetSampleCount(), h.GetSampleSum())
 	}
@@ -89,7 +89,7 @@ func TestQueueDepthGauge(t *testing.T) {
 			t.Fatalf("gather failed: %v", err)
 		}
 		for _, mf := range mfs {
-			if mf.GetName() == "cefiro_agent_discover_queue_depth" && len(mf.Metric) == 1 && mf.Metric[0].Gauge != nil {
+			if mf.GetName() == "cefiro_storage_agent_discover_queue_depth" && len(mf.Metric) == 1 && mf.Metric[0].Gauge != nil {
 				return mf.Metric[0].Gauge.GetValue()
 			}
 		}
@@ -117,7 +117,7 @@ func TestQueueDepthGauge(t *testing.T) {
 	}
 }
 
-// AddWatcher moves cefiro_agent_discover_watchers_active: up by the delta
+// AddWatcher moves cefiro_storage_agent_discover_watchers_active: up by the delta
 // while a watch is served, back down when it ends.
 func TestAddWatcherMovesTheWatchersActiveGauge(t *testing.T) {
 	resetMetrics()
@@ -129,7 +129,7 @@ func TestAddWatcherMovesTheWatchersActiveGauge(t *testing.T) {
 			t.Fatalf("gather failed: %v", err)
 		}
 		for _, mf := range mfs {
-			if mf.GetName() == "cefiro_agent_discover_watchers_active" && len(mf.Metric) == 1 {
+			if mf.GetName() == "cefiro_storage_agent_discover_watchers_active" && len(mf.Metric) == 1 {
 				return mf.Metric[0].Gauge.GetValue()
 			}
 		}

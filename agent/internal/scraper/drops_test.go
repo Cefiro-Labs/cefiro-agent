@@ -104,7 +104,7 @@ func TestScraperDropsAreCounted(t *testing.T) {
 	}
 }
 
-// scraperDrops sums every cefiro_agent_data_dropped_total series of the
+// scraperDrops sums every cefiro_storage_agent_data_dropped_total series of the
 // scraper subsystem, so a test can tell a path counted under exactly one
 // reason, or under none.
 func scraperDrops(t *testing.T) float64 {
@@ -113,7 +113,7 @@ func scraperDrops(t *testing.T) float64 {
 	require.NoError(t, err)
 	var total float64
 	for _, family := range families {
-		if family.GetName() != "cefiro_agent_data_dropped_total" {
+		if family.GetName() != "cefiro_storage_agent_data_dropped_total" {
 			continue
 		}
 		for _, m := range family.GetMetric() {

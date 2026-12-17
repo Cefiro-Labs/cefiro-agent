@@ -114,7 +114,7 @@ func collectorFamilies(t *testing.T) (map[string]inventoryFamily, map[string]met
 	for _, f := range c.Families() {
 		declared[f.Name] = f
 	}
-	for _, name := range []string{"cefiro_agent_errors_total", "cefiro_agent_panics_total"} {
+	for _, name := range []string{"cefiro_storage_agent_errors_total", "cefiro_storage_agent_panics_total"} {
 		declared[name] = metrics.Family{Name: name, Kind: metrics.KindCounter, SpecKind: "counter"}
 	}
 
@@ -233,19 +233,19 @@ func TestValidateNameRejectsOffConventionNames(t *testing.T) {
 		name string
 		kind metrics.Kind
 	}{
-		{"agent_commands_total", metrics.KindCounter},                   // old prefix
-		{"cefiro_discover_events_total", metrics.KindCounter},           // no agent segment
-		{"cefiro_agent_widgets_total", metrics.KindCounter},             // unknown subsystem
-		{"cefiro_agent_command_processed", metrics.KindCounter},         // counter without _total
-		{"cefiro_agent_reporting_queue_depth_total", metrics.KindGauge}, // gauge with _total
-		{"cefiro_agent_command_duration_ms", metrics.KindHistogram},     // histogram not in seconds
-		{"cefiro_agent_Command_total", metrics.KindCounter},             // uppercase
-		{"cefiro_agent_command__total", metrics.KindCounter},            // double underscore
-		{"cefiro_agent_errors_total", metrics.KindGauge},                // agent-wide family, wrong kind
+		{"agent_commands_total", metrics.KindCounter},                           // old prefix
+		{"cefiro_discover_events_total", metrics.KindCounter},                   // no agent segment
+		{"cefiro_storage_agent_widgets_total", metrics.KindCounter},             // unknown subsystem
+		{"cefiro_storage_agent_command_processed", metrics.KindCounter},         // counter without _total
+		{"cefiro_storage_agent_reporting_queue_depth_total", metrics.KindGauge}, // gauge with _total
+		{"cefiro_storage_agent_command_duration_ms", metrics.KindHistogram},     // histogram not in seconds
+		{"cefiro_storage_agent_Command_total", metrics.KindCounter},             // uppercase
+		{"cefiro_storage_agent_command__total", metrics.KindCounter},            // double underscore
+		{"cefiro_storage_agent_errors_total", metrics.KindGauge},                // agent-wide family, wrong kind
 	} {
 		assert.Error(t, metrics.ValidateName(tc.name, tc.kind), tc.name)
 	}
-	assert.NoError(t, metrics.ValidateName("cefiro_agent_command_handlers_abandoned_total", metrics.KindCounter))
+	assert.NoError(t, metrics.ValidateName("cefiro_storage_agent_command_handlers_abandoned_total", metrics.KindCounter))
 }
 
 // encodeInventory writes one family or drop site per line, so a change to

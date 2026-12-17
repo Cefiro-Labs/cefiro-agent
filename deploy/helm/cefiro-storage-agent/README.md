@@ -1,4 +1,4 @@
-Cefiro agent chart
+Cefiro Storage agent chart
 
 Images are selected only by `image.tag`. Source charts default to `latest` with
 `Always` (development). Published charts pin an immutable tag with `IfNotPresent`:
@@ -14,14 +14,14 @@ image digest and source revision as evidence. A new chart version rolls the pods
 an explicit `latest` still forces `Always`; explicit `Never` remains available
 for preloaded images. Platform: linux/amd64. Supply environment endpoints and
 credential Secret references in deployment values.
-See [deployment](https://cefiro.io/docs)
+See [deployment](https://storage.cefiro.io/docs)
 for verification and release policy.
 
-Installing from this source directory needs its `cefiro-common` library chart
-(`file://../cefiro-common`) vendored into the ignored `charts/` first; without it
+Installing from this source directory needs its `cefiro-storage-common` library chart
+(`file://../cefiro-storage-common`) vendored into the ignored `charts/` first; without it
 `helm template` and `helm install` stop with "found in Chart.yaml, but missing in
-charts/ directory: cefiro-common". Run `helm dependency build deploy/helm/cefiro-agent`. A published chart package already carries it
-([delivery](https://cefiro.io/docs)).
+charts/ directory: cefiro-storage-common". Run `helm dependency build deploy/helm/cefiro-storage-agent`. A published chart package already carries it
+([delivery](https://storage.cefiro.io/docs)).
 
 `values.schema.json` validates types before rendering. Use actual YAML booleans,
 not quoted strings, for RBAC/TLS flags. Keep `values.schema.json` aligned when changing the values contract.
@@ -44,13 +44,13 @@ Pod Security `privileged` (`enforce`, `audit`, `warn`). They are annotated
 `helm.sh/resource-policy: keep`, so an uninstall never deletes them. Keep the
 default `false` where Rook already runs: Helm refuses to install over an
 existing namespace. Criterion 95 of
-[the agent connection spec](https://cefiro.io/docs) has the
+[the agent connection spec](https://storage.cefiro.io/docs) has the
 details.
 
 ## RBAC and kubelet access
 
 What each toggle grants, rule by rule, is in
-[the agent connection spec](https://cefiro.io/docs).
+[the agent connection spec](https://storage.cefiro.io/docs).
 In short:
 
 - A Role in each namespace of `rbac.cephNamespaces` (default `rook-ceph`, the
@@ -74,7 +74,7 @@ In short:
   or StatefulSets and never replaces (`update`) an object. The API's generic
   resource routes are bounded by these rules too. What of what it reads the
   agent sends to Cefiro is narrower, and listed in
-  [the agent data scope spec](https://cefiro.io/docs).
+  [the agent data scope spec](https://storage.cefiro.io/docs).
 - `mountMaintenance.enabled` (default `true`) adds node patch, pod eviction in
   any namespace and PDB list, plus a Role in the release namespace for its
   helper Pods and journal ConfigMap (the only object the agent replaces, by
@@ -185,7 +185,7 @@ read-only hostPath `/proc` and `/sys` and a private debugfs (no hostPID), withou
 API credentials. Its namespace must still allow Pod Security `privileged`, because
 of those hostPath mounts and the added capabilities. Admission must allow these probes. The workflow requires explicit
 maintenance approval in Cefiro and respects disruption budgets. See
-[the procedure and supported scope](https://cefiro.io/docs).
+[the procedure and supported scope](https://storage.cefiro.io/docs).
 
 The agent chart is stateless: it creates no PVC and mounts no state volume.
 Legacy `persistence` values are accepted but ignored during upgrades. Previously

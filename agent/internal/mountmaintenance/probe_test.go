@@ -49,7 +49,7 @@ func TestDetachedKernelClientPreventsEmptyMountEvidence(t *testing.T) {
 }
 
 func TestProbeUsesRunningDigestWithoutAPICredentialsOrWritableHostPaths(t *testing.T) {
-	digest := "ghcr.io/cefiro-labs/cefiro-agent@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+	digest := "ghcr.io/cefiro-labs/cefiro-storage-agent@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
 	self := &corev1.Pod{Status: corev1.PodStatus{ContainerStatuses: []corev1.ContainerStatus{{Name: "agent", ImageID: digest}}}}
 	p, err := probePod(self, &journal{Status: cephx.MountMaintenance{OperationID: "operation"}, ProbeName: "probe"}, cephx.MountNode{Name: "node"}, "agent")
 	require.NoError(t, err)

@@ -19,7 +19,7 @@ import (
 const maxScrapeEncodedBytes = 8 << 20
 
 // The storage's own bounds. A rejected scrape is rolled back whole; each
-// rejection is counted in cefiro_agent_data_dropped_total, because Prometheus
+// rejection is counted in cefiro_storage_agent_data_dropped_total, because Prometheus
 // logs an append error only at debug and a commit error without a counter.
 const (
 	// reportSeriesHeadroom covers the series Prometheus appends to every

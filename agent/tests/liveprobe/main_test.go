@@ -51,7 +51,7 @@ func TestControlRejectsBrowserAndRebindingRequests(t *testing.T) {
 func TestProbeStampsTheManagementPolicyLikeTheAPI(t *testing.T) {
 	create := func() *v1.Command {
 		return &v1.Command{Id: "drill", Payload: &v1.Command_CreateYamlRequest{CreateYamlRequest: &v1.ApplyYamlRequest{
-			Yaml: "apiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: probe\n  namespace: cefiro-agent-ensayo-example\n"}}}
+			Yaml: "apiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: probe\n  namespace: cefiro-storage-agent-ensayo-example\n"}}}
 	}
 	cmd := create()
 	stampPolicy(cmd)

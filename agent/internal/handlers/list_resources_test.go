@@ -269,7 +269,7 @@ func (m *MockResourceManager) ConfirmKindAbsent(_ context.Context, gvk schema.Gr
 // readsIn is a read scope that admits namespaces (and refuses the reserved
 // ones whatever they are).
 func readsIn(namespaces ...string) ReadScope {
-	return ReadScope{Command: resourcepolicy.CommandScope{AgentNamespace: "cefiro-agent"}, Namespaces: func() []string { return namespaces }}
+	return ReadScope{Command: resourcepolicy.CommandScope{AgentNamespace: "cefiro-storage-agent"}, Namespaces: func() []string { return namespaces }}
 }
 
 // Spec: agent-data-scope criterion 13 (OD-P2). A list or a page of Pods,
@@ -278,9 +278,9 @@ func readsIn(namespaces ...string) ReadScope {
 // own, even when the scope names it, are refused with the read scope refusal
 // and no Kubernetes call; other kinds are not bounded by namespace.
 func TestListResourcesRefusesSystemNamespacesForScopedKinds(t *testing.T) {
-	scope := readsIn("rook-ceph", "apps", "kube-system", "cefiro-agent")
+	scope := readsIn("rook-ceph", "apps", "kube-system", "cefiro-storage-agent")
 	for _, kind := range []string{"Pod", "ConfigMap", "Event"} {
-		for _, namespace := range []string{"", "kube-system", "kube-public", "kube-node-lease", "cefiro-agent"} {
+		for _, namespace := range []string{"", "kube-system", "kube-public", "kube-node-lease", "cefiro-storage-agent"} {
 			for _, pageSize := range []int32{0, 10} {
 				rm := new(MockResourceManager)
 				res := HandleListResources(context.Background(), "c", rm, &pb.ListResourcesRequest{ApiVersion: "v1", Kind: kind, Namespace: namespace, PageSize: pageSize}, scope).GetListResourcesResponse()

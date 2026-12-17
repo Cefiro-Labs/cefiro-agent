@@ -1,8 +1,8 @@
-cefiro-agent {{ .Chart.AppVersion }} installed in namespace {{ .Release.Namespace }}.
+cefiro-storage-agent {{ .Chart.AppVersion }} installed in namespace {{ .Release.Namespace }}.
 
 Watch it register:
-  kubectl -n {{ .Release.Namespace }} rollout status deploy/{{ include "cefiro-agent.fullname" . }}
-  kubectl -n {{ .Release.Namespace }} logs -l app.kubernetes.io/name={{ include "cefiro-agent.name" . }} -f
+  kubectl -n {{ .Release.Namespace }} rollout status deploy/{{ include "cefiro-storage-agent.fullname" . }}
+  kubectl -n {{ .Release.Namespace }} logs -l app.kubernetes.io/name={{ include "cefiro-storage-agent.name" . }} -f
 
 The agent is connected once BOTH gRPC streams (CommandStream and
 ReportChanges) are up; the Agents page in the UI shows the state.
@@ -37,7 +37,7 @@ Streaming to: {{ .Values.api.httpScheme }}://{{ .Values.api.host }}:{{ .Values.a
   kubelet endpoints without verifying them. Provide the kubelet CA bundle with
   kubelet.caSecretName or kubelet.caConfigMapName instead.
 {{- end }}
-{{- if and (dig "enabled" true (default dict .Values.mountMaintenance)) (not (include "cefiro-agent.probePolicyEnabled" .)) }}
+{{- if and (dig "enabled" true (default dict .Values.mountMaintenance)) (not (include "cefiro-storage-agent.probePolicyEnabled" .)) }}
 
   WARNING: mount maintenance is on without its probe admission policy
   (mountMaintenance.admissionPolicy, Kubernetes 1.30+): the agent's account
@@ -51,7 +51,7 @@ Streaming to: {{ .Values.api.httpScheme }}://{{ .Values.api.host }}:{{ .Values.a
   networkPolicy.enabled=true and networkPolicy.metricsFrom to your scraper's
   namespace (example in values.yaml).
 {{- end }}
-{{- if not (include "cefiro-agent.workloadWritePolicyEnabled" .) }}
+{{- if not (include "cefiro-storage-agent.workloadWritePolicyEnabled" .) }}
 
   WARNING: the workload write admission policy is off (rbac.workloadWritePolicy,
   Kubernetes 1.30+): the agent's account can rewrite any Pod, Node or workload
@@ -73,7 +73,7 @@ RBAC writes with escalate+bind): the agent can grant itself any permission,
 so it is cluster-admin equivalent. Set rbac.operatorInstall.enabled=false if
 the operators are installed by other means.
 {{- end }}
-{{- if eq (include "cefiro-agent.rgwAdminOpsEnabled" .) "true" }}
+{{- if eq (include "cefiro-storage-agent.rgwAdminOpsEnabled" .) "true" }}
 RGW admin operations are enabled (objectStorage.adminOps.enabled): the agent may
 `get` any Secret in this namespace (RBAC cannot match a name by prefix); its code
 reads only the Secret of a store's admin operations user. Set it to false to

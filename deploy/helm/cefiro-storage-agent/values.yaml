@@ -1,10 +1,10 @@
-# Cefiro agent. Deployed into the CUSTOMER's cluster, not the SaaS cluster.
+# Cefiro Storage agent. Deployed into the CUSTOMER's cluster, not the SaaS cluster.
 #
-# Create cefiro-agent-credentials in the release namespace first, then:
-#   helm upgrade --install cefiro-agent oci://ghcr.io/cefiro-labs/charts/cefiro-agent --version "$AGENT_CHART_VERSION" --namespace cefiro-agent --create-namespace
+# Create cefiro-storage-agent-credentials in the release namespace first, then:
+#   helm upgrade --install cefiro-storage-agent oci://ghcr.io/cefiro-labs/charts/cefiro-storage-agent --version "$AGENT_CHART_VERSION" --namespace cefiro-storage-agent --create-namespace
 
 image:
-  repository: ghcr.io/cefiro-labs/cefiro-agent
+  repository: ghcr.io/cefiro-labs/cefiro-storage-agent
   # Published charts replace these two values: every package pins the
   # immutable image tag its CI run verified, with pullPolicy IfNotPresent
   # (docs/CI_DELIVERY.md). Only this source chart, used for development,
@@ -14,7 +14,7 @@ image:
 
 # The image is published to ghcr.io. If the package is private, create a
 # docker-registry secret in the namespace and name it here:
-#   kubectl -n cefiro-agent create secret docker-registry ghcr \
+#   kubectl -n cefiro-storage-agent create secret docker-registry ghcr \
 #     --docker-server=ghcr.io --docker-username=<user> --docker-password=<PAT>
 imagePullSecrets: []
 
@@ -25,7 +25,7 @@ imagePullSecrets: []
 # never a Secret object) in the clear on the wire.
 api:
   # Hostname or IP of the Cefiro API, without scheme, port or path. Required.
-  host: cefiro.io
+  host: agents.storage.cefiro.io
   httpScheme: https
   httpPort: 443
   httpTokenPath: /oauth2/token
@@ -65,7 +65,7 @@ api:
 # secret and in your shell history. The secret must hold the keys
 # AGENT_API_CLIENT_ID and AGENT_API_CLIENT_SECRET.
 credentials:
-  existingSecret: cefiro-agent-credentials
+  existingSecret: cefiro-storage-agent-credentials
   # Increment whenever the credentials change (the external Secret, or
   # clientSecret below); this rolls the pod. The pod template never carries a
   # hash of the secret itself. Without a bump the agent keeps its old secret

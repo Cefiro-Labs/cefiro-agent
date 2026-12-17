@@ -147,37 +147,37 @@ func (b *builder) gauge(name, help, specKind string, labels ...string) *gaugeSet
 func NewCollector(reg prometheus.Registerer) (*Collector, error) {
 	b := &builder{reg: reg}
 	c := &Collector{
-		commandDuration: b.fineHistogram("cefiro_agent_command_duration_seconds", "The execution time of commands in seconds.", "payload_type", "outcome"),
-		heartbeatsTotal: b.counter("cefiro_agent_connection_heartbeats_total", "Heartbeats sent to the platform."),
+		commandDuration: b.fineHistogram("cefiro_storage_agent_command_duration_seconds", "The execution time of commands in seconds.", "payload_type", "outcome"),
+		heartbeatsTotal: b.counter("cefiro_storage_agent_connection_heartbeats_total", "Heartbeats sent to the platform."),
 
-		commandHandlersAbandoned: b.counter("cefiro_agent_command_handlers_abandoned_total", "Command handlers still running when the agent's handler bound expired.", "type"),
-		commandLegacyWrites:      b.counter("cefiro_agent_command_legacy_writes_total", "Kubernetes writes received as a legacy payload instead of its generic form, by payload type.", "payload_type"),
+		commandHandlersAbandoned: b.counter("cefiro_storage_agent_command_handlers_abandoned_total", "Command handlers still running when the agent's handler bound expired.", "type"),
+		commandLegacyWrites:      b.counter("cefiro_storage_agent_command_legacy_writes_total", "Kubernetes writes received as a legacy payload instead of its generic form, by payload type.", "payload_type"),
 
-		connectionAttempts:  b.counter("cefiro_agent_connection_attempts_total", "Stream connection attempts by endpoint and result.", "endpoint", "protocol", "result"),
-		healthCheckFailures: b.counter("cefiro_agent_health_check_failures_total", "Health checks that reported a status other than healthy, by check.", "check"),
+		connectionAttempts:  b.counter("cefiro_storage_agent_connection_attempts_total", "Stream connection attempts by endpoint and result.", "endpoint", "protocol", "result"),
+		healthCheckFailures: b.counter("cefiro_storage_agent_health_check_failures_total", "Health checks that reported a status other than healthy, by check.", "check"),
 
-		cephParseErrors:     b.counter("cefiro_agent_ceph_parse_errors_total", "Ceph parsing errors (Secrets/ConfigMaps).", "kind", "namespace", "reason"),
-		cephConnInfoUpdates: b.counter("cefiro_agent_ceph_conninfo_updates_total", "CephConnInfo updates per namespace.", "namespace"),
+		cephParseErrors:     b.counter("cefiro_storage_agent_ceph_parse_errors_total", "Ceph parsing errors (Secrets/ConfigMaps).", "kind", "namespace", "reason"),
+		cephConnInfoUpdates: b.counter("cefiro_storage_agent_ceph_conninfo_updates_total", "CephConnInfo updates per namespace.", "namespace"),
 
-		cephConnectivityAttempts: b.counter("cefiro_agent_ceph_connectivity_attempts_total", "Ceph connectivity readings by result, one per collect of a namespace.", "namespace", "result"),
-		cephConnectivityLatency:  b.fineHistogram("cefiro_agent_ceph_connectivity_latency_seconds", "Round trip of a Ceph collect's first answered command on its cached connection.", "namespace"),
+		cephConnectivityAttempts: b.counter("cefiro_storage_agent_ceph_connectivity_attempts_total", "Ceph connectivity readings by result, one per collect of a namespace.", "namespace", "result"),
+		cephConnectivityLatency:  b.fineHistogram("cefiro_storage_agent_ceph_connectivity_latency_seconds", "Round trip of a Ceph collect's first answered command on its cached connection.", "namespace"),
 
-		retryDelay: b.histogram("cefiro_agent_retry_delay_seconds", "Backoff delay applied before a retry attempt.", "operation"),
+		retryDelay: b.histogram("cefiro_storage_agent_retry_delay_seconds", "Backoff delay applied before a retry attempt.", "operation"),
 
-		heartbeatFailures:      b.counter("cefiro_agent_connection_heartbeat_failures_total", "Heartbeats that failed to send."),
-		sendFailures:           b.counter("cefiro_agent_connection_send_failures_total", "Command stream sends that failed."),
-		connectionStateChanges: b.counter("cefiro_agent_connection_state_changes_total", "Stream connection state changes seen by the connection monitor."),
+		heartbeatFailures:      b.counter("cefiro_storage_agent_connection_heartbeat_failures_total", "Heartbeats that failed to send."),
+		sendFailures:           b.counter("cefiro_storage_agent_connection_send_failures_total", "Command stream sends that failed."),
+		connectionStateChanges: b.counter("cefiro_storage_agent_connection_state_changes_total", "Stream connection state changes seen by the connection monitor."),
 
-		connectionMonitorHealthChecks:   b.counter("cefiro_agent_connection_health_checks_total", "Health checks performed by the connection monitor, by result.", "result"),
-		connectionMonitorRebootTriggers: b.counter("cefiro_agent_connection_reboot_triggers_total", "Stream reboots triggered by the connection monitor, by reason.", "reason"),
+		connectionMonitorHealthChecks:   b.counter("cefiro_storage_agent_connection_health_checks_total", "Health checks performed by the connection monitor, by result.", "result"),
+		connectionMonitorRebootTriggers: b.counter("cefiro_storage_agent_connection_reboot_triggers_total", "Stream reboots triggered by the connection monitor, by reason.", "reason"),
 
-		cephWatchers:        b.gauge("cefiro_agent_ceph_watchers_active", "Active Rook Secret/ConfigMap watchers per Ceph namespace and kind.", "up/down counter", "namespace", "kind"),
-		cephConnectivity:    b.gauge("cefiro_agent_ceph_connectivity_up", "Ceph monitor reachability (1=reachable, 0=unreachable).", "gauge", "namespace"),
-		cephLastUpdate:      b.gauge("cefiro_agent_ceph_conninfo_last_update_timestamp_seconds", "Unix timestamp (seconds) of last CephConnInfo update per namespace.", "gauge", "namespace"),
-		reportState:         b.gauge("cefiro_agent_reporting_state", "Report persistence state: Unix seconds of the last persistence ACK and of the receipt awaited since.", "gauge", "state"),
-		changeQueueLength:   b.gauge("cefiro_agent_reporting_queue_depth", "Change sets waiting in the reporting queue in front of the stream.", "gauge"),
-		connMonServiceState: b.gauge("cefiro_agent_connection_service_up", "Stream state seen by the connection monitor (1=connected, 0=disconnected).", "gauge", "service"),
-		connMonFailureCount: b.gauge("cefiro_agent_connection_service_consecutive_failures", "Consecutive failures of a stream seen by the connection monitor.", "gauge", "service"),
+		cephWatchers:        b.gauge("cefiro_storage_agent_ceph_watchers_active", "Active Rook Secret/ConfigMap watchers per Ceph namespace and kind.", "up/down counter", "namespace", "kind"),
+		cephConnectivity:    b.gauge("cefiro_storage_agent_ceph_connectivity_up", "Ceph monitor reachability (1=reachable, 0=unreachable).", "gauge", "namespace"),
+		cephLastUpdate:      b.gauge("cefiro_storage_agent_ceph_conninfo_last_update_timestamp_seconds", "Unix timestamp (seconds) of last CephConnInfo update per namespace.", "gauge", "namespace"),
+		reportState:         b.gauge("cefiro_storage_agent_reporting_state", "Report persistence state: Unix seconds of the last persistence ACK and of the receipt awaited since.", "gauge", "state"),
+		changeQueueLength:   b.gauge("cefiro_storage_agent_reporting_queue_depth", "Change sets waiting in the reporting queue in front of the stream.", "gauge"),
+		connMonServiceState: b.gauge("cefiro_storage_agent_connection_service_up", "Stream state seen by the connection monitor (1=connected, 0=disconnected).", "gauge", "service"),
+		connMonFailureCount: b.gauge("cefiro_storage_agent_connection_service_consecutive_failures", "Consecutive failures of a stream seen by the connection monitor.", "gauge", "service"),
 	}
 	if b.err != nil {
 		for _, done := range b.registered {

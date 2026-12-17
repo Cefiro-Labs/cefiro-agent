@@ -120,7 +120,7 @@ func TestWriteOwnershipWithKubeAPIServer(t *testing.T) {
 	ownUpdateEntries := func(obj *unstructured.Unstructured) int {
 		count := 0
 		for _, entry := range obj.GetManagedFields() {
-			if entry.Manager == "cefiro-agent" && entry.Operation == metav1.ManagedFieldsOperationUpdate {
+			if entry.Manager == "cefiro-storage-agent" && entry.Operation == metav1.ManagedFieldsOperationUpdate {
 				count++
 			}
 		}
@@ -199,7 +199,7 @@ spec:
 			crd, err := apiext.ApiextensionsV1().CustomResourceDefinitions().Get(ctx, fmt.Sprintf("things%d.envtest.cefiro.io", i), metav1.GetOptions{})
 			require.NoError(t, err)
 			for _, entry := range crd.ManagedFields {
-				assert.False(t, entry.Manager == "cefiro-agent" && entry.Operation == metav1.ManagedFieldsOperationUpdate,
+				assert.False(t, entry.Manager == "cefiro-storage-agent" && entry.Operation == metav1.ManagedFieldsOperationUpdate,
 					"CRD %d keeps the agent's Update ownership: %v", i, crd.ManagedFields)
 			}
 		}
@@ -242,7 +242,7 @@ spec:
 	t.Run("earlier create and feature patch", func(t *testing.T) {
 		_, err := configMaps.Create(ctx, &unstructured.Unstructured{Object: map[string]any{
 			"apiVersion": "v1", "kind": "ConfigMap", "metadata": map[string]any{"name": "legacy-config", "namespace": ns},
-			"data": map[string]any{"a": "1"}}}, metav1.CreateOptions{FieldManager: "cefiro-agent"})
+			"data": map[string]any{"a": "1"}}}, metav1.CreateOptions{FieldManager: "cefiro-storage-agent"})
 		require.NoError(t, err)
 		require.Empty(t, run(t, featurePatch("legacy-config", `{"data":{"b":"1"}}`)).GetUpdateResourceResponse().GetError())
 
@@ -289,7 +289,7 @@ spec:
 		require.Equal(t, map[string]any{"a": "1", "b": "1", "c": "1"}, liveData(t, "operator-config"), "a partial editor apply keeps the feature's fields")
 
 		failure := manifest(t, editorApply(configMap("operator-config", `{"a": "9"}`)))
-		require.Contains(t, failure, `conflict with "cefiro-agent"`)
+		require.Contains(t, failure, `conflict with "cefiro-storage-agent"`)
 		require.Equal(t, "1", liveData(t, "operator-config")["a"])
 
 		require.Empty(t, manifest(t, featureApply(configMap("operator-config", `{"a": "1", "b": "1"}`))))
@@ -331,7 +331,7 @@ spec:
 	t.Run("editor patch survives the migration of the agent's own fields", func(t *testing.T) {
 		_, err := configMaps.Create(ctx, &unstructured.Unstructured{Object: map[string]any{
 			"apiVersion": "v1", "kind": "ConfigMap", "metadata": map[string]any{"name": "older-config", "namespace": ns},
-			"data": map[string]any{"a": "1"}}}, metav1.CreateOptions{FieldManager: "cefiro-agent"})
+			"data": map[string]any{"a": "1"}}}, metav1.CreateOptions{FieldManager: "cefiro-storage-agent"})
 		require.NoError(t, err)
 		require.Empty(t, run(t, editorPatch("older-config", `{"data":{"u":"user-added"}}`)).GetUpdateResourceResponse().GetError())
 		require.Empty(t, manifest(t, featureApply(configMap("older-config", `{"a": "2"}`))))

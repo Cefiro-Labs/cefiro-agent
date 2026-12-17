@@ -38,7 +38,7 @@ func TestAdvertisedCapabilitiesTable(t *testing.T) {
 		for _, node := range []bool{false, true} {
 			for _, ceph := range []bool{false, true} {
 				for probeName, probe := range probes {
-					for _, ns := range []string{"", "cefiro-agent"} {
+					for _, ns := range []string{"", "cefiro-storage-agent"} {
 						// "off with executor": the value is off though an executor is
 						// wired, so the value alone withholds the capability.
 						for _, rgw := range []string{"off", "off with executor", "on", "on without executor"} {

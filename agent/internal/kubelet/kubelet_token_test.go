@@ -27,8 +27,8 @@ import (
 
 const (
 	agentToken  = "agent-sa-token-with-cluster-wide-rbac"
-	readerName  = "cefiro-agent-kubelet-reader"
-	agentNS     = "cefiro-agent"
+	readerName  = "cefiro-storage-agent-kubelet-reader"
+	agentNS     = "cefiro-storage-agent"
 	readerToken = "kubelet-reader-token"
 )
 

@@ -72,7 +72,7 @@ func (l *resultLanes) attemptDelivery(parent context.Context, p *pendingDelivery
 }
 
 // logUndelivered logs and counts a result that will never reach the API, by
-// reason, in cefiro_agent_data_dropped_total{subsystem="command"}.
+// reason, in cefiro_storage_agent_data_dropped_total{subsystem="command"}.
 func (l *resultLanes) logUndelivered(result *v1.CommandResult, err error, reason string) {
 	l.logger.Warn("Command result receipt unavailable; outcome may require reconciliation", "command_id", result.CommandId, "reason", reason, "error", err)
 	metrics.CountDrop(metrics.DropCommand, reason)

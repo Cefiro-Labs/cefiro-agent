@@ -19,7 +19,7 @@ import (
 // drives runMain, so a swallowed panic reports "Agent shut down gracefully" and
 // exits 0 for what is a crash.
 func TestRun_PanicIsRecoveredAndReturnedAsError(t *testing.T) {
-	panics := metricstest.Default(t).Watch("cefiro_agent_panics_total")
+	panics := metricstest.Default(t).Watch("cefiro_storage_agent_panics_total")
 	a := newTestAgent(t, withDependencies(func(deps *agentDependencies) {
 		deps.runAPIConnect = func(*Agent, context.Context) error {
 			panic("boom in the dial path")

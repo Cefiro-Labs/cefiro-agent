@@ -294,7 +294,7 @@ func TestHealthService_StoreWithoutCollector(t *testing.T) {
 // with its stack and counted.
 func TestHealthService_PanickingCheckerIsUnhealthyAndTheCycleGoesOn(t *testing.T) {
 	var logs bytes.Buffer
-	panics := metricstest.Default(t).Watch("cefiro_agent_panics_total")
+	panics := metricstest.Default(t).Watch("cefiro_storage_agent_panics_total")
 	hs := NewHealthService(slog.New(slog.NewTextHandler(&logs, nil)), nil, "v", config.HealthCheckConfig{Timeout: time.Second})
 	// A stale healthy entry, as if a previous cycle succeeded: the panic must
 	// overwrite it, not freeze it in the readiness aggregate.
@@ -317,7 +317,7 @@ func TestHealthService_PanickingCheckerIsUnhealthyAndTheCycleGoesOn(t *testing.T
 // restart, so liveness fails after livenessCycles without a tick.
 func TestHealthService_LoopPanicIsCountedAndLivenessFails(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
-		panics := metricstest.Default(t).Watch("cefiro_agent_panics_total")
+		panics := metricstest.Default(t).Watch("cefiro_storage_agent_panics_total")
 		hs := quietService(20*time.Millisecond, 10*time.Millisecond)
 		calls := 0
 		panicking := true

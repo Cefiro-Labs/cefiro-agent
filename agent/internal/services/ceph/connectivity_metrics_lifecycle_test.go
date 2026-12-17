@@ -14,7 +14,7 @@ func assertCurrentNamespaceReadings(t *testing.T, g *metricstest.Gatherer, wantN
 	if wantNamespace != "" {
 		wantCount = 1
 	}
-	for _, name := range []string{"cefiro_agent_ceph_connectivity_up", "cefiro_agent_ceph_conninfo_last_update_timestamp_seconds"} {
+	for _, name := range []string{"cefiro_storage_agent_ceph_connectivity_up", "cefiro_storage_agent_ceph_conninfo_last_update_timestamp_seconds"} {
 		series := g.Series(name)
 		for _, s := range series {
 			if wantNamespace == "" || s.Labels["namespace"] != wantNamespace {

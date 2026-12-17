@@ -1,25 +1,25 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: {{ include "cefiro-agent.fullname" . }}-config
+  name: {{ include "cefiro-storage-agent.fullname" . }}-config
   labels:
-    {{- include "cefiro-agent.labels" . | nindent 4 }}
+    {{- include "cefiro-storage-agent.labels" . | nindent 4 }}
 data:
   AGENT_MOUNT_MAINTENANCE_ENABLED: {{ dig "enabled" true (default dict .Values.mountMaintenance) | quote }}
   AGENT_NODE_MAINTENANCE_ENABLED: {{ dig "enabled" true (default dict .Values.nodeMaintenance) | quote }}
   AGENT_MIRROR_PEERING_ENABLED: {{ dig "enabled" false (default dict (dig "peering" dict (default dict .Values.mirroring))) | quote }}
   AGENT_MIRROR_FAILOVER_ENABLED: {{ dig "enabled" false (default dict (dig "failover" dict (default dict .Values.mirroring))) | quote }}
   AGENT_CEPH_WORKLOAD_PERF_ENABLED: {{ dig "enabled" true (default dict .Values.workloadPerformance) | quote }}
-  AGENT_RGW_ADMIN_OPS_ENABLED: {{ include "cefiro-agent.rgwAdminOpsEnabled" . | quote }}
+  AGENT_RGW_ADMIN_OPS_ENABLED: {{ include "cefiro-storage-agent.rgwAdminOpsEnabled" . | quote }}
   AGENT_LOG_LEVEL: {{ .Values.config.logLevel | quote }}
   AGENT_DEBUG_CEPH_JSON: {{ .Values.config.debugCephJson | quote }}
   AGENT_METRICS_ADDRESS: {{ printf ":%v" .Values.config.metricsPort | quote }}
   AGENT_DIAGNOSTIC_ADDRESS: {{ printf ":%v" .Values.config.diagnosticPort | quote }}
-  AGENT_K8S_KUBELET_ACCESS: {{ include "cefiro-agent.kubeletAccess" . | quote }}
-  AGENT_K8S_KUBELET_CA_FILE: {{ include "cefiro-agent.kubeletCAFile" . | quote }}
+  AGENT_K8S_KUBELET_ACCESS: {{ include "cefiro-storage-agent.kubeletAccess" . | quote }}
+  AGENT_K8S_KUBELET_CA_FILE: {{ include "cefiro-storage-agent.kubeletCAFile" . | quote }}
   AGENT_K8S_KUBELET_INSECURE_SKIP_VERIFY: {{ .Values.kubelet.insecureSkipVerify | quote }}
-  AGENT_K8S_KUBELET_SERVICE_ACCOUNT: {{ include "cefiro-agent.kubeletReaderName" . | quote }}
-  AGENT_K8S_KUBELET_TOKEN_FILE: {{ printf "%s/token" (include "cefiro-agent.kubeletTokenDir" .) | quote }}
+  AGENT_K8S_KUBELET_SERVICE_ACCOUNT: {{ include "cefiro-storage-agent.kubeletReaderName" . | quote }}
+  AGENT_K8S_KUBELET_TOKEN_FILE: {{ printf "%s/token" (include "cefiro-storage-agent.kubeletTokenDir" .) | quote }}
   AGENT_API_HOST: {{ .Values.api.host | quote }}
   AGENT_API_HTTP_SCHEME: {{ .Values.api.httpScheme | quote }}
   AGENT_API_HTTP_PORT: {{ .Values.api.httpPort | quote }}
@@ -29,20 +29,20 @@ data:
   AGENT_API_GRPC_TLS_ENABLED: {{ .Values.api.grpcTlsEnabled | quote }}
   AGENT_API_TLS_INSECURE_SKIP_VERIFY: {{ .Values.api.tlsInsecureSkipVerify | quote }}
   AGENT_ALLOW_INSECURE_TRANSPORT: {{ .Values.api.allowInsecureTransport | default false | quote }}
-  {{- with include "cefiro-agent.memoryThresholdMb" (list . "memoryWarningThresholdMb" 70) }}
+  {{- with include "cefiro-storage-agent.memoryThresholdMb" (list . "memoryWarningThresholdMb" 70) }}
   AGENT_HEALTH_CHECKS_MEMORY_WARNING_THRESHOLD_MB: {{ . | quote }}
   {{- end }}
-  {{- with include "cefiro-agent.memoryThresholdMb" (list . "memoryCriticalThresholdMb" 90) }}
+  {{- with include "cefiro-storage-agent.memoryThresholdMb" (list . "memoryCriticalThresholdMb" 90) }}
   AGENT_HEALTH_CHECKS_MEMORY_CRITICAL_THRESHOLD_MB: {{ . | quote }}
   {{- end }}
   AGENT_SHUTDOWN_TIMEOUT: {{ printf "%ds" (int .Values.config.shutdownTimeoutSeconds) | quote }}
-  {{- with include "cefiro-agent.apiCAFile" . }}
+  {{- with include "cefiro-storage-agent.apiCAFile" . }}
   AGENT_API_TLS_CA_FILE: {{ . }}
   {{- end }}
   {{- if .Values.api.tlsSecretName }}
   AGENT_API_TLS_CLIENT_CERT_FILE: /etc/cefiro/api-tls/tls.crt
   AGENT_API_TLS_CLIENT_KEY_FILE: /etc/cefiro/api-tls/tls.key
   {{- end }}
-  {{- if and (eq (include "cefiro-agent.rgwAdminOpsEnabled" .) "true") (dig "adminOps" "caBundle" "" (default dict .Values.objectStorage)) }}
+  {{- if and (eq (include "cefiro-storage-agent.rgwAdminOpsEnabled" .) "true") (dig "adminOps" "caBundle" "" (default dict .Values.objectStorage)) }}
   AGENT_RGW_ADMIN_OPS_CA_FILE: /etc/cefiro/rgw-ca/ca.crt
   {{- end }}

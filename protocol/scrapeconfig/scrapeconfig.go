@@ -331,7 +331,7 @@ const kubeletAndAgentJobs = `  # Kubelet volume stats: per-PVC capacity/used/ava
   # an unconfigured one (no series arrive either way, the pod stays Ready and
   # /health says healthy). Verified live 2026-08-03: a connected agent was
   # already sitting on agent_change_dropped_total{reason="send_failed"}=6 with
-  # nothing surfacing it (now cefiro_agent_data_dropped_total{subsystem="reporting"}).
+  # nothing surfacing it (now cefiro_storage_agent_data_dropped_total{subsystem="reporting"}).
   - job_name: agent-self
     follow_redirects: false
     kubernetes_sd_configs:
@@ -342,9 +342,9 @@ const kubeletAndAgentJobs = `  # Kubelet volume stats: per-PVC capacity/used/ava
       # The agent pod as the chart labels it (app.kubernetes.io/component,
       # stable under nameOverride, or app.kubernetes.io/name, its Deployment
       # selector, for charts that predate the component label), or
-      # app=cefiro-agent on a hand-written manifest.
+      # app=cefiro-storage-agent on a hand-written manifest.
       - source_labels: [__meta_kubernetes_pod_label_app_kubernetes_io_name, __meta_kubernetes_pod_label_app_kubernetes_io_component, __meta_kubernetes_pod_label_app]
-        regex: cefiro-agent;.*;.*|.*;cefiro-agent;.*|.*;.*;cefiro-agent
+        regex: cefiro-storage-agent;.*;.*|.*;cefiro-storage-agent;.*|.*;.*;cefiro-storage-agent
         action: keep
       # Its container port named metrics (config.metricsPort, 9090 by
       # default): discovery makes one target per container port, at pod
@@ -370,7 +370,7 @@ const kubeletAndAgentJobs = `  # Kubelet volume stats: per-PVC capacity/used/ava
       # agents (drop it once the oldest agent the API serves is a88fe57f or
       # later; version window, docs/specs/agent-connection.md).
       - source_labels: [__name__]
-        regex: cefiro_agent_(data_dropped_total|reporting_queue_depth|connection_send_failures_total|connection_heartbeat_failures_total|connection_state_changes_total)|go_goroutines|agent_(change_dropped_total|change_queue_length|send_failures_total|heartbeat_failures_total|connection_state_changes_total|goroutines)
+        regex: cefiro_storage_agent_(data_dropped_total|reporting_queue_depth|connection_send_failures_total|connection_heartbeat_failures_total|connection_state_changes_total)|go_goroutines|agent_(change_dropped_total|change_queue_length|send_failures_total|heartbeat_failures_total|connection_state_changes_total|goroutines)
         action: keep
       # otel_scope_* was stamped on every series by the OTel Prometheus exporter
       # that agents before the client_golang migration (docs/specs/agent-metrics.md)

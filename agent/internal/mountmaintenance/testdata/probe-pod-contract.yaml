@@ -9,7 +9,7 @@ namePrefix: cefiro-mount-
 label: cefiro.io/cephx-mount-probe
 container: probe
 command:
-  - /usr/local/bin/cefiro-agent
+  - /usr/local/bin/cefiro-storage-agent
 probeFlag: --cephx-mount-probe
 maxActiveDeadlineSeconds: 90
 hostPathVolumes:

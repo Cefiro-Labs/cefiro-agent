@@ -15,22 +15,22 @@ const (
 	KindHistogram
 )
 
-const namePrefix = "cefiro_agent_"
+const namePrefix = "cefiro_storage_agent_"
 
-var namePattern = regexp.MustCompile(`^cefiro_agent_[a-z][a-z0-9]*(_[a-z0-9]+)+$`)
+var namePattern = regexp.MustCompile(`^cefiro_storage_agent_[a-z][a-z0-9]*(_[a-z0-9]+)+$`)
 
 // subsystems is the closed list of <subsystem> segments.
 var subsystems = []string{"command", "connection", "ceph", "reporting", "discover", "retry", "health"}
 
 // agentWide families carry no subsystem.
 var agentWide = map[string]Kind{
-	"cefiro_agent_errors_total":       KindCounter,
-	"cefiro_agent_panics_total":       KindCounter,
-	"cefiro_agent_data_dropped_total": KindCounter,
+	"cefiro_storage_agent_errors_total":       KindCounter,
+	"cefiro_storage_agent_panics_total":       KindCounter,
+	"cefiro_storage_agent_data_dropped_total": KindCounter,
 }
 
 // ValidateName reports whether name follows the agent's naming convention for
-// its kind: cefiro_agent_<subsystem>_<name>[_<unit>], counters ending in
+// its kind: cefiro_storage_agent_<subsystem>_<name>[_<unit>], counters ending in
 // _total, histograms in _seconds, gauges never in _total.
 func ValidateName(name string, kind Kind) error {
 	if !namePattern.MatchString(name) {

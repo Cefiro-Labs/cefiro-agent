@@ -38,7 +38,7 @@ type Policy struct {
 	// OnRetry runs after a failed attempt, before its wait (logging).
 	OnRetry func(attempt int, err error, wait time.Duration)
 	// Name labels the retry metric; Metrics, when set, records each wait
-	// before a retry (cefiro_agent_retry_delay_seconds, whose _count counts
+	// before a retry (cefiro_storage_agent_retry_delay_seconds, whose _count counts
 	// the retries begun).
 	Name    string
 	Metrics *metrics.Collector

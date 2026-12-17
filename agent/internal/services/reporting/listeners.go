@@ -70,7 +70,7 @@ func (l *Listeners) listenRecovering(
 	defer func() {
 		if recovered := recover(); recovered != nil {
 			// Logged with its stack and counted in
-			// cefiro_agent_panics_total{component="reporting",operation="listenAndReportChanges"}
+			// cefiro_storage_agent_panics_total{component="reporting",operation="listenAndReportChanges"}
 			// (a nil handler too).
 			l.errorHandler.HandlePanic(ctx, recovered, "reporting", "listenAndReportChanges")
 			resume = ctx.Err() == nil

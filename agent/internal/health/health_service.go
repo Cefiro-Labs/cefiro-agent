@@ -288,7 +288,7 @@ func (hs *HealthService) drain(ctx context.Context, pending map[string]HealthChe
 }
 
 // store makes health the checker's latest result and counts it in
-// cefiro_agent_health_check_failures_total when it is not healthy. Every path
+// cefiro_storage_agent_health_check_failures_total when it is not healthy. Every path
 // that stores a result goes through it: an answer, a panic, a checker past the
 // check budget and one skipped because its previous run is still in flight.
 // Counting only answers missed exactly the hung and broken checks.

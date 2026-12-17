@@ -11,7 +11,7 @@ import (
 
 // Every runs tick once per interval until ctx ends, and once at the start
 // when immediate is set. A tick that panics is recovered by Recover: logged
-// with its stack, counted in cefiro_agent_panics_total{component,operation},
+// with its stack, counted in cefiro_storage_agent_panics_total{component,operation},
 // and the next tick runs on the usual cadence. tick gets ctx and should
 // return once ctx ends. interval must be positive (time.NewTicker).
 func Every(ctx context.Context, interval time.Duration, immediate bool, logger *slog.Logger, component, operation string, tick func(context.Context)) {
@@ -31,7 +31,7 @@ func Every(ctx context.Context, interval time.Duration, immediate bool, logger *
 }
 
 // Recover runs fn and recovers a panic in it: one Error line "Panic recovered"
-// with the stack, and one cefiro_agent_panics_total{component,operation}
+// with the stack, and one cefiro_storage_agent_panics_total{component,operation}
 // (docs/specs/agent-metrics.md criteria 10 and 12). It reports whether fn
 // panicked. A loop with channels besides its ticker wraps each iteration's
 // work in it; a plain ticker loop uses Every.

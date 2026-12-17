@@ -26,7 +26,7 @@ import (
 // docs/specs/kubernetes-writes.md, criterion 52: the write's origin picks the
 // Server-Side Apply field manager. The generic editor applies as
 // cefiro-editor, so its partial manifests never prune what Cefiro's features
-// applied as cefiro-agent, and it never migrates the agent's own ownership
+// applied as cefiro-storage-agent, and it never migrates the agent's own ownership
 // (criterion 51).
 func TestEditorApplyUsesEditorFieldManager(t *testing.T) {
 	const manifest = "apiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: c\n  namespace: apps\ndata:\n  a: b\n"
@@ -59,8 +59,8 @@ func TestEditorApplyUsesEditorFieldManager(t *testing.T) {
 	}{
 		"editor": {editor(), "cefiro-editor"},
 		"generic feature": {&v1.Command{Id: "apply", Payload: &v1.Command_GenericApplyYamlRequest{GenericApplyYamlRequest: &v1.ApplyYamlRequest{
-			Yaml: manifest, Origin: v1.WriteOrigin_WRITE_ORIGIN_FEATURE}}}, "cefiro-agent"},
-		"legacy feature": {&v1.Command{Id: "apply", Payload: &v1.Command_ApplyYamlRequest{ApplyYamlRequest: &v1.ApplyYamlRequest{Yaml: manifest}}}, "cefiro-agent"},
+			Yaml: manifest, Origin: v1.WriteOrigin_WRITE_ORIGIN_FEATURE}}}, "cefiro-storage-agent"},
+		"legacy feature": {&v1.Command{Id: "apply", Payload: &v1.Command_ApplyYamlRequest{ApplyYamlRequest: &v1.ApplyYamlRequest{Yaml: manifest}}}, "cefiro-storage-agent"},
 	} {
 		t.Run(name, func(t *testing.T) {
 			d, client := dispatcher(t, nil)
@@ -81,7 +81,7 @@ func TestEditorApplyUsesEditorFieldManager(t *testing.T) {
 
 	t.Run("editor never migrates the agent's ownership", func(t *testing.T) {
 		conflict := k8serrors.NewApplyConflict([]metav1.StatusCause{{Type: metav1.CauseTypeFieldManagerConflict,
-			Message: `conflict with "cefiro-agent" using v1`, Field: ".data.a"}}, "Apply failed with 1 conflict")
+			Message: `conflict with "cefiro-storage-agent" using v1`, Field: ".data.a"}}, "Apply failed with 1 conflict")
 		d, client := dispatcher(t, conflict)
 		result := d.dispatch(context.Background(), editor())
 		require.Contains(t, result.GetErrorResponse().GetError(), "nothing was applied")
@@ -95,7 +95,7 @@ func TestEditorApplyUsesEditorFieldManager(t *testing.T) {
 // field manager of a patch too. An editor patch, dry-run or not, is recorded
 // as cefiro-editor, never as the agent's own Update ownership that a feature
 // apply migrates and overwrites (criterion 51); feature patches, legacy or
-// generic, keep cefiro-agent.
+// generic, keep cefiro-storage-agent.
 func TestEditorPatchUsesEditorFieldManager(t *testing.T) {
 	patch := func(origin v1.WriteOrigin, dryRun bool) *v1.UpdateResourceRequest {
 		return &v1.UpdateResourceRequest{ApiVersion: "v1", Kind: "ConfigMap", Namespace: "apps", Name: "c",
@@ -108,9 +108,9 @@ func TestEditorPatchUsesEditorFieldManager(t *testing.T) {
 		"editor":         {&v1.Command{Payload: &v1.Command_GenericUpdateResourceRequest{GenericUpdateResourceRequest: patch(v1.WriteOrigin_WRITE_ORIGIN_EDITOR, false)}}, "cefiro-editor"},
 		"editor dry-run": {&v1.Command{Payload: &v1.Command_GenericUpdateResourceRequest{GenericUpdateResourceRequest: patch(v1.WriteOrigin_WRITE_ORIGIN_EDITOR, true)}}, "cefiro-editor"},
 		"generic feature": {&v1.Command{Payload: &v1.Command_GenericUpdateResourceRequest{GenericUpdateResourceRequest: patch(v1.WriteOrigin_WRITE_ORIGIN_FEATURE, false)}},
-			"cefiro-agent"},
-		"legacy feature":         {&v1.Command{Payload: &v1.Command_UpdateResourceRequest{UpdateResourceRequest: patch(v1.WriteOrigin_WRITE_ORIGIN_EDITOR, false)}}, "cefiro-agent"},
-		"legacy feature dry-run": {&v1.Command{Payload: &v1.Command_UpdateResourceRequest{UpdateResourceRequest: patch(v1.WriteOrigin_WRITE_ORIGIN_EDITOR, true)}}, "cefiro-agent"},
+			"cefiro-storage-agent"},
+		"legacy feature":         {&v1.Command{Payload: &v1.Command_UpdateResourceRequest{UpdateResourceRequest: patch(v1.WriteOrigin_WRITE_ORIGIN_EDITOR, false)}}, "cefiro-storage-agent"},
+		"legacy feature dry-run": {&v1.Command{Payload: &v1.Command_UpdateResourceRequest{UpdateResourceRequest: patch(v1.WriteOrigin_WRITE_ORIGIN_EDITOR, true)}}, "cefiro-storage-agent"},
 	} {
 		t.Run(name, func(t *testing.T) {
 			client := dynamicfake.NewSimpleDynamicClient(scheme.Scheme, &unstructured.Unstructured{Object: map[string]any{

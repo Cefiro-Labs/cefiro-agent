@@ -21,7 +21,7 @@ func TestKubeletAccessDefaults(t *testing.T) {
 func TestKubeletAccessFromEnv(t *testing.T) {
 	setTestCredentials(t)
 	t.Setenv("AGENT_K8S_KUBELET_ACCESS", "direct")
-	t.Setenv("AGENT_K8S_KUBELET_SERVICE_ACCOUNT", "cefiro-agent-kubelet-reader")
+	t.Setenv("AGENT_K8S_KUBELET_SERVICE_ACCOUNT", "cefiro-storage-agent-kubelet-reader")
 	t.Setenv("AGENT_K8S_KUBELET_TOKEN_FILE", "/var/run/cefiro/kubelet-token/token")
 	t.Setenv("AGENT_K8S_KUBELET_CA_FILE", "/etc/cefiro/kubelet-ca.crt")
 	t.Setenv("AGENT_K8S_KUBELET_INSECURE_SKIP_VERIFY", "true")
@@ -49,7 +49,7 @@ func TestValidateConfig_KubeletAccessEnum(t *testing.T) {
 		cfg := validTestConfig()
 		cfg.K8s.KubeletAccess = ok
 		// direct needs a kubelet reader (TestDirectWithoutReaderRefusesBoot).
-		cfg.K8s.KubeletServiceAccount = "cefiro-agent-kubelet-reader"
+		cfg.K8s.KubeletServiceAccount = "cefiro-storage-agent-kubelet-reader"
 		cfg.K8s.KubeletTokenFile = "/var/run/cefiro/kubelet-token/token"
 		assert.NoError(t, validate(*cfg), ok)
 	}
@@ -67,14 +67,14 @@ func TestValidateConfig_KubeletAccessEnum(t *testing.T) {
 func TestKubeletReaderTokenFileMustBeAbsolute(t *testing.T) {
 	for _, file := range []string{"", "token", "./run/token"} {
 		cfg := validTestConfig()
-		cfg.K8s.KubeletServiceAccount = "cefiro-agent-kubelet-reader"
+		cfg.K8s.KubeletServiceAccount = "cefiro-storage-agent-kubelet-reader"
 		cfg.K8s.KubeletTokenFile = file
 		err := validate(*cfg)
 		require.Error(t, err, file)
 		assert.Contains(t, err.Error(), "AGENT_K8S_KUBELET_TOKEN_FILE")
 	}
 	cfg := validTestConfig()
-	cfg.K8s.KubeletServiceAccount = "cefiro-agent-kubelet-reader"
+	cfg.K8s.KubeletServiceAccount = "cefiro-storage-agent-kubelet-reader"
 	cfg.K8s.KubeletTokenFile = "/var/run/cefiro/kubelet-token/token"
 	assert.NoError(t, validate(*cfg))
 	cfg = validTestConfig()
@@ -82,14 +82,14 @@ func TestKubeletReaderTokenFileMustBeAbsolute(t *testing.T) {
 	assert.NoError(t, validate(*cfg))
 
 	setTestCredentials(t)
-	t.Setenv("AGENT_K8S_KUBELET_SERVICE_ACCOUNT", "cefiro-agent-kubelet-reader")
+	t.Setenv("AGENT_K8S_KUBELET_SERVICE_ACCOUNT", "cefiro-storage-agent-kubelet-reader")
 	_, err := LoadConfig()
 	require.Error(t, err)
 	assert.Contains(t, err.Error(), "AGENT_K8S_KUBELET_TOKEN_FILE")
 	t.Setenv("AGENT_K8S_KUBELET_TOKEN_FILE", "/var/run/cefiro/kubelet-token/token")
 	loaded, err := LoadConfig()
 	require.NoError(t, err)
-	assert.Equal(t, "cefiro-agent-kubelet-reader", loaded.K8s.KubeletServiceAccount)
+	assert.Equal(t, "cefiro-storage-agent-kubelet-reader", loaded.K8s.KubeletServiceAccount)
 	assert.Equal(t, "/var/run/cefiro/kubelet-token/token", loaded.K8s.KubeletTokenFile)
 }
 
@@ -108,7 +108,7 @@ func TestDirectWithoutReaderRefusesBoot(t *testing.T) {
 		assert.Contains(t, err.Error(), name)
 	}
 
-	cfg.K8s.KubeletServiceAccount = "cefiro-agent-kubelet-reader"
+	cfg.K8s.KubeletServiceAccount = "cefiro-storage-agent-kubelet-reader"
 	cfg.K8s.KubeletTokenFile = "/var/run/cefiro/kubelet-token/token"
 	assert.NoError(t, validate(*cfg), "with a kubelet reader")
 	cfg = validTestConfig()

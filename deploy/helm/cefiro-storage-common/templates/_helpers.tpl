@@ -1,10 +1,10 @@
 {{/* Shared helpers. Every template takes the CONSUMING chart's root context. */}}
 
-{{- define "cefiro-common.name" -}}
+{{- define "cefiro-storage-common.name" -}}
 {{- default .Chart.Name .Values.nameOverride | trunc 63 | trimSuffix "-" -}}
 {{- end -}}
 
-{{- define "cefiro-common.fullname" -}}
+{{- define "cefiro-storage-common.fullname" -}}
 {{- if .Values.fullnameOverride -}}
 {{- .Values.fullnameOverride | trunc 63 | trimSuffix "-" -}}
 {{- else if contains .Chart.Name .Release.Name -}}
@@ -14,33 +14,33 @@
 {{- end -}}
 {{- end -}}
 
-{{- define "cefiro-common.selectorLabels" -}}
-app.kubernetes.io/name: {{ include "cefiro-common.name" . }}
+{{- define "cefiro-storage-common.selectorLabels" -}}
+app.kubernetes.io/name: {{ include "cefiro-storage-common.name" . }}
 app.kubernetes.io/instance: {{ .Release.Name }}
 {{- end -}}
 
-{{- define "cefiro-common.labels" -}}
+{{- define "cefiro-storage-common.labels" -}}
 helm.sh/chart: {{ printf "%s-%s" .Chart.Name .Chart.Version | replace "+" "_" | trunc 63 | trimSuffix "-" }}
-{{ include "cefiro-common.selectorLabels" . }}
+{{ include "cefiro-storage-common.selectorLabels" . }}
 app.kubernetes.io/version: {{ .Chart.AppVersion | quote }}
 app.kubernetes.io/managed-by: {{ .Release.Service }}
 {{- end -}}
 
-{{- define "cefiro-common.serviceAccountName" -}}
+{{- define "cefiro-storage-common.serviceAccountName" -}}
 {{- if .Values.serviceAccount.create -}}
-{{- default (include "cefiro-common.fullname" .) .Values.serviceAccount.name -}}
+{{- default (include "cefiro-storage-common.fullname" .) .Values.serviceAccount.name -}}
 {{- else -}}
 {{- default "default" .Values.serviceAccount.name -}}
 {{- end -}}
 {{- end -}}
 
 {{/* Tag-only selection; an empty legacy tag means latest. */}}
-{{- define "cefiro-common.image" -}}
+{{- define "cefiro-storage-common.image" -}}
 {{- printf "%s:%s" .Values.image.repository (default "latest" .Values.image.tag) -}}
 {{- end -}}
 
 {{/* A mutable latest must be re-resolved on every start unless images are preloaded (Never). */}}
-{{- define "cefiro-common.imagePullPolicy" -}}
+{{- define "cefiro-storage-common.imagePullPolicy" -}}
 {{- if and (eq (default "latest" .Values.image.tag) "latest") (ne .Values.image.pullPolicy "Never") -}}
 Always
 {{- else -}}
@@ -49,7 +49,7 @@ Always
 {{- end -}}
 
 {{/* Node-failure HA guards shared by the replicated charts (API, UI). */}}
-{{- define "cefiro-common.validateHighAvailability" -}}
+{{- define "cefiro-storage-common.validateHighAvailability" -}}
 {{- if .Values.highAvailability.enabled -}}
 {{- if lt (int .Values.replicaCount) 3 }}{{ fail "HA requires at least three replicas on distinct nodes" }}{{ end -}}
 {{- if .Values.affinity }}{{ fail "HA supplies required node anti-affinity; use nodeSelector/tolerations instead of affinity" }}{{ end -}}
@@ -64,7 +64,7 @@ Pod-spec scheduling for replicated charts: in HA a best-effort zone spread and a
 required per-node anti-affinity; otherwise the user's affinity. Extra
 topologySpreadConstraints are appended in both modes. Indented for pod spec.
 */}}
-{{- define "cefiro-common.highAvailabilityScheduling" -}}
+{{- define "cefiro-storage-common.highAvailabilityScheduling" -}}
 {{- if or .Values.highAvailability.enabled .Values.topologySpreadConstraints }}
 topologySpreadConstraints:
   {{- if .Values.highAvailability.enabled }}
@@ -73,7 +73,7 @@ topologySpreadConstraints:
     whenUnsatisfiable: ScheduleAnyway
     labelSelector:
       matchLabels:
-        {{- include "cefiro-common.selectorLabels" . | nindent 8 }}
+        {{- include "cefiro-storage-common.selectorLabels" . | nindent 8 }}
   {{- end }}
   {{- with .Values.topologySpreadConstraints }}
   {{- toYaml . | nindent 2 }}
@@ -86,7 +86,7 @@ affinity:
       - topologyKey: kubernetes.io/hostname
         labelSelector:
           matchLabels:
-            {{- include "cefiro-common.selectorLabels" . | nindent 12 }}
+            {{- include "cefiro-storage-common.selectorLabels" . | nindent 12 }}
 {{- else }}
 {{- with .Values.affinity }}
 affinity:

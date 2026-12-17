@@ -14,7 +14,7 @@ import (
 // runRecovered runs one loop iteration or one watch event, recovering a panic
 // so a single bad iteration cannot kill a long-lived goroutine for the process
 // lifetime (the agent would look healthy but never scan again). The panic is
-// counted in cefiro_agent_panics_total{component="discover",operation=name};
+// counted in cefiro_storage_agent_panics_total{component="discover",operation=name};
 // name is a code literal or a watched kind. It reports whether fn panicked, so
 // a caller whose work the panic lost can queue the repair.
 func (d *EventBasedCephDiscoverer) runRecovered(name string, fn func()) (panicked bool) {
@@ -108,7 +108,7 @@ func (d *EventBasedCephDiscoverer) fullScanLoop(ctx context.Context) {
 }
 
 // observeFullScan records one full scan, the initial one included, in
-// cefiro_agent_discover_full_scan_seconds: error when it failed, partial when
+// cefiro_storage_agent_discover_full_scan_seconds: error when it failed, partial when
 // it ended without its trailer, ok otherwise.
 func observeFullScan(started time.Time, partial bool, err error) {
 	result := "ok"

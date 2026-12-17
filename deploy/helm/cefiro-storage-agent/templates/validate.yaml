@@ -1,2 +1,2 @@
 {{- /* Renders nothing — see the same file in cefiro-api. */ -}}
-{{- include "cefiro-agent.validate" . -}}
+{{- include "cefiro-storage-agent.validate" . -}}

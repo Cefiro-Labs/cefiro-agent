@@ -546,7 +546,7 @@
     "fullnameOverride": {
       "type": "string"
     },
-    "cefiro-common": {
+    "cefiro-storage-common": {
       "type": "object",
       "description": "Dependency scope injected by Helm; no settings."
     },
@@ -555,5 +555,5 @@
     }
   },
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "cefiro-agent values"
+  "title": "cefiro-storage-agent values"
 }

@@ -1,5 +1,5 @@
 apiVersion: v2
-name: cefiro-common
+name: cefiro-storage-common
 description: Shared template helpers for the Cefiro charts (library chart; renders nothing on its own).
 type: library
 version: 0.1.0

@@ -85,7 +85,7 @@ func probedNames(t *testing.T, res *pb.ListResourcesResponse) []string {
 // that exists and not the one that does not, and ships nothing but its
 // identity.
 func TestCreateOnlyExistenceCheckWorksOutsideReadScope(t *testing.T) {
-	fresh := ReadScope{Command: resourcepolicy.CommandScope{AgentNamespace: "cefiro-agent"}}
+	fresh := ReadScope{Command: resourcepolicy.CommandScope{AgentNamespace: "cefiro-storage-agent"}}
 	cluster := &clusterLister{objects: []map[string]interface{}{
 		configMap("rook-ceph", "rook-ceph-operator-config"),
 		configMap("rook-ceph", "kube-root-ca.crt"),
@@ -139,8 +139,8 @@ func TestExistenceProbeAnswersIdentityOutsideReadScope(t *testing.T) {
 // namespace: refused with the read scope refusal and no Kubernetes call, for
 // any read scope. A name no Kubernetes object can have is refused too.
 func TestExistenceProbeRefusedInReservedOrEveryNamespace(t *testing.T) {
-	scope := readsIn("rook-ceph", "kube-system", "cefiro-agent")
-	for _, namespace := range []string{"", "kube-system", "kube-public", "kube-node-lease", "cefiro-agent"} {
+	scope := readsIn("rook-ceph", "kube-system", "cefiro-storage-agent")
+	for _, namespace := range []string{"", "kube-system", "kube-public", "kube-node-lease", "cefiro-storage-agent"} {
 		for _, kind := range []string{"Pod", "ConfigMap", "Event"} {
 			rm := new(MockResourceManager)
 			res := HandleListResources(context.Background(), "c", rm, resourcepolicy.ExistenceProbe("", "v1", kind, namespace, "x"), scope).GetListResourcesResponse()

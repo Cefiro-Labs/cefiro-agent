@@ -81,17 +81,17 @@ deps:
   config:
     mayDependOn: ["logging"] # logging.ParseLevel: one level vocabulary for the logger and the validator
   discovery-core:
-    mayDependOn: ["metrics"] # cefiro_agent_data_dropped_total
+    mayDependOn: ["metrics"] # cefiro_storage_agent_data_dropped_total
   background:
-    mayDependOn: ["metrics"] # cefiro_agent_panics_total (Recover)
+    mayDependOn: ["metrics"] # cefiro_storage_agent_panics_total (Recover)
   discovery-watchers:
     mayDependOn: ["background", "capacity", "cephstack", "chanutil", "config", "discovery-core", "discovery-watchers", "kube", "logging", "metrics", "retry"]
   entrypoint:
     anyProjectDeps: true # Composition root wires the component graph.
   errors:
-    mayDependOn: ["metrics"] # cefiro_agent_panics_total (HandlePanic)
+    mayDependOn: ["metrics"] # cefiro_storage_agent_panics_total (HandlePanic)
   export:
-    mayDependOn: ["background", "metrics"] # Recover around each round; cefiro_agent_data_dropped_total
+    mayDependOn: ["background", "metrics"] # Recover around each round; cefiro_storage_agent_data_dropped_total
   handlers:
     mayDependOn: ["cephstack", "handlers", "kube", "logtail", "scraper"]
   health:

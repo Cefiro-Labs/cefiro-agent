@@ -107,7 +107,7 @@ type NodeLister interface {
 type CephStateCollectorOption func(*CephStateCollector)
 
 // WithConnectivityMetrics records the collects' connectivity readings in mc
-// (cefiro_agent_ceph_connectivity_*).
+// (cefiro_storage_agent_ceph_connectivity_*).
 func WithConnectivityMetrics(mc *metrics.Collector) CephStateCollectorOption {
 	return func(c *CephStateCollector) { c.connectivity.mc = mc }
 }

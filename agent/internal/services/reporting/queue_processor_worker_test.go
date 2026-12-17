@@ -244,7 +244,7 @@ func TestSendWorker_StreamEOFPoisonCycle(t *testing.T) {
 	require.Eventually(t, func() bool { return qp.poisoned.Load() }, 2*time.Second, 10*time.Millisecond)
 }
 
-// A send publishes the depth the queue has behind it (cefiro_agent_reporting_queue_depth).
+// A send publishes the depth the queue has behind it (cefiro_storage_agent_reporting_queue_depth).
 func TestSend_PublishesTheQueueDepthBehindIt(t *testing.T) {
 	collector, g := metricstest.New(t)
 	qp := testQueueProcessor(4)
@@ -253,7 +253,7 @@ func TestSend_PublishesTheQueueDepthBehindIt(t *testing.T) {
 	sender := &sentRecorder{}
 	require.True(t, qp.processQueuedChangeSet(context.Background(), setWithScanType("event"), acked(qp, sender)))
 	require.Len(t, sender.sent, 1)
-	depth, ok := g.Gauge("cefiro_agent_reporting_queue_depth")
+	depth, ok := g.Gauge("cefiro_storage_agent_reporting_queue_depth")
 	require.True(t, ok, "the depth was published")
 	require.EqualValues(t, 1, depth)
 }

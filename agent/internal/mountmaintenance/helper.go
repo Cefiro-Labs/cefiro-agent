@@ -184,7 +184,7 @@ func probePod(self *corev1.Pod, j *journal, node cephx.MountNode, namespace stri
 		NodeName: node.Name, RestartPolicy: corev1.RestartPolicyNever, ActiveDeadlineSeconds: ptr.To(int64(90)), TerminationGracePeriodSeconds: ptr.To(int64(5)),
 		AutomountServiceAccountToken: ptr.To(false), ImagePullSecrets: self.Spec.ImagePullSecrets,
 		Tolerations: []corev1.Toleration{{Operator: corev1.TolerationOpExists}},
-		Containers: []corev1.Container{{Name: "probe", Image: image, ImagePullPolicy: corev1.PullIfNotPresent, Command: []string{"/usr/local/bin/cefiro-agent"}, Args: []string{"--cephx-mount-probe", j.ProbeName},
+		Containers: []corev1.Container{{Name: "probe", Image: image, ImagePullPolicy: corev1.PullIfNotPresent, Command: []string{"/usr/local/bin/cefiro-storage-agent"}, Args: []string{"--cephx-mount-probe", j.ProbeName},
 			SecurityContext: &corev1.SecurityContext{
 				Privileged: ptr.To(false), AllowPrivilegeEscalation: ptr.To(false), RunAsUser: ptr.To(int64(0)), ReadOnlyRootFilesystem: ptr.To(true),
 				Capabilities:    &corev1.Capabilities{Drop: []corev1.Capability{"ALL"}, Add: []corev1.Capability{"SYS_ADMIN", "SYS_PTRACE"}},

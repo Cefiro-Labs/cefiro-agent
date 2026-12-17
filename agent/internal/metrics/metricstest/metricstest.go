@@ -41,8 +41,8 @@ func New(t testing.TB) (*metrics.Collector, *Gatherer) {
 }
 
 // Default returns a Gatherer over the process-wide registry, where
-// cefiro_agent_errors_total, cefiro_agent_panics_total and
-// cefiro_agent_data_dropped_total live. They accumulate across a test binary:
+// cefiro_storage_agent_errors_total, cefiro_storage_agent_panics_total and
+// cefiro_storage_agent_data_dropped_total live. They accumulate across a test binary:
 // read a delta (a value before and after), not an absolute.
 func Default(t testing.TB) *Gatherer {
 	return &Gatherer{t: t, g: prometheus.DefaultGatherer}

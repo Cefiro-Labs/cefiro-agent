@@ -164,7 +164,7 @@ func (cd *CommandDispatcher) dispatchReceived(received receivedCommand) (result 
 		return handlers.ErrorResult("", "command is required")
 	}
 	parent := telemetry.CommandContext(cd.run.get(), cmd.GetTraceparent())
-	parent, span := otel.Tracer("cefiro.agent.commands").Start(parent, "agent.execute", trace.WithSpanKind(trace.SpanKindServer))
+	parent, span := otel.Tracer("cefiro.storage.agent.commands").Start(parent, "agent.execute", trace.WithSpanKind(trace.SpanKindServer))
 	span.SetAttributes(attribute.String("agent.command.type", commandpolicy.PayloadType(cmd)))
 	defer func() {
 		if commandResultFailed(result) {

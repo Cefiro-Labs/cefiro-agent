@@ -11,7 +11,7 @@ import (
 )
 
 // The results of a connectivity reading: the `result` label of
-// cefiro_agent_ceph_connectivity_attempts_total.
+// cefiro_storage_agent_ceph_connectivity_attempts_total.
 const (
 	connectivitySuccess  = "success"
 	connectivityFailure  = "failure"

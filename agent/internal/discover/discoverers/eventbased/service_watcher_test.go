@@ -172,17 +172,17 @@ func TestStartResourceWatcher_CRDRetry(t *testing.T) {
 	})
 }
 
-// activeWatches is cefiro_agent_discover_watchers_active as a scrape reads it.
+// activeWatches is cefiro_storage_agent_discover_watchers_active as a scrape reads it.
 func activeWatches(t *testing.T) float64 {
 	t.Helper()
 	mfs, err := prometheus.DefaultGatherer.Gather()
 	require.NoError(t, err)
 	for _, mf := range mfs {
-		if mf.GetName() == "cefiro_agent_discover_watchers_active" {
+		if mf.GetName() == "cefiro_storage_agent_discover_watchers_active" {
 			return mf.GetMetric()[0].GetGauge().GetValue()
 		}
 	}
-	t.Fatal("cefiro_agent_discover_watchers_active is not registered")
+	t.Fatal("cefiro_storage_agent_discover_watchers_active is not registered")
 	return 0
 }
 

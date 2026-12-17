@@ -19,11 +19,11 @@ import (
 
 // Spec: docs/specs/agent-metrics.md criterion 12. A tick that panics is
 // recovered, logged with the panicking frames and counted in
-// cefiro_agent_panics_total; the loop keeps its cadence. nodefs, the kubelet
+// cefiro_storage_agent_panics_total; the loop keeps its cadence. nodefs, the kubelet
 // prober and the Ceph connectivity checker used to let such a panic end the
 // agent.
 func TestEveryRecoversPanickingTickAndCounts(t *testing.T) {
-	reader := metricstest.Default(t).Watch("cefiro_agent_panics_total")
+	reader := metricstest.Default(t).Watch("cefiro_storage_agent_panics_total")
 
 	var logs bytes.Buffer
 	logger := slog.New(slog.NewTextHandler(&logs, nil))
@@ -82,7 +82,7 @@ func panicsCounted(_ *testing.T, panics *metricstest.Delta, component, operation
 // into its own error, counted and logged like Recover; a function that
 // returns gives nil, and panic(nil) still reads as a panic.
 func TestRecoverValueReturnsThePanicValue(t *testing.T) {
-	reader := metricstest.Default(t).Watch("cefiro_agent_panics_total")
+	reader := metricstest.Default(t).Watch("cefiro_storage_agent_panics_total")
 	var logs bytes.Buffer
 	logger := slog.New(slog.NewTextHandler(&logs, nil))
 

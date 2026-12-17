@@ -20,7 +20,7 @@ var poolGVR = schema.GroupVersionResource{Group: "ceph.rook.io", Version: "v1", 
 const (
 	poolAPIVersion = "ceph.rook.io/v1"
 	poolKind       = "CephBlockPool"
-	fieldManager   = "cefiro-agent"
+	fieldManager   = "cefiro-storage-agent"
 )
 
 // refusedByServer reports whether err proves the API server did not apply the

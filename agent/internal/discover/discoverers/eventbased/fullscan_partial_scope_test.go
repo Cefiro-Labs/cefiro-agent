@@ -126,7 +126,7 @@ func TestRookNamespaceSetComesFromClustersAndOperators(t *testing.T) {
 
 // A Forbidden kind makes the scan partial like any failed source, so it must be
 // counted like one too: otherwise a permanently revoked grant suppresses every
-// trailer while cefiro_agent_discover_full_scan_source_failures_total stays flat.
+// trailer while cefiro_storage_agent_discover_full_scan_source_failures_total stays flat.
 func TestFullScan_ForbiddenKindIsCountedAsSourceFailure(t *testing.T) {
 	rm := fakeRMForbiddenKind("VolumeGroupSnapshot")
 	d := NewEventBasedCephDiscoverer(rm, slog.New(slog.NewTextHandler(io.Discard, nil)), config.DiscoveryConfig{})

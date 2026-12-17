@@ -1,9 +1,9 @@
-# Generated: helm template of deploy/helm/cefiro-agent (rbac.workloadWritePolicy=enabled), the admission policies and their bindings.
+# Generated: helm template of deploy/helm/cefiro-storage-agent (rbac.workloadWritePolicy=enabled), the admission policies and their bindings.
 # tests/unit/test_helm_agent_workload_policy.py keeps it current (UPDATE_GOLDEN=1 rewrites it).
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
-  name: cefiro-agent-cefiro-agent-pod-writes
+  name: cefiro-storage-agent-cefiro-storage-agent-pod-writes
 spec:
   failurePolicy: Fail
   matchConstraints:
@@ -18,7 +18,7 @@ spec:
       - pods
   matchConditions:
   - name: agent-service-account
-    expression: request.userInfo.username == 'system:serviceaccount:cefiro-agent:cefiro-agent'
+    expression: request.userInfo.username == 'system:serviceaccount:cefiro-storage-agent:cefiro-storage-agent'
   validations:
   - expression: object.spec == oldObject.spec
     message: the agent may change only a Pod's metadata
@@ -26,7 +26,7 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
-  name: cefiro-agent-cefiro-agent-node-writes
+  name: cefiro-storage-agent-cefiro-storage-agent-node-writes
 spec:
   failurePolicy: Fail
   matchConstraints:
@@ -41,7 +41,7 @@ spec:
       - nodes
   matchConditions:
   - name: agent-service-account
-    expression: request.userInfo.username == 'system:serviceaccount:cefiro-agent:cefiro-agent'
+    expression: request.userInfo.username == 'system:serviceaccount:cefiro-storage-agent:cefiro-storage-agent'
   validations:
   - expression: has(object.metadata.labels) == has(oldObject.metadata.labels) && (!has(object.metadata.labels)
       || object.metadata.labels == oldObject.metadata.labels) && has(object.spec.taints)
@@ -52,7 +52,7 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
-  name: cefiro-agent-cefiro-agent-workload-writes
+  name: cefiro-storage-agent-cefiro-storage-agent-workload-writes
 spec:
   failurePolicy: Fail
   matchConstraints:
@@ -69,7 +69,7 @@ spec:
       - daemonsets
   matchConditions:
   - name: agent-service-account
-    expression: request.userInfo.username == 'system:serviceaccount:cefiro-agent:cefiro-agent'
+    expression: request.userInfo.username == 'system:serviceaccount:cefiro-storage-agent:cefiro-storage-agent'
   variables:
   - name: oldOperator
     expression: request.resource.resource == 'deployments' && ((has(oldObject.metadata.labels)
@@ -260,7 +260,7 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
-  name: cefiro-agent-cefiro-agent-mon-secret-writes
+  name: cefiro-storage-agent-cefiro-storage-agent-mon-secret-writes
 spec:
   failurePolicy: Fail
   matchConstraints:
@@ -277,7 +277,7 @@ spec:
       - rook-ceph-mon
   matchConditions:
   - name: agent-service-account
-    expression: request.userInfo.username == 'system:serviceaccount:cefiro-agent:cefiro-agent'
+    expression: request.userInfo.username == 'system:serviceaccount:cefiro-storage-agent:cefiro-storage-agent'
   validations:
   - expression: '(has(object.metadata.finalizers) ? object.metadata.finalizers : [])
       == (has(oldObject.metadata.finalizers) ? oldObject.metadata.finalizers : []).filter(f,
@@ -299,7 +299,7 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
-  name: cefiro-agent-cefiro-agent-mon-configmap-writes
+  name: cefiro-storage-agent-cefiro-storage-agent-mon-configmap-writes
 spec:
   failurePolicy: Fail
   matchConstraints:
@@ -316,7 +316,7 @@ spec:
       - rook-ceph-mon-endpoints
   matchConditions:
   - name: agent-service-account
-    expression: request.userInfo.username == 'system:serviceaccount:cefiro-agent:cefiro-agent'
+    expression: request.userInfo.username == 'system:serviceaccount:cefiro-storage-agent:cefiro-storage-agent'
   validations:
   - expression: '(has(object.metadata.finalizers) ? object.metadata.finalizers : [])
       == (has(oldObject.metadata.finalizers) ? oldObject.metadata.finalizers : []).filter(f,
@@ -339,44 +339,44 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
-  name: cefiro-agent-cefiro-agent-pod-writes
+  name: cefiro-storage-agent-cefiro-storage-agent-pod-writes
 spec:
-  policyName: cefiro-agent-cefiro-agent-pod-writes
+  policyName: cefiro-storage-agent-cefiro-storage-agent-pod-writes
   validationActions:
   - Deny
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
-  name: cefiro-agent-cefiro-agent-node-writes
+  name: cefiro-storage-agent-cefiro-storage-agent-node-writes
 spec:
-  policyName: cefiro-agent-cefiro-agent-node-writes
+  policyName: cefiro-storage-agent-cefiro-storage-agent-node-writes
   validationActions:
   - Deny
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
-  name: cefiro-agent-cefiro-agent-workload-writes
+  name: cefiro-storage-agent-cefiro-storage-agent-workload-writes
 spec:
-  policyName: cefiro-agent-cefiro-agent-workload-writes
+  policyName: cefiro-storage-agent-cefiro-storage-agent-workload-writes
   validationActions:
   - Deny
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
-  name: cefiro-agent-cefiro-agent-mon-secret-writes
+  name: cefiro-storage-agent-cefiro-storage-agent-mon-secret-writes
 spec:
-  policyName: cefiro-agent-cefiro-agent-mon-secret-writes
+  policyName: cefiro-storage-agent-cefiro-storage-agent-mon-secret-writes
   validationActions:
   - Deny
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
-  name: cefiro-agent-cefiro-agent-mon-configmap-writes
+  name: cefiro-storage-agent-cefiro-storage-agent-mon-configmap-writes
 spec:
-  policyName: cefiro-agent-cefiro-agent-mon-configmap-writes
+  policyName: cefiro-storage-agent-cefiro-storage-agent-mon-configmap-writes
   validationActions:
   - Deny

@@ -1,4 +1,4 @@
-// Package config provides configuration loading and management for the Cefiro agent.
+// Package config provides configuration loading and management for the Cefiro Storage agent.
 //
 // # Configuration Priority
 //

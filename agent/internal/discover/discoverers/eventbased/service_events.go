@@ -414,7 +414,7 @@ func (d *EventBasedCephDiscoverer) sendTimeout() time.Duration {
 // event metrics. ctx is its sender's (a watch's, or the discoverer's run for a
 // command echo): when it ends first the discoverer or the watch is stopping.
 // label distinguishes log lines ("change", "deletion", "command echo");
-// source is its cefiro_agent_discover_events_total source. It reports whether
+// source is its cefiro_storage_agent_discover_events_total source. It reports whether
 // the set reached the change channel.
 func (d *EventBasedCephDiscoverer) sendEvent(ctx context.Context, changeSet *core.ChangeSet, changeType, label, source string) bool {
 	startSend := time.Now()

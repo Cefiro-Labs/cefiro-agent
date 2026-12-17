@@ -82,7 +82,7 @@ type EventBasedCephDiscoverer struct {
 	runCtx    context.Context
 	runCancel context.CancelFunc
 	// unsetQueueDepth retires this discoverer's change channel as the source
-	// of cefiro_agent_discover_queue_depth (startPeriodicWorkers).
+	// of cefiro_storage_agent_discover_queue_depth (startPeriodicWorkers).
 	unsetQueueDepth func()
 	// fullScanTrigger is a buffered (size 1) channel that signals runPeriodicFullScans
 	// to execute an immediate scan. Senders use a non-blocking send so that rapid

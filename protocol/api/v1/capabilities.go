@@ -28,7 +28,7 @@ const CapabilityLogsSinceTime = "logs-since-time-v1"
 
 // CapabilityOperatorInstallRBACMissing is a NEGATIVE capability: the agent
 // reports it only when a SelfSubjectAccessReview definitively denies part of
-// the operator-install RBAC (the cefiro-agent chart's
+// the operator-install RBAC (the cefiro-storage-agent chart's
 // rbac.operatorInstall.enabled=false). Older agents never report it, so its
 // absence keeps the historical behavior of attempting the install.
 const CapabilityOperatorInstallRBACMissing = "operator-install-rbac-missing-v1"

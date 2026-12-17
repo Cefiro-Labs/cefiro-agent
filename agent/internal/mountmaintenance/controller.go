@@ -30,7 +30,7 @@ const journalName = "cefiro-cephx-mount-maintenance"
 
 // fieldManager names the agent on its Node patches, like every other patch the
 // agent sends (docs/specs/kubernetes-writes.md criterion 29).
-const fieldManager = "cefiro-agent"
+const fieldManager = "cefiro-storage-agent"
 
 const ownerAnnotation = "cefiro.io/cephx-mount-maintenance"
 const helperLabel = "cefiro.io/cephx-mount-probe"
@@ -446,7 +446,7 @@ func (c *Controller) encode(ctx context.Context, j *journal) ([]byte, error) {
 func (c *Controller) write(ctx context.Context, cm *corev1.ConfigMap, j *journal, data []byte) (*cephx.MountMaintenance, error) {
 	var err error
 	if cm == nil {
-		cm, err = c.kube.CoreV1().ConfigMaps(c.config.Namespace).Create(ctx, &corev1.ConfigMap{ObjectMeta: metav1.ObjectMeta{Name: journalName, Labels: map[string]string{"app.kubernetes.io/managed-by": "cefiro-agent"}}, Data: map[string]string{journalDataKey: string(data)}}, metav1.CreateOptions{})
+		cm, err = c.kube.CoreV1().ConfigMaps(c.config.Namespace).Create(ctx, &corev1.ConfigMap{ObjectMeta: metav1.ObjectMeta{Name: journalName, Labels: map[string]string{"app.kubernetes.io/managed-by": "cefiro-storage-agent"}}, Data: map[string]string{journalDataKey: string(data)}}, metav1.CreateOptions{})
 	} else {
 		cm = cm.DeepCopy()
 		cm.Data = map[string]string{journalDataKey: string(data)}

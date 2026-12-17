@@ -15,7 +15,7 @@ import (
 // Kubernetes write payload is checked by the dispatcher itself, before any
 // handler, whatever the API sent.
 
-const scopeTestAgentNamespace = "cefiro-agent"
+const scopeTestAgentNamespace = "cefiro-storage-agent"
 
 func scopedSpyDispatcher(spy *effectSpy) *CommandDispatcher {
 	d := spyDispatcher(context.Background(), spy)
@@ -27,7 +27,7 @@ func TestLegacyWritesOutsideScopeNeverReachKubernetes(t *testing.T) {
 	manifest := func(yaml string) *v1.ApplyYamlRequest { return &v1.ApplyYamlRequest{Yaml: yaml} }
 	cases := map[string]*v1.Command{
 		"pod apply in own namespace": {Payload: &v1.Command_ApplyYamlRequest{ApplyYamlRequest: manifest(
-			"apiVersion: v1\nkind: Pod\nmetadata:\n  name: root\n  namespace: cefiro-agent\nspec:\n  hostPID: true\n  containers:\n  - name: c\n    image: busybox\n    securityContext: {privileged: true}\n")}},
+			"apiVersion: v1\nkind: Pod\nmetadata:\n  name: root\n  namespace: cefiro-storage-agent\nspec:\n  hostPID: true\n  containers:\n  - name: c\n    image: busybox\n    securityContext: {privileged: true}\n")}},
 		"pod create":                  {Payload: &v1.Command_CreateYamlRequest{CreateYamlRequest: manifest("apiVersion: v1\nkind: Pod\nmetadata:\n  name: p\n  namespace: apps\n")}},
 		"kube-system configmap apply": {Payload: &v1.Command_ApplyYamlRequest{ApplyYamlRequest: manifest("apiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: coredns\n  namespace: kube-system\n")}},
 		"own namespace journal patch": {Payload: &v1.Command_UpdateResourceRequest{UpdateResourceRequest: &v1.UpdateResourceRequest{
@@ -43,7 +43,7 @@ func TestLegacyWritesOutsideScopeNeverReachKubernetes(t *testing.T) {
 			Group: "ceph.rook.io", ApiVersion: "v1", Kind: "CephCluster", Namespace: "rook-ceph", Name: "c", PatchType: "json", PatchData: `[{"op":"remove","path":"/metadata/finalizers"}]`}}},
 		"cluster-admin binding": {Payload: &v1.Command_ApplyYamlRequest{ApplyYamlRequest: manifest(
 			"apiVersion: rbac.authorization.k8s.io/v1\nkind: ClusterRoleBinding\nmetadata:\n  name: x\nroleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: cluster-admin}\nsubjects:\n- {kind: ServiceAccount, name: s, namespace: apps}\n")}},
-		"generic apply in own namespace": {Payload: &v1.Command_GenericApplyYamlRequest{GenericApplyYamlRequest: manifest("apiVersion: v1\nkind: Secret\nmetadata:\n  name: s\n  namespace: cefiro-agent\n")}},
+		"generic apply in own namespace": {Payload: &v1.Command_GenericApplyYamlRequest{GenericApplyYamlRequest: manifest("apiVersion: v1\nkind: Secret\nmetadata:\n  name: s\n  namespace: cefiro-storage-agent\n")}},
 		"restart in kube-system":         {Payload: &v1.Command_RestartResourceRequest{RestartResourceRequest: &v1.RestartResourceRequest{Kind: "Deployment", Namespace: "kube-system", Name: "coredns"}}},
 	}
 	for name, cmd := range cases {

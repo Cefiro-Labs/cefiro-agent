@@ -57,7 +57,7 @@ func TestSendWorkerPanicReportsStreamError(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		var logs syncBuffer
 		logger := slog.New(slog.NewTextHandler(&logs, nil))
-		reader := metricstest.Default(t).Watch("cefiro_agent_panics_total")
+		reader := metricstest.Default(t).Watch("cefiro_storage_agent_panics_total")
 		eh := agenterrors.NewErrorHandler(logger)
 		qp := NewQueueProcessor(4, logger, eh, nil)
 		var mu sync.Mutex
@@ -122,7 +122,7 @@ func TestSendWorkerPanicOutsideASetReportsStreamError(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		var logs syncBuffer
 		logger := slog.New(slog.NewTextHandler(&logs, nil))
-		reader := metricstest.Default(t).Watch("cefiro_agent_panics_total")
+		reader := metricstest.Default(t).Watch("cefiro_storage_agent_panics_total")
 		eh := agenterrors.NewErrorHandler(logger)
 		qp := NewQueueProcessor(4, logger, eh, nil)
 		var mu sync.Mutex
@@ -159,7 +159,7 @@ func TestSendWorkerPanicOutsideASetReportsStreamError(t *testing.T) {
 func TestListenerPanicIsCountedAndTheListenerKeepsConsuming(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		logger := slog.New(slog.NewTextHandler(io.Discard, nil))
-		reader := metricstest.Default(t).Watch("cefiro_agent_panics_total")
+		reader := metricstest.Default(t).Watch("cefiro_storage_agent_panics_total")
 		eh := agenterrors.NewErrorHandler(logger)
 		// One pool: each scan sends one data batch and its trailer.
 		d := eventbased.NewEventBasedCephDiscoverer(bigPoolRM{n: 1}, logger, config.DiscoveryConfig{

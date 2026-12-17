@@ -19,7 +19,7 @@ type componentStop struct {
 }
 
 // beginComponentStop runs stop(ctx) in its own goroutine. A panic becomes the
-// attempt's error and counts in cefiro_agent_panics_total under
+// attempt's error and counts in cefiro_storage_agent_panics_total under
 // {component="lifecycle", operation}.
 func beginComponentStop(ctx context.Context, operation string, stop func(context.Context) error) *componentStop {
 	run := &componentStop{done: make(chan struct{})}

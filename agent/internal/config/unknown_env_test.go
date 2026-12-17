@@ -71,7 +71,7 @@ func TestRetiredSettingIsNotWarnedAsUnknown(t *testing.T) {
 	require.NoError(t, err)
 	assert.Empty(t, cfg.unknownVariables)
 
-	t.Setenv("AGENT_STATE_DIRECTORY", "/var/lib/cefiro-agent")
+	t.Setenv("AGENT_STATE_DIRECTORY", "/var/lib/cefiro-storage-agent")
 	_, err = LoadConfig()
 	require.ErrorContains(t, err, "AGENT_STATE_DIRECTORY is no longer supported")
 }

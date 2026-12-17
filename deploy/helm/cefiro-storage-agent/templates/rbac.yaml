@@ -18,9 +18,9 @@
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
-  name: {{ include "cefiro-agent.fullname" . }}-{{ .Release.Namespace }}
+  name: {{ include "cefiro-storage-agent.fullname" . }}-{{ .Release.Namespace }}
   labels:
-    {{- include "cefiro-agent.labels" . | nindent 4 }}
+    {{- include "cefiro-storage-agent.labels" . | nindent 4 }}
 rules:
   {{- if or $mountMaintenance $nodeMaintenance }}
   # Mount maintenance and node maintenance: cordon/uncordon nodes and evict the
@@ -253,16 +253,16 @@ rules:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
 metadata:
-  name: {{ include "cefiro-agent.fullname" . }}-{{ .Release.Namespace }}
+  name: {{ include "cefiro-storage-agent.fullname" . }}-{{ .Release.Namespace }}
   labels:
-    {{- include "cefiro-agent.labels" . | nindent 4 }}
+    {{- include "cefiro-storage-agent.labels" . | nindent 4 }}
 subjects:
   - kind: ServiceAccount
-    name: {{ include "cefiro-agent.serviceAccountName" . }}
+    name: {{ include "cefiro-storage-agent.serviceAccountName" . }}
     namespace: {{ .Release.Namespace }}
 roleRef:
   kind: ClusterRole
-  name: {{ include "cefiro-agent.fullname" . }}-{{ .Release.Namespace }}
+  name: {{ include "cefiro-storage-agent.fullname" . }}-{{ .Release.Namespace }}
   apiGroup: rbac.authorization.k8s.io
 {{- range .Values.rbac.cephNamespaces }}
 ---
@@ -283,10 +283,10 @@ roleRef:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
-  name: {{ include "cefiro-agent.fullname" $ }}-{{ $.Release.Namespace }}-ceph
+  name: {{ include "cefiro-storage-agent.fullname" $ }}-{{ $.Release.Namespace }}-ceph
   namespace: {{ . }}
   labels:
-    {{- include "cefiro-agent.labels" $ | nindent 4 }}
+    {{- include "cefiro-storage-agent.labels" $ | nindent 4 }}
 rules:
   {{- if not $.Values.rbac.readAllSecrets }}
   - apiGroups: [""]
@@ -301,7 +301,7 @@ rules:
     resources: ["configmaps"]
     resourceNames: ["rook-ceph-operator-config"]
     verbs: ["patch"]
-  {{- if include "cefiro-agent.workloadWritePolicyEnabled" $ }}
+  {{- if include "cefiro-storage-agent.workloadWritePolicyEnabled" $ }}
   # The retirement's release of Rook's disaster-protection finalizer
   # (docs/specs/cluster-retirement.md, D3 and D9). Granted only with the
   # mon-secret-writes and mon-configmap-writes admission policies that narrow
@@ -330,17 +330,17 @@ rules:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
-  name: {{ include "cefiro-agent.fullname" $ }}-{{ $.Release.Namespace }}-ceph
+  name: {{ include "cefiro-storage-agent.fullname" $ }}-{{ $.Release.Namespace }}-ceph
   namespace: {{ . }}
   labels:
-    {{- include "cefiro-agent.labels" $ | nindent 4 }}
+    {{- include "cefiro-storage-agent.labels" $ | nindent 4 }}
 subjects:
   - kind: ServiceAccount
-    name: {{ include "cefiro-agent.serviceAccountName" $ }}
+    name: {{ include "cefiro-storage-agent.serviceAccountName" $ }}
     namespace: {{ $.Release.Namespace }}
 roleRef:
   kind: Role
-  name: {{ include "cefiro-agent.fullname" $ }}-{{ $.Release.Namespace }}-ceph
+  name: {{ include "cefiro-storage-agent.fullname" $ }}-{{ $.Release.Namespace }}-ceph
   apiGroup: rbac.authorization.k8s.io
 {{- end }}
 ---
@@ -351,9 +351,9 @@ roleRef:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
-  name: {{ include "cefiro-agent.fullname" . }}-{{ .Release.Namespace }}-kubelet-reader
+  name: {{ include "cefiro-storage-agent.fullname" . }}-{{ .Release.Namespace }}-kubelet-reader
   labels:
-    {{- include "cefiro-agent.labels" . | nindent 4 }}
+    {{- include "cefiro-storage-agent.labels" . | nindent 4 }}
 rules:
   - apiGroups: [""]
     resources: ["nodes/stats", "nodes/metrics"]
@@ -362,16 +362,16 @@ rules:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
 metadata:
-  name: {{ include "cefiro-agent.fullname" . }}-{{ .Release.Namespace }}-kubelet-reader
+  name: {{ include "cefiro-storage-agent.fullname" . }}-{{ .Release.Namespace }}-kubelet-reader
   labels:
-    {{- include "cefiro-agent.labels" . | nindent 4 }}
+    {{- include "cefiro-storage-agent.labels" . | nindent 4 }}
 subjects:
   - kind: ServiceAccount
-    name: {{ include "cefiro-agent.kubeletReaderName" . }}
+    name: {{ include "cefiro-storage-agent.kubeletReaderName" . }}
     namespace: {{ .Release.Namespace }}
 roleRef:
   kind: ClusterRole
-  name: {{ include "cefiro-agent.fullname" . }}-{{ .Release.Namespace }}-kubelet-reader
+  name: {{ include "cefiro-storage-agent.fullname" . }}-{{ .Release.Namespace }}-kubelet-reader
   apiGroup: rbac.authorization.k8s.io
 ---
 # The agent requests short-lived kubelet-reader tokens (TokenRequest), for
@@ -379,30 +379,30 @@ roleRef:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
-  name: {{ include "cefiro-agent.fullname" . }}-kubelet-token
+  name: {{ include "cefiro-storage-agent.fullname" . }}-kubelet-token
   namespace: {{ .Release.Namespace }}
   labels:
-    {{- include "cefiro-agent.labels" . | nindent 4 }}
+    {{- include "cefiro-storage-agent.labels" . | nindent 4 }}
 rules:
   - apiGroups: [""]
     resources: ["serviceaccounts/token"]
-    resourceNames: [{{ include "cefiro-agent.kubeletReaderName" . | quote }}]
+    resourceNames: [{{ include "cefiro-storage-agent.kubeletReaderName" . | quote }}]
     verbs: ["create"]
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
-  name: {{ include "cefiro-agent.fullname" . }}-kubelet-token
+  name: {{ include "cefiro-storage-agent.fullname" . }}-kubelet-token
   namespace: {{ .Release.Namespace }}
   labels:
-    {{- include "cefiro-agent.labels" . | nindent 4 }}
+    {{- include "cefiro-storage-agent.labels" . | nindent 4 }}
 subjects:
   - kind: ServiceAccount
-    name: {{ include "cefiro-agent.serviceAccountName" . }}
+    name: {{ include "cefiro-storage-agent.serviceAccountName" . }}
     namespace: {{ .Release.Namespace }}
 roleRef:
   kind: Role
-  name: {{ include "cefiro-agent.fullname" . }}-kubelet-token
+  name: {{ include "cefiro-storage-agent.fullname" . }}-kubelet-token
   apiGroup: rbac.authorization.k8s.io
 {{- if $mountMaintenance }}
 ---
@@ -414,10 +414,10 @@ roleRef:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
-  name: {{ include "cefiro-agent.fullname" . }}-mount-maintenance
+  name: {{ include "cefiro-storage-agent.fullname" . }}-mount-maintenance
   namespace: {{ .Release.Namespace }}
   labels:
-    {{- include "cefiro-agent.labels" . | nindent 4 }}
+    {{- include "cefiro-storage-agent.labels" . | nindent 4 }}
 rules:
   - apiGroups: [""]
     resources: ["pods"]
@@ -433,17 +433,17 @@ rules:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
-  name: {{ include "cefiro-agent.fullname" . }}-mount-maintenance
+  name: {{ include "cefiro-storage-agent.fullname" . }}-mount-maintenance
   namespace: {{ .Release.Namespace }}
   labels:
-    {{- include "cefiro-agent.labels" . | nindent 4 }}
+    {{- include "cefiro-storage-agent.labels" . | nindent 4 }}
 subjects:
   - kind: ServiceAccount
-    name: {{ include "cefiro-agent.serviceAccountName" . }}
+    name: {{ include "cefiro-storage-agent.serviceAccountName" . }}
     namespace: {{ .Release.Namespace }}
 roleRef:
   kind: Role
-  name: {{ include "cefiro-agent.fullname" . }}-mount-maintenance
+  name: {{ include "cefiro-storage-agent.fullname" . }}-mount-maintenance
   apiGroup: rbac.authorization.k8s.io
 {{- end }}
 {{- if $nodeMaintenance }}
@@ -456,10 +456,10 @@ roleRef:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
-  name: {{ include "cefiro-agent.fullname" . }}-node-maintenance
+  name: {{ include "cefiro-storage-agent.fullname" . }}-node-maintenance
   namespace: {{ .Release.Namespace }}
   labels:
-    {{- include "cefiro-agent.labels" . | nindent 4 }}
+    {{- include "cefiro-storage-agent.labels" . | nindent 4 }}
 rules:
   - apiGroups: [""]
     resources: ["configmaps"]
@@ -472,20 +472,20 @@ rules:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
-  name: {{ include "cefiro-agent.fullname" . }}-node-maintenance
+  name: {{ include "cefiro-storage-agent.fullname" . }}-node-maintenance
   namespace: {{ .Release.Namespace }}
   labels:
-    {{- include "cefiro-agent.labels" . | nindent 4 }}
+    {{- include "cefiro-storage-agent.labels" . | nindent 4 }}
 subjects:
   - kind: ServiceAccount
-    name: {{ include "cefiro-agent.serviceAccountName" . }}
+    name: {{ include "cefiro-storage-agent.serviceAccountName" . }}
     namespace: {{ .Release.Namespace }}
 roleRef:
   kind: Role
-  name: {{ include "cefiro-agent.fullname" . }}-node-maintenance
+  name: {{ include "cefiro-storage-agent.fullname" . }}-node-maintenance
   apiGroup: rbac.authorization.k8s.io
 {{- end }}
-{{- if eq (include "cefiro-agent.rgwAdminOpsEnabled" .) "true" }}
+{{- if eq (include "cefiro-storage-agent.rgwAdminOpsEnabled" .) "true" }}
 ---
 # RGW admin operations (docs/specs/rgw-admin-operations.md): the agent reads the
 # Secret Rook writes for a store's admin operations user,
@@ -497,10 +497,10 @@ roleRef:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
-  name: {{ include "cefiro-agent.fullname" . }}-rgw-admin-secrets
+  name: {{ include "cefiro-storage-agent.fullname" . }}-rgw-admin-secrets
   namespace: {{ .Release.Namespace }}
   labels:
-    {{- include "cefiro-agent.labels" . | nindent 4 }}
+    {{- include "cefiro-storage-agent.labels" . | nindent 4 }}
 rules:
   - apiGroups: [""]
     resources: ["secrets"]
@@ -509,17 +509,17 @@ rules:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
-  name: {{ include "cefiro-agent.fullname" . }}-rgw-admin-secrets
+  name: {{ include "cefiro-storage-agent.fullname" . }}-rgw-admin-secrets
   namespace: {{ .Release.Namespace }}
   labels:
-    {{- include "cefiro-agent.labels" . | nindent 4 }}
+    {{- include "cefiro-storage-agent.labels" . | nindent 4 }}
 subjects:
   - kind: ServiceAccount
-    name: {{ include "cefiro-agent.serviceAccountName" . }}
+    name: {{ include "cefiro-storage-agent.serviceAccountName" . }}
     namespace: {{ .Release.Namespace }}
 roleRef:
   kind: Role
-  name: {{ include "cefiro-agent.fullname" . }}-rgw-admin-secrets
+  name: {{ include "cefiro-storage-agent.fullname" . }}-rgw-admin-secrets
   apiGroup: rbac.authorization.k8s.io
 {{- end }}
 {{- if .Values.rbac.operatorInstall.enabled }}
@@ -532,9 +532,9 @@ roleRef:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
-  name: {{ include "cefiro-agent.fullname" . }}-{{ .Release.Namespace }}-operator-install
+  name: {{ include "cefiro-storage-agent.fullname" . }}-{{ .Release.Namespace }}-operator-install
   labels:
-    {{- include "cefiro-agent.labels" . | nindent 4 }}
+    {{- include "cefiro-storage-agent.labels" . | nindent 4 }}
 rules:
   # The bundles are server-side applied (create + patch); nothing is replaced
   # (`update`). The bundle creates the Namespace and the ServiceAccounts
@@ -565,16 +565,16 @@ rules:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
 metadata:
-  name: {{ include "cefiro-agent.fullname" . }}-{{ .Release.Namespace }}-operator-install
+  name: {{ include "cefiro-storage-agent.fullname" . }}-{{ .Release.Namespace }}-operator-install
   labels:
-    {{- include "cefiro-agent.labels" . | nindent 4 }}
+    {{- include "cefiro-storage-agent.labels" . | nindent 4 }}
 subjects:
   - kind: ServiceAccount
-    name: {{ include "cefiro-agent.serviceAccountName" . }}
+    name: {{ include "cefiro-storage-agent.serviceAccountName" . }}
     namespace: {{ .Release.Namespace }}
 roleRef:
   kind: ClusterRole
-  name: {{ include "cefiro-agent.fullname" . }}-{{ .Release.Namespace }}-operator-install
+  name: {{ include "cefiro-storage-agent.fullname" . }}-{{ .Release.Namespace }}-operator-install
   apiGroup: rbac.authorization.k8s.io
 {{- end }}
 {{- end }}

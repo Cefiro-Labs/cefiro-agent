@@ -419,7 +419,7 @@ func (w *worker) post(r request, units int, budget time.Duration) (int, http.Hea
 	for name, value := range r.headers {
 		req.Header.Set(name, value)
 	}
-	req.Header.Set("User-Agent", "cefiro-agent")
+	req.Header.Set("User-Agent", "cefiro-storage-agent")
 	switch w.d.Auth.Kind {
 	case telemetryexport.AuthBasic:
 		req.SetBasicAuth(w.d.Auth.Username, w.d.Auth.Secret)

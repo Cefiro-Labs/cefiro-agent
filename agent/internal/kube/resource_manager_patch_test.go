@@ -44,7 +44,7 @@ func TestResourceManager_PatchResource(t *testing.T) {
 // Every patch the agent sends names its field manager, whatever the patch type:
 // a merge or JSON patch without one is recorded under the client's default
 // manager, so ownership of the fields the agent set is lost between writes.
-// A feature patch is cefiro-agent and an editor patch cefiro-editor, dry-run
+// A feature patch is cefiro-storage-agent and an editor patch cefiro-editor, dry-run
 // or not (docs/specs/kubernetes-writes.md, criterion 29): recorded as the
 // agent's own Update ownership, an editor's fields would be migrated by the
 // next feature apply and overwritten (criterion 51). The fake client cannot

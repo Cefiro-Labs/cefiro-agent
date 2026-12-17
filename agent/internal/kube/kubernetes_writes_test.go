@@ -99,7 +99,7 @@ func anyKindMapper(gvk schema.GroupVersionKind) (*meta.RESTMapping, error) {
 
 // For any manifest, in any mode, the agent never forces Server-Side Apply,
 // never replaces (PUT) and never deletes. Apply sends only unforced SSA under
-// the field manager of its origin (cefiro-agent for a feature, cefiro-editor
+// the field manager of its origin (cefiro-storage-agent for a feature, cefiro-editor
 // for the editor), without status or server-owned identity fields.
 // Create-only never sends SSA; its only patches, the ownership migration and
 // the CSI ownership patch, test the created object's UID and resourceVersion

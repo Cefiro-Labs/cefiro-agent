@@ -196,7 +196,7 @@ func TestSeriesFilterSelectsByNameAndJob(t *testing.T) {
 		{"job match", telemetryexport.MetricFilter{Jobs: []string{"ceph-mgr", "rook-ceph-exporter"}}, "ceph_osd_up", "rook-ceph-exporter", true},
 		{"job miss", telemetryexport.MetricFilter{Jobs: []string{"ceph-mgr"}}, "ceph_osd_up", "agent-self", false},
 		{"a job is exact, not a glob", telemetryexport.MetricFilter{Jobs: []string{"ceph-*"}}, "ceph_osd_up", "ceph-mgr", false},
-		{"excluded job", telemetryexport.MetricFilter{ExcludeJobs: []string{"agent-self", "kubelet-volume-stats"}}, "cefiro_agent_errors_total", "agent-self", false},
+		{"excluded job", telemetryexport.MetricFilter{ExcludeJobs: []string{"agent-self", "kubelet-volume-stats"}}, "cefiro_storage_agent_errors_total", "agent-self", false},
 		{"excluded job miss", telemetryexport.MetricFilter{ExcludeJobs: []string{"agent-self"}}, "ceph_osd_up", "ceph-mgr", true},
 		{"an excluded job wins over an included one", telemetryexport.MetricFilter{Jobs: []string{"ceph-mgr"}, ExcludeJobs: []string{"ceph-mgr"}}, "ceph_osd_up", "ceph-mgr", false},
 		{"an excluded job is exact, not a glob", telemetryexport.MetricFilter{ExcludeJobs: []string{"ceph-*"}}, "ceph_osd_up", "ceph-mgr", true},
@@ -355,7 +355,7 @@ func TestOTLPIsTheJSONEncoding(t *testing.T) {
 	req, err := encode(m, []item{it, stale})
 	require.NoError(t, err)
 	require.Equal(t, map[string]string{"Content-Type": "application/json"}, req.headers)
-	require.JSONEq(t, `{"resourceMetrics":[{"resource":{"attributes":[]},"scopeMetrics":[{"scope":{"name":"cefiro-agent"},"metrics":[
+	require.JSONEq(t, `{"resourceMetrics":[{"resource":{"attributes":[]},"scopeMetrics":[{"scope":{"name":"cefiro-storage-agent"},"metrics":[
 	 {"name":"ceph_osd_up","gauge":{"dataPoints":[{"attributes":[{"key":"ceph_daemon","value":{"stringValue":"osd.3"}}],
 	  "timeUnixNano":"1731400000123000000","asDouble":1}]}}]}]}]}`, string(req.body), "a sample with no JSON form is left out")
 
@@ -364,7 +364,7 @@ func TestOTLPIsTheJSONEncoding(t *testing.T) {
 	req, err = encode(l, []item{logItem})
 	require.NoError(t, err)
 	require.Equal(t, "gzip", req.headers["Content-Encoding"], "OTLP is compressed by default")
-	require.JSONEq(t, `{"resourceLogs":[{"resource":{"attributes":[]},"scopeLogs":[{"scope":{"name":"cefiro-agent"},"logRecords":[
+	require.JSONEq(t, `{"resourceLogs":[{"resource":{"attributes":[]},"scopeLogs":[{"scope":{"name":"cefiro-storage-agent"},"logRecords":[
 	 {"timeUnixNano":"1731400000123456789","observedTimeUnixNano":"1731400000123456789","body":{"stringValue":"mon.a \"quoted\" line"},
 	  "attributes":[{"key":"container","value":{"stringValue":"mon"}},{"key":"namespace","value":{"stringValue":"rook-ceph"}},{"key":"pod","value":{"stringValue":"rook-ceph-mon-a"}}]}]}]}]}`,
 		string(gunzip(t, req.body)))

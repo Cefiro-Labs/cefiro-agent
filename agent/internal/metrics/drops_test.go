@@ -60,7 +60,7 @@ func TestCountDropLogsAtMostOncePerInterval(t *testing.T) {
 		defer logs.Reset()
 		return strings.Split(strings.TrimSpace(logs.String()), "\n")
 	}
-	const warned = `level=WARN msg="queue full; further drops are counted in cefiro_agent_data_dropped_total and warned at most once a minute" n=1`
+	const warned = `level=WARN msg="queue full; further drops are counted in cefiro_storage_agent_data_dropped_total and warned at most once a minute" n=1`
 	const debug = `level=DEBUG msg="queue full" n=1`
 
 	counter := dataDropped.WithLabelValues(DropTelemetry, "queue_full")

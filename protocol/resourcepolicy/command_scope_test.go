@@ -15,7 +15,7 @@ import (
 
 // Agent write scope of docs/specs/kubernetes-writes.md (criteria 32–40).
 
-const agentNamespace = "cefiro-agent"
+const agentNamespace = "cefiro-storage-agent"
 
 var testScope = CommandScope{AgentNamespace: agentNamespace}
 
@@ -177,11 +177,11 @@ func apiInventory() map[string]*v1.Command {
 		"admin user create with zone read":                      create(strings.Replace(adminUserManifest("my-store", ""), "    metadata: read\n", "    metadata: read\n    zone: read\n", 1)),
 		"admin user create with zone, buckets and usage read":   create(strings.Replace(adminUserManifest("my-store", ""), "    metadata: read\n", "    metadata: read\n    zone: read\n    buckets: read\n    usage: read\n", 1)),
 		"admin user guarded delete":                             guardedDeleteIn("ceph.rook.io", "CephObjectStoreUser", agentNamespace, "my-store-cefiro-admin"),
-		"store allow list append":                               patchNamed("CephObjectStore", "my-store", "json", `[{"op":"add","path":"/spec/allowUsersInNamespaces/-","value":"cefiro-agent"}]`),
-		"store allow list create":                               patchNamed("CephObjectStore", "my-store", "json", `[{"op":"test","path":"/metadata/resourceVersion","value":"7"},{"op":"add","path":"/spec/allowUsersInNamespaces","value":["cefiro-agent"]}]`),
-		"store annotation add":                                  patchNamed("CephObjectStore", "my-store", "json", `[{"op":"add","path":"/metadata/annotations/cefiro.io~1admin-operations-user","value":"cefiro-agent/my-store-cefiro-admin"}]`),
-		"store annotations create":                              patchNamed("CephObjectStore", "my-store", "json", `[{"op":"test","path":"/metadata/resourceVersion","value":"7"},{"op":"add","path":"/metadata/annotations","value":{"cefiro.io/admin-operations-user":"cefiro-agent/my-store-cefiro-admin"}}]`),
-		"store annotations create after a test that none exist": patchNamed("CephObjectStore", "my-store", "json", `[{"op":"test","path":"/metadata/resourceVersion","value":"7"},{"op":"test","path":"/metadata/annotations","value":null},{"op":"add","path":"/metadata/annotations","value":{"cefiro.io/admin-operations-user":"cefiro-agent/my-store-cefiro-admin"}}]`),
+		"store allow list append":                               patchNamed("CephObjectStore", "my-store", "json", `[{"op":"add","path":"/spec/allowUsersInNamespaces/-","value":"cefiro-storage-agent"}]`),
+		"store allow list create":                               patchNamed("CephObjectStore", "my-store", "json", `[{"op":"test","path":"/metadata/resourceVersion","value":"7"},{"op":"add","path":"/spec/allowUsersInNamespaces","value":["cefiro-storage-agent"]}]`),
+		"store annotation add":                                  patchNamed("CephObjectStore", "my-store", "json", `[{"op":"add","path":"/metadata/annotations/cefiro.io~1admin-operations-user","value":"cefiro-storage-agent/my-store-cefiro-admin"}]`),
+		"store annotations create":                              patchNamed("CephObjectStore", "my-store", "json", `[{"op":"test","path":"/metadata/resourceVersion","value":"7"},{"op":"add","path":"/metadata/annotations","value":{"cefiro.io/admin-operations-user":"cefiro-storage-agent/my-store-cefiro-admin"}}]`),
+		"store annotations create after a test that none exist": patchNamed("CephObjectStore", "my-store", "json", `[{"op":"test","path":"/metadata/resourceVersion","value":"7"},{"op":"test","path":"/metadata/annotations","value":null},{"op":"add","path":"/metadata/annotations","value":{"cefiro.io/admin-operations-user":"cefiro-storage-agent/my-store-cefiro-admin"}}]`),
 		// Multisite (wave 5, criterion 363): the three kinds and the admin user's zone read patch.
 		"realm wizard":                      create(doc("ceph.rook.io/v1", "CephObjectRealm", "rook-ceph", "spec:\n  defaultRealm: true\n")),
 		"zone group wizard":                 create(doc("ceph.rook.io/v1", "CephObjectZoneGroup", "rook-ceph", "spec:\n  realm: prod\n")),
@@ -197,7 +197,7 @@ func apiInventory() map[string]*v1.Command {
 		// object-storage-v7 (docs/specs/object-buckets.md, criteria 25 and 26): the buckets write and ratelimit grants.
 		"admin user buckets and ratelimit write": patchIn("CephObjectStoreUser", agentNamespace, "my-store-cefiro-admin", "merge", rgwadmin.GuardedAdminCapsPatch(rgwadmin.AdminUserCapsPatchV7, "user-uid", "7")),
 		"admin user create with the v7 caps":     create(strings.Replace(adminUserManifest("my-store", ""), "    metadata: read\n", "    metadata: read\n    zone: read\n    buckets: read, write\n    usage: read\n    ratelimit: read, write\n", 1)),
-		"store annotation remove":                patchNamed("CephObjectStore", "my-store", "json", `[{"op":"test","path":"/metadata/annotations/cefiro.io~1admin-operations-user","value":"cefiro-agent/my-store-cefiro-admin"},{"op":"remove","path":"/metadata/annotations/cefiro.io~1admin-operations-user"}]`),
+		"store annotation remove":                patchNamed("CephObjectStore", "my-store", "json", `[{"op":"test","path":"/metadata/annotations/cefiro.io~1admin-operations-user","value":"cefiro-storage-agent/my-store-cefiro-admin"},{"op":"remove","path":"/metadata/annotations/cefiro.io~1admin-operations-user"}]`),
 	}
 }
 
@@ -371,19 +371,19 @@ func scopeRefusals() map[string]*v1.Command {
 		"other kind delete in agent ns":                   guardedDeleteIn("ceph.rook.io", "CephObjectStore", agentNamespace, "my-store-cefiro-admin"),
 		"allow list another namespace":                    storeNamed(`[{"op":"add","path":"/spec/allowUsersInNamespaces/-","value":"other"}]`),
 		"allow list star":                                 storeNamed(`[{"op":"add","path":"/spec/allowUsersInNamespaces/-","value":"*"}]`),
-		"allow list replaced":                             storeNamed(`[{"op":"replace","path":"/spec/allowUsersInNamespaces","value":["cefiro-agent"]}]`),
-		"allow list without test":                         storeNamed(`[{"op":"add","path":"/spec/allowUsersInNamespaces","value":["cefiro-agent"]}]`),
+		"allow list replaced":                             storeNamed(`[{"op":"replace","path":"/spec/allowUsersInNamespaces","value":["cefiro-storage-agent"]}]`),
+		"allow list without test":                         storeNamed(`[{"op":"add","path":"/spec/allowUsersInNamespaces","value":["cefiro-storage-agent"]}]`),
 		"allow list removed":                              storeNamed(`[{"op":"remove","path":"/spec/allowUsersInNamespaces/0"}]`),
 		"allow list moved":                                storeNamed(`[{"op":"move","from":"/spec/allowUsersInNamespaces","path":"/spec/x"}]`),
 		"whole spec replaced":                             storeNamed(`[{"op":"replace","path":"/spec","value":{}}]`),
-		"allow list merge patch":                          patchNamed("CephObjectStore", "my-store", "merge", `{"spec":{"allowUsersInNamespaces":["cefiro-agent"]}}`),
+		"allow list merge patch":                          patchNamed("CephObjectStore", "my-store", "merge", `{"spec":{"allowUsersInNamespaces":["cefiro-storage-agent"]}}`),
 		"annotation another value":                        storeNamed(`[{"op":"add","path":"/metadata/annotations/cefiro.io~1admin-operations-user","value":"other/x-cefiro-admin"}]`),
-		"annotation of another store":                     storeNamed(`[{"op":"add","path":"/metadata/annotations/cefiro.io~1admin-operations-user","value":"cefiro-agent/other-cefiro-admin"}]`),
+		"annotation of another store":                     storeNamed(`[{"op":"add","path":"/metadata/annotations/cefiro.io~1admin-operations-user","value":"cefiro-storage-agent/other-cefiro-admin"}]`),
 		"annotation removal without test":                 storeNamed(`[{"op":"remove","path":"/metadata/annotations/cefiro.io~1admin-operations-user"}]`),
-		"annotations object without test":                 storeNamed(`[{"op":"add","path":"/metadata/annotations","value":{"cefiro.io/admin-operations-user":"cefiro-agent/my-store-cefiro-admin"}}]`),
-		"annotations object with another":                 storeNamed(`[{"op":"test","path":"/metadata/resourceVersion","value":"7"},{"op":"add","path":"/metadata/annotations","value":{"cefiro.io/admin-operations-user":"cefiro-agent/my-store-cefiro-admin","x":"y"}}]`),
-		"annotation replaced":                             storeNamed(`[{"op":"replace","path":"/metadata/annotations/cefiro.io~1admin-operations-user","value":"cefiro-agent/my-store-cefiro-admin"}]`),
-		"annotation merge patch":                          patchNamed("CephObjectStore", "my-store", "merge", `{"metadata":{"annotations":{"cefiro.io/admin-operations-user":"cefiro-agent/my-store-cefiro-admin"}}}`),
+		"annotations object without test":                 storeNamed(`[{"op":"add","path":"/metadata/annotations","value":{"cefiro.io/admin-operations-user":"cefiro-storage-agent/my-store-cefiro-admin"}}]`),
+		"annotations object with another":                 storeNamed(`[{"op":"test","path":"/metadata/resourceVersion","value":"7"},{"op":"add","path":"/metadata/annotations","value":{"cefiro.io/admin-operations-user":"cefiro-storage-agent/my-store-cefiro-admin","x":"y"}}]`),
+		"annotation replaced":                             storeNamed(`[{"op":"replace","path":"/metadata/annotations/cefiro.io~1admin-operations-user","value":"cefiro-storage-agent/my-store-cefiro-admin"}]`),
+		"annotation merge patch":                          patchNamed("CephObjectStore", "my-store", "merge", `{"metadata":{"annotations":{"cefiro.io/admin-operations-user":"cefiro-storage-agent/my-store-cefiro-admin"}}}`),
 		"annotations nulled by merge patch":               patchNamed("CephObjectStore", "my-store", "merge", `{"metadata":{"annotations":null}}`),
 		"lowercase kind patch":                            patch("apps", "deployment", "rook-ceph", "merge", `{"spec":{"template":{"spec":{"hostNetwork":true}}}}`),
 		"lowercase pod apply":                             apply(doc("v1", "pod", "rook-ceph", "")),
@@ -409,8 +409,8 @@ func scopeRefusals() map[string]*v1.Command {
 		"system role binding":                             apply(doc("rbac.authorization.k8s.io/v1", "RoleBinding", "rook-ceph", "roleRef: {kind: ClusterRole, name: \"system:node\"}\n")),
 		"namespaceless role bound from another namespace": apply(doc("rbac.authorization.k8s.io/v1", "Role", "", "rules:\n- apiGroups: [\"\"]\n  resources: [configmaps]\n  verbs: [get]\n") + "---\n" + doc("rbac.authorization.k8s.io/v1", "RoleBinding", "other", "roleRef: {apiGroup: rbac.authorization.k8s.io, kind: role, name: x}\nsubjects:\n- {kind: ServiceAccount, name: s, namespace: other}\n")),
 		"user binding":                                    apply(doc("rbac.authorization.k8s.io/v1", "ClusterRole", "", "") + "---\n" + doc("rbac.authorization.k8s.io/v1", "ClusterRoleBinding", "", "roleRef: {kind: ClusterRole, name: x}\nsubjects:\n- {kind: User, name: mallory}\n")),
-		"agent account binding":                           apply(doc("rbac.authorization.k8s.io/v1", "ClusterRole", "", "") + "---\n" + doc("rbac.authorization.k8s.io/v1", "ClusterRoleBinding", "", "roleRef: {kind: ClusterRole, name: x}\nsubjects:\n- {kind: ServiceAccount, name: cefiro-agent, namespace: "+agentNamespace+"}\n")),
-		"binding an existing role":                        apply(doc("rbac.authorization.k8s.io/v1", "ClusterRoleBinding", "", "roleRef: {kind: ClusterRole, name: cefiro-agent-cefiro-agent-operator-install}\nsubjects:\n- {kind: ServiceAccount, name: evil, namespace: evil}\n")),
+		"agent account binding":                           apply(doc("rbac.authorization.k8s.io/v1", "ClusterRole", "", "") + "---\n" + doc("rbac.authorization.k8s.io/v1", "ClusterRoleBinding", "", "roleRef: {kind: ClusterRole, name: x}\nsubjects:\n- {kind: ServiceAccount, name: cefiro-storage-agent, namespace: "+agentNamespace+"}\n")),
+		"binding an existing role":                        apply(doc("rbac.authorization.k8s.io/v1", "ClusterRoleBinding", "", "roleRef: {kind: ClusterRole, name: cefiro-storage-agent-cefiro-storage-agent-operator-install}\nsubjects:\n- {kind: ServiceAccount, name: evil, namespace: evil}\n")),
 		"binding a rules-less role":                       apply(doc("rbac.authorization.k8s.io/v1", "ClusterRole", "", "") + "---\n" + doc("rbac.authorization.k8s.io/v1", "ClusterRoleBinding", "", "roleRef: {kind: ClusterRole, name: x}\nsubjects:\n- {kind: ServiceAccount, name: evil, namespace: evil}\n")),
 		"binding an empty-rules role":                     apply(doc("rbac.authorization.k8s.io/v1", "Role", "rook-ceph", "rules: []\n") + "---\n" + doc("rbac.authorization.k8s.io/v1", "RoleBinding", "rook-ceph", "roleRef: {kind: Role, name: x}\nsubjects:\n- {kind: ServiceAccount, name: s}\n")),
 		"generic rules-less binding":                      {Payload: &v1.Command_GenericApplyYamlRequest{GenericApplyYamlRequest: &v1.ApplyYamlRequest{Yaml: doc("rbac.authorization.k8s.io/v1", "ClusterRole", "", "") + "---\n" + doc("rbac.authorization.k8s.io/v1", "ClusterRoleBinding", "", "roleRef: {kind: ClusterRole, name: x}\nsubjects:\n- {kind: ServiceAccount, name: evil, namespace: evil}\n")}}},
@@ -469,7 +469,7 @@ func scopeRefusals() map[string]*v1.Command {
 		"editor lowercase cluster-admin binding":          {Payload: &v1.Command_GenericApplyYamlRequest{GenericApplyYamlRequest: &v1.ApplyYamlRequest{Yaml: doc("rbac.authorization.k8s.io/v1", "clusterrolebinding", "", "roleRef: {kind: clusterrole, name: cluster-admin}\nsubjects:\n- {kind: User, name: mallory}\n")}}},
 		"lowercase binding of an unknown role":            apply(doc("rbac.authorization.k8s.io/v1", "rolebinding", "rook-ceph", "roleRef: {kind: role, name: x}\nsubjects:\n- {kind: ServiceAccount, name: s}\n")),
 		"lowercase namespace default role":                apply("apiVersion: v1\nkind: namespace\nmetadata:\n  name: rook-ceph\n---\n" + doc("rbac.authorization.k8s.io/v1", "role", "", "rules:\n- apiGroups: [\"\"]\n  resources: [configmaps]\n  verbs: [get]\n") + "---\n" + doc("rbac.authorization.k8s.io/v1", "RoleBinding", "other", "roleRef: {kind: Role, name: x}\nsubjects:\n- {kind: ServiceAccount, name: s}\n")),
-		"restart the agent":                               {Payload: &v1.Command_RestartResourceRequest{RestartResourceRequest: &v1.RestartResourceRequest{Kind: "Deployment", Namespace: agentNamespace, Name: "cefiro-agent"}}},
+		"restart the agent":                               {Payload: &v1.Command_RestartResourceRequest{RestartResourceRequest: &v1.RestartResourceRequest{Kind: "Deployment", Namespace: agentNamespace, Name: "cefiro-storage-agent"}}},
 		"lowercase object store patch":                    patch("ceph.rook.io", "cephobjectstore", "rook-ceph", "merge", `{"spec":{"gateway":{"instances":2}}}`),
 		"object store host network":                       create(doc("ceph.rook.io/v1", "CephObjectStore", "rook-ceph", "spec:\n  gateway:\n    hostNetwork: true\n")),
 		"object store hostPath mount":                     apply(doc("ceph.rook.io/v1", "CephObjectStore", "rook-ceph", "spec:\n  gateway:\n    additionalVolumeMounts:\n    - subPath: x\n      volumeSource:\n        hostPath: {path: /}\n")),

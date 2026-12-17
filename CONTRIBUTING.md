@@ -1,6 +1,6 @@
-# Contributing to Cefiro Agent
+# Contributing to Cefiro Storage Agent
 
-Thank you for your interest in auditing and improving **Cefiro Agent**.
+Thank you for your interest in auditing and improving **Cefiro Storage Agent**.
 
 ## Repository Mirror Model
 
@@ -23,6 +23,6 @@ Before submitting code changes, please run:
 ```bash
 cd protocol && go vet ./... && go test -count=1 ./...
 cd agent && CGO_ENABLED=0 pkgs=$(go list -e -f '{{.ImportPath}}{{range .Deps}} {{.}}{{end}}' ./... | awk -v n='github.com/Cefiro-Labs/cefiro-storage-agent/agent/internal/services/ceph/native' '{for (i=1;i<=NF;i++) if ($i==n) next; print $1}') && go vet $pkgs && go test -short -count=1 $pkgs
-helm dependency build deploy/helm/cefiro-agent
-helm lint deploy/helm/cefiro-agent
+helm dependency build deploy/helm/cefiro-storage-agent
+helm lint deploy/helm/cefiro-storage-agent
 ```

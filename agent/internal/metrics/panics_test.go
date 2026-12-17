@@ -21,7 +21,7 @@ import (
 )
 
 // panicSinks are the calls that count a recovered panic in
-// cefiro_agent_panics_total: ErrorHandler.HandlePanic (agent/internal/errors),
+// cefiro_storage_agent_panics_total: ErrorHandler.HandlePanic (agent/internal/errors),
 // which also logs it with its stack, and metrics.CountPanic for packages
 // without an error handler.
 var panicSinks = map[string]bool{"HandlePanic": true, "CountPanic": true}
@@ -111,7 +111,7 @@ func TestCountPanicSharesTheErrorHandlerCounter(t *testing.T) {
 	eh := agenterrors.NewErrorHandler(slog.New(slog.NewTextHandler(io.Discard, nil)))
 	g := metricstest.Default(t)
 	labels := []string{"component", "shared_counter_test", "operation", "op"}
-	before := g.Counter("cefiro_agent_panics_total", labels...)
+	before := g.Counter("cefiro_storage_agent_panics_total", labels...)
 
 	ctx := context.Background()
 	func() {
@@ -120,6 +120,6 @@ func TestCountPanicSharesTheErrorHandlerCounter(t *testing.T) {
 	}()
 	metrics.CountPanic("shared_counter_test", "op")
 
-	assert.Equal(t, before+2, g.Counter("cefiro_agent_panics_total", labels...))
-	assert.Len(t, g.Series("cefiro_agent_panics_total", labels...), 1, "one series, not two families with the same name")
+	assert.Equal(t, before+2, g.Counter("cefiro_storage_agent_panics_total", labels...))
+	assert.Len(t, g.Series("cefiro_storage_agent_panics_total", labels...), 1, "one series, not two families with the same name")
 }

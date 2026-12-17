@@ -45,7 +45,7 @@ func (r *recordedLogs) drain(t *testing.T) []map[string]any {
 
 func stateChanges(t *testing.T, g *metricstest.Gatherer) int64 {
 	t.Helper()
-	return int64(g.Counter("cefiro_agent_connection_state_changes_total"))
+	return int64(g.Counter("cefiro_storage_agent_connection_state_changes_total"))
 }
 
 // Spec: agent-connection.md criterion 17. The first observation of each

@@ -1,0 +1,6 @@
+dependencies:
+- name: cefiro-storage-common
+  repository: file://../cefiro-storage-common
+  version: 0.1.0
+digest: sha256:33ce9592fcaea9c08090d4336c857ef5fca74d198f9955614d8879f1613df985
+generated: "2026-12-17T19:13:11.393772219Z"

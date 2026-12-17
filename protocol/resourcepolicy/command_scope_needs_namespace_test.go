@@ -38,7 +38,7 @@ func TestNeedsAgentNamespaceNamesExactlyTheAdminOperationsWrites(t *testing.T) {
 	}{
 		"the enable's create of the admin user":          {create(userYAML("my-store"+rgwadmin.AdminUserSuffix, adminLabel)), true},
 		"the disable's guarded delete of that user":      {guardedDelete("CephObjectStoreUser", "my-store"+rgwadmin.AdminUserSuffix), true},
-		"the enable's patch of the allow list":           {storePatch(`[{"op":"add","path":"/spec/allowUsersInNamespaces/-","value":"cefiro-agent"}]`), true},
+		"the enable's patch of the allow list":           {storePatch(`[{"op":"add","path":"/spec/allowUsersInNamespaces/-","value":"cefiro-storage-agent"}]`), true},
 		"the disable's removal of the mark":              {storePatch(`[{"op":"test","path":"/metadata/annotations/cefiro.io~1admin-operations-user","value":"` + mark + `"},{"op":"remove","path":"/metadata/annotations/cefiro.io~1admin-operations-user"}]`), true},
 		"the update's zone read patch of the admin user": {patchIn("CephObjectStoreUser", agentNamespace, "my-store"+rgwadmin.AdminUserSuffix, "merge", rgwadmin.AdminUserCapsPatch), true},
 		"a patch of a user that is not the admin":        {patchIn("CephObjectStoreUser", "rook-ceph", "alice", "merge", `{"spec":{"displayName":"x"}}`), false},

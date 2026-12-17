@@ -19,7 +19,7 @@ func retirementPatchCommand(group, kind, namespace, name, patchType, data string
 // other patch that removes a finalizer from them stays refused
 // (docs/specs/kubernetes-writes.md, criterion 88).
 func TestRetirementFinalizerPatchScope(t *testing.T) {
-	scope := CommandScope{AgentNamespace: "cefiro-agent"}
+	scope := CommandScope{AgentNamespace: "cefiro-storage-agent"}
 	kinds := RetirementKinds()
 	order := make([]string, 0, len(kinds))
 	for _, k := range kinds {
@@ -81,9 +81,9 @@ func TestRetirementFinalizerPatchScope(t *testing.T) {
 		{"a CephClient's caps", rookGroup, agentwire.CephClientKind, "rook-ceph", "csi", "merge", `{"spec":{"caps":{"mon":"allow *"}}}`},
 		{"a CephClient's whole list", rookGroup, agentwire.CephClientKind, "rook-ceph", "csi", "merge", `{"metadata":{"finalizers":null}}`},
 		{"a CephClient's other finalizer", rookGroup, agentwire.CephClientKind, "rook-ceph", "csi", "json", RetirementFinalizerPatch(RetirementFinalizerRemoval{UID: "uid-1", Index: 0, Finalizer: "example.com/hold"})},
-		{"a CephClient in the agent's own namespace", rookGroup, agentwire.CephClientKind, "cefiro-agent", "csi", "json", RetirementFinalizerPatch(RetirementFinalizerRemoval{UID: "uid-1", Index: 0, Finalizer: "cephclient.ceph.rook.io"})},
+		{"a CephClient in the agent's own namespace", rookGroup, agentwire.CephClientKind, "cefiro-storage-agent", "csi", "json", RetirementFinalizerPatch(RetirementFinalizerRemoval{UID: "uid-1", Index: 0, Finalizer: "cephclient.ceph.rook.io"})},
 		{"a CephFilesystemMirror", rookGroup, agentwire.CephFilesystemMirrorKind, "rook-ceph", "m", "json", RetirementFinalizerPatch(RetirementFinalizerRemoval{UID: "uid-1", Index: 0, Finalizer: "cephfilesystemmirror.ceph.rook.io"})},
-		{"the agent's own namespace", rookGroup, agentwire.CephBlockPoolKind, "cefiro-agent", "p", "json", good},
+		{"the agent's own namespace", rookGroup, agentwire.CephBlockPoolKind, "cefiro-storage-agent", "p", "json", good},
 		{"a system namespace", rookGroup, agentwire.CephBlockPoolKind, "kube-system", "p", "json", good},
 		{"no namespace", rookGroup, agentwire.CephBlockPoolKind, "", "p", "json", good},
 		{"no name", rookGroup, agentwire.CephBlockPoolKind, "rook-ceph", "", "json", good},
@@ -120,7 +120,7 @@ func retirementTestNamespace(k RetirementKind) string {
 // CephClient, an ObjectBucket) are admitted for it and marked for the agent's
 // live gate, and no other kind is (docs/specs/kubernetes-writes.md, criterion 88).
 func TestRetirementDeleteScope(t *testing.T) {
-	scope := CommandScope{AgentNamespace: "cefiro-agent"}
+	scope := CommandScope{AgentNamespace: "cefiro-storage-agent"}
 	guarded := func(k RetirementKind, namespace string, force bool) *v1.Command {
 		return &v1.Command{Payload: &v1.Command_DeleteResourceIfUidRequest{DeleteResourceIfUidRequest: &v1.GuardedDeleteResourceRequest{
 			Resource: &v1.DeleteResourceRequest{Group: k.Group, ApiVersion: k.Version, Kind: k.Kind, Namespace: namespace, Name: "x", Force: force}, ExpectedUid: "uid-1"}}}
@@ -137,7 +137,7 @@ func TestRetirementDeleteScope(t *testing.T) {
 	}
 	require.Equal(t, []string{agentwire.ObjectBucketKind, agentwire.CephRBDMirrorKind, agentwire.CephClientKind}, gated)
 	for _, kind := range []string{agentwire.CephRBDMirrorKind, agentwire.CephClientKind} {
-		require.ErrorIs(t, ValidateCommandScope(guarded(RetirementKind{Group: rookGroup, Version: "v1", Kind: kind}, "cefiro-agent", false), scope), ErrOutsideCommandScope, kind)
+		require.ErrorIs(t, ValidateCommandScope(guarded(RetirementKind{Group: rookGroup, Version: "v1", Kind: kind}, "cefiro-storage-agent", false), scope), ErrOutsideCommandScope, kind)
 	}
 	// A CephClient's delete is the gate's alone: by name only, or as the
 	// editor's, it stays refused.
@@ -219,7 +219,7 @@ func TestRunningMonPods(t *testing.T) {
 // and in the one retirement shape, and nothing else of a ConfigMap or Secret
 // (docs/specs/cluster-retirement.md, D1 and criterion 11).
 func TestRetirementMonitorObjectFinalizerScope(t *testing.T) {
-	scope := CommandScope{AgentNamespace: "cefiro-agent"}
+	scope := CommandScope{AgentNamespace: "cefiro-storage-agent"}
 	good := RetirementFinalizerPatch(RetirementFinalizerRemoval{UID: "uid-1", Index: 0, Finalizer: RookDisasterProtectionFinalizer})
 	for _, tc := range []struct{ kind, name string }{{"ConfigMap", "rook-ceph-mon-endpoints"}, {"Secret", "rook-ceph-mon"}} {
 		t.Run("admitted "+tc.kind, func(t *testing.T) {
@@ -243,7 +243,7 @@ func TestRetirementMonitorObjectFinalizerScope(t *testing.T) {
 		"a merge patch of the Secret":          {"Secret", "rook-ceph-b", "rook-ceph-mon", "merge", `{"metadata":{"finalizers":null}}`},
 		"a merge patch of the ConfigMap":       {"ConfigMap", "rook-ceph-b", "rook-ceph-mon-endpoints", "merge", `{"metadata":{"finalizers":null}}`},
 		"a patch without the uid test":         {"Secret", "rook-ceph-b", "rook-ceph-mon", "json", noUID},
-		"the agent's own namespace":            {"Secret", "cefiro-agent", "rook-ceph-mon", "json", good},
+		"the agent's own namespace":            {"Secret", "cefiro-storage-agent", "rook-ceph-mon", "json", good},
 		"a system namespace":                   {"ConfigMap", "kube-system", "rook-ceph-mon-endpoints", "json", good},
 		"a Secret's data":                      {"Secret", "rook-ceph-b", "rook-ceph-mon", "json", `[{"op":"replace","path":"/data","value":{}}]`},
 	} {
@@ -256,7 +256,7 @@ func TestRetirementMonitorObjectFinalizerScope(t *testing.T) {
 // A bound claim's ConfigMap and Secret are named after the claim in the
 // claim's namespace: no write reaches them, with either finalizer (D7).
 func TestRetirementFinalizerPatchRefusesACompanionOfABoundClaim(t *testing.T) {
-	scope := CommandScope{AgentNamespace: "cefiro-agent"}
+	scope := CommandScope{AgentNamespace: "cefiro-storage-agent"}
 	for _, finalizer := range []string{"objectbucket.io/finalizer", RookDisasterProtectionFinalizer} {
 		patch := RetirementFinalizerPatch(RetirementFinalizerRemoval{UID: "uid-1", Index: 0, Finalizer: finalizer})
 		for _, kind := range []string{"ConfigMap", "Secret"} {
@@ -266,11 +266,11 @@ func TestRetirementFinalizerPatchRefusesACompanionOfABoundClaim(t *testing.T) {
 }
 
 func TestMonitorSecretProbeIsTheOneSecretRead(t *testing.T) {
-	scope := CommandScope{AgentNamespace: "cefiro-agent"}
+	scope := CommandScope{AgentNamespace: "cefiro-storage-agent"}
 	require.True(t, MonitorSecretProbe("", "Secret", "rook-ceph-b", "rook-ceph-mon", scope))
 	for name, args := range map[string][4]string{
 		"another Secret": {"", "Secret", "rook-ceph-b", "rook-csi-rbd-node"}, "no name": {"", "Secret", "rook-ceph-b", ""},
-		"no namespace": {"", "Secret", "", "rook-ceph-mon"}, "the agent's namespace": {"", "Secret", "cefiro-agent", "rook-ceph-mon"},
+		"no namespace": {"", "Secret", "", "rook-ceph-mon"}, "the agent's namespace": {"", "Secret", "cefiro-storage-agent", "rook-ceph-mon"},
 		"a system namespace": {"", "Secret", "kube-system", "rook-ceph-mon"}, "a ConfigMap": {"", "ConfigMap", "rook-ceph-b", "rook-ceph-mon"},
 	} {
 		require.False(t, MonitorSecretProbe(args[0], args[1], args[2], args[3], scope), name)
@@ -313,7 +313,7 @@ func TestCSIConnectionOfCluster(t *testing.T) {
 // the retirement only: never forced, never by name, never in a reserved
 // namespace, and a ClientProfileMapping never (D6).
 func TestRetirementDeleteScopeAdmitsTheCSIObjectsOfACluster(t *testing.T) {
-	scope := CommandScope{AgentNamespace: "cefiro-agent"}
+	scope := CommandScope{AgentNamespace: "cefiro-storage-agent"}
 	guarded := func(kind, namespace string, force bool) *v1.Command {
 		return &v1.Command{Payload: &v1.Command_DeleteResourceIfUidRequest{DeleteResourceIfUidRequest: &v1.GuardedDeleteResourceRequest{
 			Resource: &v1.DeleteResourceRequest{Group: csiGroup, ApiVersion: "v1", Kind: kind, Namespace: namespace, Name: "rook-ceph-b", Force: force}, ExpectedUid: "uid-1"}}}

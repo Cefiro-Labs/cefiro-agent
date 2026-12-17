@@ -26,10 +26,10 @@ func TestCapabilitiesAnswerTheAgentNamespaceWithAdminOps(t *testing.T) {
 		wantNS    string
 		wantCaps  bool
 	}{
-		"on, wired, namespace known":   {&config.Config{PodNamespace: "cefiro-agent", RGWAdminOpsEnabled: true}, ServiceResources{RGWAdmin: spyRGW{spy: &effectSpy{}}}, "cefiro-agent", true},
+		"on, wired, namespace known":   {&config.Config{PodNamespace: "cefiro-storage-agent", RGWAdminOpsEnabled: true}, ServiceResources{RGWAdmin: spyRGW{spy: &effectSpy{}}}, "cefiro-storage-agent", true},
 		"on, wired, namespace unknown": {&config.Config{RGWAdminOpsEnabled: true}, ServiceResources{RGWAdmin: spyRGW{spy: &effectSpy{}}}, "", false},
-		"off, wired":                   {&config.Config{PodNamespace: "cefiro-agent"}, ServiceResources{RGWAdmin: spyRGW{spy: &effectSpy{}}}, "cefiro-agent", false},
-		"on, executor not wired":       {&config.Config{PodNamespace: "cefiro-agent", RGWAdminOpsEnabled: true}, ServiceResources{}, "cefiro-agent", false},
+		"off, wired":                   {&config.Config{PodNamespace: "cefiro-storage-agent"}, ServiceResources{RGWAdmin: spyRGW{spy: &effectSpy{}}}, "cefiro-storage-agent", false},
+		"on, executor not wired":       {&config.Config{PodNamespace: "cefiro-storage-agent", RGWAdminOpsEnabled: true}, ServiceResources{}, "cefiro-storage-agent", false},
 		"off and namespace unknown":    {&config.Config{}, ServiceResources{}, "", false},
 	} {
 		t.Run(name, func(t *testing.T) {
@@ -84,8 +84,8 @@ func TestOpeningCommandStreamCarriesTheNamespaceCapabilities(t *testing.T) {
 		wantV4    bool
 		wantAdmin bool
 	}{
-		"value on, wired":   {&config.Config{PodNamespace: "cefiro-agent", RGWAdminOpsEnabled: true}, ServiceResources{RGWAdmin: spyRGW{spy: &effectSpy{}}}, true, true},
-		"value off, wired":  {&config.Config{PodNamespace: "cefiro-agent"}, ServiceResources{RGWAdmin: spyRGW{spy: &effectSpy{}}}, true, false},
+		"value on, wired":   {&config.Config{PodNamespace: "cefiro-storage-agent", RGWAdminOpsEnabled: true}, ServiceResources{RGWAdmin: spyRGW{spy: &effectSpy{}}}, true, true},
+		"value off, wired":  {&config.Config{PodNamespace: "cefiro-storage-agent"}, ServiceResources{RGWAdmin: spyRGW{spy: &effectSpy{}}}, true, false},
 		"namespace unknown": {&config.Config{RGWAdminOpsEnabled: true}, ServiceResources{RGWAdmin: spyRGW{spy: &effectSpy{}}}, false, false},
 	} {
 		t.Run(name, func(t *testing.T) {
@@ -111,7 +111,7 @@ func TestOpeningCommandStreamCarriesTheNamespaceCapabilities(t *testing.T) {
 // so the API sends the twelve-key policy to this stream.
 func TestManagementPolicyV3CapabilityIsInTheOpeningHeader(t *testing.T) {
 	client := &openRecorder{}
-	s := NewService(discardLogger(), client, nil, nil, &config.Config{PodNamespace: "cefiro-agent"}, ServiceResources{}, func(string) {})
+	s := NewService(discardLogger(), client, nil, nil, &config.Config{PodNamespace: "cefiro-storage-agent"}, ServiceResources{}, func(string) {})
 	_, err := s.streamManager.mgr.Open(context.Background())
 	require.NoError(t, err)
 	require.Len(t, client.contexts, 1)

@@ -62,7 +62,7 @@ func TestCephNamespaceMetricsRetainOnlyCurrentReadings(t *testing.T) {
 	assertHistoricalMetrics(t, got)
 	c.RetainCephNamespaces(nil)
 	got = readLifecycleMetrics(t, g)
-	for _, name := range []string{"cefiro_agent_ceph_connectivity_up", "cefiro_agent_ceph_conninfo_last_update_timestamp_seconds"} {
+	for _, name := range []string{"cefiro_storage_agent_ceph_connectivity_up", "cefiro_storage_agent_ceph_conninfo_last_update_timestamp_seconds"} {
 		if _, ok := got[name]; ok {
 			t.Errorf("%s is still exported after all namespaces disappeared", name)
 		}
@@ -72,8 +72,8 @@ func TestCephNamespaceMetricsRetainOnlyCurrentReadings(t *testing.T) {
 	c.RecordCephLastUpdate(ctx, "gone", 789)
 	c.RetainCephNamespaces([]string{"gone"})
 	got = readLifecycleMetrics(t, g)
-	status := got["cefiro_agent_ceph_connectivity_up"].GetMetric()
-	stamp := got["cefiro_agent_ceph_conninfo_last_update_timestamp_seconds"].GetMetric()
+	status := got["cefiro_storage_agent_ceph_connectivity_up"].GetMetric()
+	stamp := got["cefiro_storage_agent_ceph_conninfo_last_update_timestamp_seconds"].GetMetric()
 	if len(status) != 1 || status[0].GetGauge().GetValue() != 0 || len(stamp) != 1 || stamp[0].GetGauge().GetValue() != 789 {
 		t.Fatalf("recreated namespace inherited old metrics: status=%+v timestamp=%+v", status, stamp)
 	}
@@ -81,7 +81,7 @@ func TestCephNamespaceMetricsRetainOnlyCurrentReadings(t *testing.T) {
 
 func assertCurrentNamespaceMetrics(t *testing.T, got map[string]*dto.MetricFamily) {
 	t.Helper()
-	for _, name := range []string{"cefiro_agent_ceph_connectivity_up", "cefiro_agent_ceph_conninfo_last_update_timestamp_seconds"} {
+	for _, name := range []string{"cefiro_storage_agent_ceph_connectivity_up", "cefiro_storage_agent_ceph_conninfo_last_update_timestamp_seconds"} {
 		series := got[name].GetMetric()
 		if len(series) != 1 {
 			t.Fatalf("%s has %d series after pruning, want 1", name, len(series))
@@ -94,10 +94,10 @@ func assertCurrentNamespaceMetrics(t *testing.T, got map[string]*dto.MetricFamil
 
 func assertHistoricalMetrics(t *testing.T, got map[string]*dto.MetricFamily) {
 	t.Helper()
-	if counts := got["cefiro_agent_ceph_conninfo_updates_total"].GetMetric(); len(counts) != 2 {
+	if counts := got["cefiro_storage_agent_ceph_conninfo_updates_total"].GetMetric(); len(counts) != 2 {
 		t.Errorf("namespace pruning changed historical events: %+v", counts)
 	}
-	for _, name := range []string{"cefiro_agent_connection_service_up", "cefiro_agent_connection_service_consecutive_failures"} {
+	for _, name := range []string{"cefiro_storage_agent_connection_service_up", "cefiro_storage_agent_connection_service_consecutive_failures"} {
 		if len(got[name].GetMetric()) != 1 {
 			t.Errorf("namespace pruning changed fixed gauge %s", name)
 		}
@@ -113,7 +113,7 @@ func TestCephWatcherBalancesExpireAfterLastOwnerStops(t *testing.T) {
 	c.RecordCephWatcherActive(ctx, "ns", "secret", -1)
 	c.RetainCephNamespaces(nil) // still-active owners retain their true balance
 	got := readLifecycleMetrics(t, g)
-	series := got["cefiro_agent_ceph_watchers_active"].GetMetric()
+	series := got["cefiro_storage_agent_ceph_watchers_active"].GetMetric()
 	if len(series) != 2 {
 		t.Fatalf("expected two watcher balances: %+v", series)
 	}
@@ -127,13 +127,13 @@ func TestCephWatcherBalancesExpireAfterLastOwnerStops(t *testing.T) {
 	c.RecordCephWatcherActive(cancelled, "ns", "secret", -1)
 	c.RecordCephWatcherActive(cancelled, "ns", "pod", -1)
 	got = readLifecycleMetrics(t, g)
-	if _, present := got["cefiro_agent_ceph_watchers_active"]; present {
+	if _, present := got["cefiro_storage_agent_ceph_watchers_active"]; present {
 		t.Fatal("zero watcher balances must disappear from subsequent collections")
 	}
 	c.RecordCephWatcherActive(cancelled, "ns", "secret", -1)
 	c.RecordCephWatcherActive(ctx, "ns", "secret", 1)
 	got = readLifecycleMetrics(t, g)
-	series = got["cefiro_agent_ceph_watchers_active"].GetMetric()
+	series = got["cefiro_storage_agent_ceph_watchers_active"].GetMetric()
 	if len(series) != 1 || series[0].GetGauge().GetValue() != 1 {
 		t.Fatalf("late teardown created a negative or stale watcher balance: %+v", series)
 	}
@@ -151,7 +151,7 @@ func TestNamespaceChurnDoesNotRetainHistoricalGaugeLabels(t *testing.T) {
 		c.RetainCephNamespaces(nil)
 	}
 	got := readLifecycleMetrics(t, g)
-	for _, name := range []string{"cefiro_agent_ceph_connectivity_up", "cefiro_agent_ceph_conninfo_last_update_timestamp_seconds", "cefiro_agent_ceph_watchers_active"} {
+	for _, name := range []string{"cefiro_storage_agent_ceph_connectivity_up", "cefiro_storage_agent_ceph_conninfo_last_update_timestamp_seconds", "cefiro_storage_agent_ceph_watchers_active"} {
 		if _, present := got[name]; present {
 			t.Errorf("namespace churn left a current-state series: %s", name)
 		}

@@ -15,14 +15,14 @@ import (
 	"k8s.io/apimachinery/pkg/watch"
 )
 
-// panicReader watches cefiro_agent_panics_total, the family metrics.CountPanic
+// panicReader watches cefiro_storage_agent_panics_total, the family metrics.CountPanic
 // adds to; panicsCounted reads what a test added to one of its series.
 func panicReader(t *testing.T) *metricstest.Delta {
 	t.Helper()
-	return metricstest.Default(t).Watch("cefiro_agent_panics_total")
+	return metricstest.Default(t).Watch("cefiro_storage_agent_panics_total")
 }
 
-// panicsCounted reads cefiro_agent_panics_total{component,operation}.
+// panicsCounted reads cefiro_storage_agent_panics_total{component,operation}.
 func panicsCounted(_ *testing.T, panics *metricstest.Delta, component, operation string) int64 {
 	return int64(panics.Added("component", component, "operation", operation))
 }

@@ -101,12 +101,12 @@ func TestStreamManager_SendResult_ExpectedDisconnect(t *testing.T) {
 	stream.failsLeft = -1
 	collector, g := metricstest.New(t)
 	sm.metrics = collector
-	errs := metricstest.Default(t).Watch("cefiro_agent_errors_total")
+	errs := metricstest.Default(t).Watch("cefiro_storage_agent_errors_total")
 
 	err := sm.SendResult(&v1.CommandResult{CommandId: "r2"})
 	require.Error(t, err)
 	assert.Contains(t, err.Error(), "failed to send result")
-	assert.EqualValues(t, 1, g.Counter("cefiro_agent_connection_send_failures_total"))
+	assert.EqualValues(t, 1, g.Counter("cefiro_storage_agent_connection_send_failures_total"))
 	assert.Zero(t, errs.Added("component", "stream_manager", "operation", "send_result"), "an ordinary disconnect is not an error series")
 }
 
@@ -186,7 +186,7 @@ func TestStreamManager_CreateStream_AgentStatusSendError(t *testing.T) {
 	stream := &agentStatusFailStream{}
 	client := &mockAgentCommandClient{stream: stream}
 	sm := testStreamManager(t, client)
-	errs := metricstest.Default(t).Watch("cefiro_agent_errors_total")
+	errs := metricstest.Default(t).Watch("cefiro_storage_agent_errors_total")
 	require.NoError(t, sm.createStream(sm.run.get()), "a failed agent status does not fail the open")
 	installed, _ := sm.mgr.Snapshot()
 	assert.NotNil(t, installed, "the stream stays installed")
@@ -202,9 +202,9 @@ func TestStreamManager_SendResult_NonExpectedDisconnect(t *testing.T) {
 	stream.failsLeft = -1
 	collector, g := metricstest.New(t)
 	sm.metrics = collector
-	errs := metricstest.Default(t).Watch("cefiro_agent_errors_total")
+	errs := metricstest.Default(t).Watch("cefiro_storage_agent_errors_total")
 	err := sm.SendResult(&v1.CommandResult{CommandId: "x"})
 	require.Error(t, err)
-	assert.EqualValues(t, 1, g.Counter("cefiro_agent_connection_send_failures_total"))
+	assert.EqualValues(t, 1, g.Counter("cefiro_storage_agent_connection_send_failures_total"))
 	assert.EqualValues(t, 1, errs.Added("component", "stream_manager", "operation", "send_result", "severity", "high", "type", "network"))
 }

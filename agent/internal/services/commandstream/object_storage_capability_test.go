@@ -143,7 +143,7 @@ func TestPriorAPIAdminPermissionCommandsRequireTheSelectedIdentity(t *testing.T)
 		t.Run(cmd.GetId(), func(t *testing.T) {
 			recorder := &effectSpy{}
 			d := NewCommandDispatcher(discardLogger(), recorder, nil, nil, newRunContext(t.Context()))
-			d.writeScope.AgentNamespace = "cefiro-agent"
+			d.writeScope.AgentNamespace = "cefiro-storage-agent"
 			result := d.Dispatch(&cmd)
 			require.True(t, result.GetMutationNotStarted())
 			require.Contains(t, result.GetErrorResponse().GetError(), resourcepolicy.ErrOutsideCommandScope.Error())
@@ -167,7 +167,7 @@ func TestPriorAPIAdminPermissionCommandsRequireTheSelectedIdentity(t *testing.T)
 // ratelimit grants (the create and the merge patch) and refuses the near misses; the six bucket operations are
 // proven by the RGW executor's catalog test. An agent that does not know its namespace advertises none of them.
 func TestObjectStorageV7CapabilityRequiresTheWriteScope(t *testing.T) {
-	const ns = "cefiro-agent"
+	const ns = "cefiro-storage-agent"
 	scope := resourcepolicy.CommandScope{AgentNamespace: ns}
 	patch := func(name, body string) error {
 		return resourcepolicy.ValidateCommandPatch("ceph.rook.io", "CephObjectStoreUser", ns, name, "merge", body, scope)

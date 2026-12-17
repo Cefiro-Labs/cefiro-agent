@@ -197,7 +197,7 @@ func validateResilienceConfig(cfg *Config, add addError) { // NOSONAR -- cohesiv
 	// Unhealthy on every tick, the aggregate Unhealthy, /health/ready 503, and
 	// the startupProbe kills the pod at 60s — a permanent CrashLoopBackOff with
 	// nothing in the logs pointing at the config. These are env vars an operator
-	// really turns (see deploy/helm/cefiro-agent/values.yaml), and 0 is the natural
+	// really turns (see deploy/helm/cefiro-storage-agent/values.yaml), and 0 is the natural
 	// guess for "disable the limit".
 	if cfg.HealthChecks.MemoryWarningThresholdMB <= 0 {
 		add("health_checks.memory_warning_threshold_mb", cfg.HealthChecks.MemoryWarningThresholdMB, mustBePositive)

@@ -12,7 +12,7 @@ import (
 )
 
 // Spec: agent-commands.md criterion 19 and the agent-metrics inventory.
-// cefiro_agent_command_duration_seconds times commands only, under exactly
+// cefiro_storage_agent_command_duration_seconds times commands only, under exactly
 // payload_type and outcome. The agent also recorded each component stop
 // (command="component_stop", component, result) and its own shutdown
 // (command="agent_shutdown", result) there, once the metrics server had
@@ -34,7 +34,7 @@ func TestCommandDurationRecordsOnlyCommands(t *testing.T) {
 	require.NoError(t, a.orchestrator.StartAll(ctx))
 	require.NoError(t, a.Shutdown(ctx))
 
-	for _, series := range gatherer.Series("cefiro_agent_command_duration_seconds") {
+	for _, series := range gatherer.Series("cefiro_storage_agent_command_duration_seconds") {
 		t.Errorf("a full shutdown that ran no command recorded a command duration: %v", series.Labels)
 	}
 }

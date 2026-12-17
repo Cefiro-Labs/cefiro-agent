@@ -1,4 +1,4 @@
-{{- if include "cefiro-agent.probePolicyEnabled" . }}
+{{- if include "cefiro-storage-agent.probePolicyEnabled" . }}
 {{- /*
 The agent's account may create Pods in the release namespace (mount
 maintenance probes), and that namespace allows privileged Pods. This policy
@@ -9,10 +9,10 @@ The validation messages are mirrored, in order, by admissionRules in
 agent/internal/mountmaintenance/probe_admission_test.go.
 */ -}}
 {{- $c := .Files.Get "files/mount-probe-pod.yaml" | fromYaml }}
-{{- $name := printf "%s-%s-mount-probe" (include "cefiro-agent.fullname" .) .Release.Namespace }}
-{{- $user := printf "system:serviceaccount:%s:%s" .Release.Namespace (include "cefiro-agent.serviceAccountName" .) }}
+{{- $name := printf "%s-%s-mount-probe" (include "cefiro-storage-agent.fullname" .) .Release.Namespace }}
+{{- $user := printf "system:serviceaccount:%s:%s" .Release.Namespace (include "cefiro-storage-agent.serviceAccountName" .) }}
 {{- $repos := list }}
-{{- range (include "cefiro-agent.probeImageRepositories" . | fromJsonArray) }}{{ $repos = append $repos (squote .) }}{{ end }}
+{{- range (include "cefiro-storage-agent.probeImageRepositories" . | fromJsonArray) }}{{ $repos = append $repos (squote .) }}{{ end }}
 {{- $caps := list }}
 {{- range $c.addedCapabilities }}{{ $caps = append $caps (squote .) }}{{ end }}
 {{- $command := list }}
@@ -35,7 +35,7 @@ kind: ValidatingAdmissionPolicy
 metadata:
   name: {{ $name }}
   labels:
-    {{- include "cefiro-agent.labels" . | nindent 4 }}
+    {{- include "cefiro-storage-agent.labels" . | nindent 4 }}
 spec:
   failurePolicy: Fail
   matchConstraints:
@@ -81,7 +81,7 @@ kind: ValidatingAdmissionPolicyBinding
 metadata:
   name: {{ $name }}
   labels:
-    {{- include "cefiro-agent.labels" . | nindent 4 }}
+    {{- include "cefiro-storage-agent.labels" . | nindent 4 }}
 spec:
   policyName: {{ $name }}
   validationActions: [Deny]

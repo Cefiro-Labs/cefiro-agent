@@ -39,7 +39,7 @@ func TestAgentExporterUsesAgentServiceIdentity(t *testing.T) {
 	t.Setenv("OTEL_EXPORTER_OTLP_HEADERS", "")
 	t.Setenv("OTEL_EXPORTER_OTLP_TRACES_HEADERS", "")
 	t.Setenv("OTEL_EXPORTER_OTLP_COMPRESSION", "none")
-	shutdown, err := ConfigureTracing(context.Background(), "cefiro-agent", "test-version")
+	shutdown, err := ConfigureTracing(context.Background(), "cefiro-storage-agent", "test-version")
 	require.NoError(t, err)
 	parent := CommandContext(context.Background(), "00-0123456789abcdef0123456789abcdef-0123456789abcdef-01")
 	_, span := otel.Tracer("test").Start(parent, "agent.execute")
@@ -54,7 +54,7 @@ func TestAgentExporterUsesAgentServiceIdentity(t *testing.T) {
 		for _, a := range data.ResourceSpans[0].Resource.Attributes {
 			attributes[a.Key] = a.Value.GetStringValue()
 		}
-		require.Equal(t, "cefiro-agent", attributes["service.name"])
+		require.Equal(t, "cefiro-storage-agent", attributes["service.name"])
 		require.Equal(t, "test-version", attributes["service.version"])
 	case <-ctx.Done():
 		t.Fatal("missing OTLP export")
@@ -68,7 +68,7 @@ func TestNoEndpointInstallsNoExporter(t *testing.T) {
 	t.Cleanup(func() { otel.SetTracerProvider(previous); otel.SetTextMapPropagator(propagator) })
 	t.Setenv("OTEL_EXPORTER_OTLP_ENDPOINT", "")
 	t.Setenv("OTEL_EXPORTER_OTLP_TRACES_ENDPOINT", "")
-	shutdown, err := ConfigureTracing(context.Background(), "cefiro-agent", "test-version")
+	shutdown, err := ConfigureTracing(context.Background(), "cefiro-storage-agent", "test-version")
 	require.NoError(t, err)
 	require.NoError(t, shutdown(context.Background()))
 	require.Same(t, previous, otel.GetTracerProvider())
@@ -86,7 +86,7 @@ func TestSamplingDefaultsToTenPercentUnderParentDecisionAndHonoursSamplerEnv(t *
 	t.Setenv("OTEL_EXPORTER_OTLP_TRACES_ENDPOINT", "")
 	sampledRoots := func(sampler string) int {
 		t.Setenv("OTEL_TRACES_SAMPLER", sampler)
-		shutdown, err := ConfigureTracing(context.Background(), "cefiro-agent", "test-version")
+		shutdown, err := ConfigureTracing(context.Background(), "cefiro-storage-agent", "test-version")
 		require.NoError(t, err)
 		defer func() {
 			ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)

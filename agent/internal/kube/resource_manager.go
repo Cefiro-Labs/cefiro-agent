@@ -550,10 +550,10 @@ func WatchStartResourceVersion(w watch.Interface) string {
 // re-applies. Kubernetes records a create or patch as this manager's Update
 // operation and an apply as its Apply operation: two different managers to
 // Server-Side Apply, reconciled by migrateOwnership.
-const fieldManagerName = "cefiro-agent"
+const fieldManagerName = "cefiro-storage-agent"
 
 // editorFieldManagerName is the field manager of the generic editor's applies
-// and patches. Sharing cefiro-agent made a partial editor manifest prune every
+// and patches. Sharing cefiro-storage-agent made a partial editor manifest prune every
 // field a feature had applied, a feature re-apply prune the editor's, and a
 // feature apply migrate an editor patch's fields as the agent's own and
 // overwrite them (docs/specs/kubernetes-writes.md, criteria 29 and 52).

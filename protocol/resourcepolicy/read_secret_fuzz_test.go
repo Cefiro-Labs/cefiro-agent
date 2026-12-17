@@ -9,14 +9,14 @@ import (
 // independent of the implementation: prefix, suffix, the exact store twice and
 // namespace equality.
 func FuzzAdminOpsSecretRuleAdmitsOnlyTheDerivedName(f *testing.F) {
-	f.Add("cefiro-agent", "cefiro-agent-credentials", "my-store", "cefiro-agent")
-	f.Add("cefiro-agent", "rook-ceph-mon", "my-store", "cefiro-agent")
-	f.Add("cefiro-agent", "rook-ceph-object-user-other-other-cefiro-admin", "my-store", "cefiro-agent")
-	f.Add("cefiro-agent", "rook-ceph-object-user-my-store-other-cefiro-admin", "my-store", "cefiro-agent")
-	f.Add("cefiro-agent", "rook-ceph-object-user-my-store-my-store-cefiro-admin", "my-store", "cefiro-agent")
-	f.Add("cefiro-agent", "rook-ceph-object-user-my-store-my-store-cefiro-admin", "my-store", "")
+	f.Add("cefiro-storage-agent", "cefiro-storage-agent-credentials", "my-store", "cefiro-storage-agent")
+	f.Add("cefiro-storage-agent", "rook-ceph-mon", "my-store", "cefiro-storage-agent")
+	f.Add("cefiro-storage-agent", "rook-ceph-object-user-other-other-cefiro-admin", "my-store", "cefiro-storage-agent")
+	f.Add("cefiro-storage-agent", "rook-ceph-object-user-my-store-other-cefiro-admin", "my-store", "cefiro-storage-agent")
+	f.Add("cefiro-storage-agent", "rook-ceph-object-user-my-store-my-store-cefiro-admin", "my-store", "cefiro-storage-agent")
+	f.Add("cefiro-storage-agent", "rook-ceph-object-user-my-store-my-store-cefiro-admin", "my-store", "")
 	f.Add("", "rook-ceph-object-user-my-store-my-store-cefiro-admin", "my-store", "")
-	f.Add("rook-ceph", "rook-ceph-object-user-my-store-my-store-cefiro-admin", "my-store", "cefiro-agent")
+	f.Add("rook-ceph", "rook-ceph-object-user-my-store-my-store-cefiro-admin", "my-store", "cefiro-storage-agent")
 	f.Fuzz(func(t *testing.T, namespace, name, store, agentNS string) {
 		want := agentNS != "" && namespace == agentNS &&
 			validLabelOracle(store) &&
@@ -55,8 +55,8 @@ func TestUsableAdminOpsNamespace(t *testing.T) {
 		agent, store string
 		want         bool
 	}{
-		{"cefiro-agent", "rook-ceph", true},
-		{"cefiro-agent", "cefiro-agent", false},
+		{"cefiro-storage-agent", "rook-ceph", true},
+		{"cefiro-storage-agent", "cefiro-storage-agent", false},
 		{"", "rook-ceph", false},
 		{"*", "rook-ceph", false},
 		{"kube-system", "rook-ceph", false},

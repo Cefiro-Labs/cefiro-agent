@@ -34,7 +34,7 @@ const (
 	group     = "aaaaaaaa-bbbbbbbb"
 	appNS     = "app"
 	cephNS    = "rook-ceph"
-	agentNS   = "cefiro-agent"
+	agentNS   = "cefiro-storage-agent"
 	clusterID = "cluster-uid-1"
 	runID     = "4f6c2d7e-8a31-4d0b-9c55-0a7d3a1e2b10"
 	driver    = "rook-ceph.rbd.csi.ceph.com"

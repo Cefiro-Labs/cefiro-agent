@@ -19,13 +19,13 @@ import (
 )
 
 // docs/specs/kubernetes-writes.md, criterion 51: the agent's creates and
-// patches record its ownership as cefiro-agent/Update, which Kubernetes
-// treats as another manager than its cefiro-agent/Apply. The agent moves only
+// patches record its ownership as cefiro-storage-agent/Update, which Kubernetes
+// treats as another manager than its cefiro-storage-agent/Apply. The agent moves only
 // that ownership of its own to its Apply manager, pinned to the object it
 // created or read, and never anyone else's. The apiserver's side of it is
 // proven by TestWriteOwnershipWithKubeAPIServer (envtest).
 
-const ownUpdateConflict = `conflict with "cefiro-agent" using v1`
+const ownUpdateConflict = `conflict with "cefiro-storage-agent" using v1`
 
 func ownUpdateEntry(fields string) metav1.ManagedFieldsEntry {
 	return metav1.ManagedFieldsEntry{Manager: fieldManagerName, Operation: metav1.ManagedFieldsOperationUpdate, APIVersion: "v1",
@@ -203,9 +203,9 @@ func TestForeignManagerConflictWritesNothing(t *testing.T) {
 		"another manager":               applyConflict(`conflict with "helm" using v1`),
 		"the agent and another manager": applyConflict(ownUpdateConflict, `conflict with "helm" using v1`),
 		"another applier":               applyConflict(`conflict with "rook-operator"`),
-		"the agent on a subresource":    applyConflict(`conflict with "cefiro-agent" with subresource "status" using v1`),
-		"a look-alike manager":          applyConflict(`conflict with "cefiro-agent-old" using v1`),
-		"a manager quoting the agent":   applyConflict(`conflict with "x\" conflict with \"cefiro-agent\" using v1"`),
+		"the agent on a subresource":    applyConflict(`conflict with "cefiro-storage-agent" with subresource "status" using v1`),
+		"a look-alike manager":          applyConflict(`conflict with "cefiro-storage-agent-old" using v1`),
+		"a manager quoting the agent":   applyConflict(`conflict with "x\" conflict with \"cefiro-storage-agent\" using v1"`),
 		"a conflict without causes":     k8serrors.NewConflict(schema.GroupResource{Resource: "configmaps"}, "cfg", nil),
 	} {
 		t.Run(name, func(t *testing.T) {

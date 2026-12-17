@@ -140,7 +140,7 @@ func (c *Controller) write(ctx context.Context, cm *corev1.ConfigMap, j *journal
 	var err error
 	if cm == nil {
 		cm, err = c.kube.CoreV1().ConfigMaps(c.config.Namespace).Create(ctx, &corev1.ConfigMap{
-			ObjectMeta: metav1.ObjectMeta{Name: nodemaint.JournalConfigMap, Namespace: c.config.Namespace, Labels: map[string]string{"app.kubernetes.io/managed-by": "cefiro-agent"}},
+			ObjectMeta: metav1.ObjectMeta{Name: nodemaint.JournalConfigMap, Namespace: c.config.Namespace, Labels: map[string]string{"app.kubernetes.io/managed-by": "cefiro-storage-agent"}},
 			Data:       map[string]string{nodemaint.JournalKey: string(data)},
 		}, metav1.CreateOptions{})
 	} else {

@@ -27,11 +27,11 @@ func (f fixedChecker) CheckHealth(context.Context) ComponentHealth {
 	return ComponentHealth{Status: f.status}
 }
 
-// healthCheckFailures reads cefiro_agent_health_check_failures_total by check.
+// healthCheckFailures reads cefiro_storage_agent_health_check_failures_total by check.
 func healthCheckFailures(t *testing.T, g *metricstest.Gatherer) map[string]int64 {
 	t.Helper()
 	got := map[string]int64{}
-	for check, n := range g.By("cefiro_agent_health_check_failures_total", "check") {
+	for check, n := range g.By("cefiro_storage_agent_health_check_failures_total", "check") {
 		got[check] = int64(n)
 	}
 	return got

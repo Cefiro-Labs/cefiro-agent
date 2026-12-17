@@ -332,7 +332,7 @@ var discovered = []model.LabelSet{
 	{"__address__": "10.0.0.7:8080", "__meta_kubernetes_pod_ip": "10.0.0.7", "__meta_kubernetes_pod_name": "rook-ceph-exporter-a",
 		"__meta_kubernetes_namespace": "rook-ceph", "__meta_kubernetes_pod_label_app": "rook-ceph-exporter",
 		"__meta_kubernetes_pod_annotation_target": "evil.example:80", "__meta_kubernetes_pod_label_rook_cluster": "evil.example"},
-	{"__address__": "10.0.0.9:9283", "__meta_kubernetes_pod_ip": "10.0.0.9", "__meta_kubernetes_pod_label_app": "cefiro-agent",
+	{"__address__": "10.0.0.9:9283", "__meta_kubernetes_pod_ip": "10.0.0.9", "__meta_kubernetes_pod_label_app": "cefiro-storage-agent",
 		"__meta_kubernetes_pod_annotation_target": "169.254.169.254:80"},
 	{"__address__": "10.0.0.8:10250", "__meta_kubernetes_node_name": "n1", "__meta_kubernetes_node_address_InternalIP": "10.0.0.8",
 		"__meta_kubernetes_node_label_target": "evil.example"},
@@ -381,7 +381,7 @@ const specKubeletReaderTokenFile = "/var/run/cefiro/kubelet-token/token"
 func kubeletRewrites(tb testing.TB) []kubeletRewrite {
 	tb.Helper()
 	caFile := writeKubeletCA(tb)
-	reader := kubelet.TokenOptions{ServiceAccount: "cefiro-agent-kubelet-reader", Namespace: "cefiro-agent", File: specKubeletReaderTokenFile}
+	reader := kubelet.TokenOptions{ServiceAccount: "cefiro-storage-agent-kubelet-reader", Namespace: "cefiro-storage-agent", File: specKubeletReaderTokenFile}
 	var out []kubeletRewrite
 	for _, mode := range []kubelet.Mode{kubelet.ModeDirect, kubelet.ModeAuto} {
 		kc, err := kubelet.New(&rest.Config{Host: "https://apiserver.invalid"}, fake.NewSimpleClientset(), kubelet.Options{Mode: mode, CAFile: caFile, Token: reader}, slog.New(slog.DiscardHandler))

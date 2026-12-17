@@ -37,7 +37,7 @@ func TestNewCollectorRefusesASecondOneOnTheSameRegistry(t *testing.T) {
 func TestCollectorServesWhatIsRecorded(t *testing.T) {
 	c, g := metricstest.New(t)
 	c.RecordChangeQueueLength(context.Background(), 9)
-	value, ok := g.Gauge("cefiro_agent_reporting_queue_depth")
+	value, ok := g.Gauge("cefiro_storage_agent_reporting_queue_depth")
 	assert.True(t, ok, "the unlabelled change queue gauge is exported")
 	assert.Equal(t, 9.0, value)
 }
@@ -73,14 +73,14 @@ func TestDurationHistogramsResolveBelowFiveSeconds(t *testing.T) {
 		return nil, nil
 	}
 	fine := []float64{0, 0.005, 0.025, 0.1, 0.25, 0.5, 1, 2.5, 5, 10, 25, 50, 75, 100, 250, 500, 750, 1000, 2500, 5000, 7500, 10000}
-	command, les := bounds("cefiro_agent_command_duration_seconds")
+	command, les := bounds("cefiro_storage_agent_command_duration_seconds")
 	assert.Equal(t, fine, les)
 	assert.Equal(t, uint64(0), command[0.005])
 	assert.Equal(t, uint64(1), command[0.025], "10 ms falls under 25 ms")
-	connectivity, les := bounds("cefiro_agent_ceph_connectivity_latency_seconds")
+	connectivity, les := bounds("cefiro_storage_agent_ceph_connectivity_latency_seconds")
 	assert.Equal(t, fine, les)
 	assert.Equal(t, uint64(0), connectivity[0.25])
 	assert.Equal(t, uint64(1), connectivity[0.5], "300 ms falls under 500 ms")
-	_, les = bounds("cefiro_agent_retry_delay_seconds")
+	_, les = bounds("cefiro_storage_agent_retry_delay_seconds")
 	assert.Equal(t, []float64{0, 5, 10, 25, 50, 75, 100, 250, 500, 750, 1000, 2500, 5000, 7500, 10000}, les, "other families keep the default bounds")
 }
