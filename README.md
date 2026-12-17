@@ -1,5 +1,7 @@
 # Cefiro Agent
 
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18289/badge)](https://www.bestpractices.dev/projects/18289)
+
 The open-source in-cluster Kubernetes and Ceph/Rook monitoring agent for [Cefiro](https://cefiro.io).
 
 Cefiro Agent runs inside your Kubernetes cluster, discovers Rook/Ceph and storage resources, collects RADOS/RBD/CephFS state and node/kubelet metrics, and opens outbound OAuth2-authenticated TLS gRPC streams to the Cefiro control plane (SaaS or self-hosted). Publishing this codebase under the Apache-2.0 license makes every RBAC permission, outbound data payload, admission policy, and Ceph command handler independently auditable.

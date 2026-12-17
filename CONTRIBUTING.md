@@ -16,6 +16,7 @@ Thank you for your interest in auditing and improving **Cefiro Agent**.
 - Pull requests submitted here are reviewed against the upstream agent and shared protocol contracts.
 - Because `protocol/` and Helm values define the contract between the agent and the Cefiro control plane, protocol-breaking changes may require coordinated upstream updates before inclusion.
 - By submitting a contribution, you agree that it is licensed under the terms of the [Apache-2.0 license](LICENSE).
+- New functionality and bug fixes must come with automated tests that cover them; a pull request that changes behaviour without a test will be asked for one.
 
 Before submitting code changes, please run:
 
